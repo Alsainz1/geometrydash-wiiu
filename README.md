@@ -14,6 +14,14 @@
 
 ---
 
+## Screenshots / Capturas
+
+| Title screen / Pantalla de inicio | Gameplay / Jugabilidad |
+| --- | --- |
+| ![Geometry Dash Wii U title screen](docs/screenshots/title-screen.png) | ![Geometry Dash Wii U gameplay](docs/screenshots/gameplay.png) |
+| **Online search / Búsqueda en línea** | **Icon kit / Kit de iconos** |
+| ![Online level search results](docs/screenshots/online-search.png) | ![Icon kit with the cube selected](docs/screenshots/icon-kit.png) |
+
 ## English
 
 ### About
