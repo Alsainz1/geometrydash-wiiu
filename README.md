@@ -27,7 +27,7 @@ NOTE: THIS GAME WILL ONLY WORK FOR AROMA, DONT TRY TO USE WITH TIRAMISU!
 ### About
 This is a demake / port of **Geometry Dash** for the Nintendo Wii U, forked from the 3DS and PSP ports and using the OptiJuegos PS2 port as a base for the menus and the 2.0 content.
 
-It does not include the editor, accounts, or every GD 2.1+ object and trigger. The Pro Controller and Wii Remote are not supported yet.
+It does not include the editor, accounts, or every GD 2.1+ object and trigger.
 
 ### Installation
 You need a Wii U with **Aroma** and about 220 MB of free space on the SD card.
@@ -120,7 +120,7 @@ Then open a new terminal, go to the folder and run `make -j$(nproc)`. On macOS, 
 ### Qué es
 Este es un demake / port de **Geometry Dash** para la Nintendo Wii U, basado en los ports de 3DS y PSP, y que usa el port de PS2 de OptiJuegos (optichad) como base para los menús y el contenido de la 2.0.
 
-No incluye el editor, cuentas, ni todos los objetos y triggers de la 2.1 en adelante. Todavía no funcionan el Pro Controller ni el Wii Remote.
+No incluye el editor, cuentas, ni todos los objetos y triggers de la 2.1 en adelante.
 
 ### Instalación
 Necesitas una Wii U con **Aroma** y unos buenos 220 MB libres en la tarjeta SD.
