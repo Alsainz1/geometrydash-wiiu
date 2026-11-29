@@ -1,0 +1,10 @@
+# Wii U: B while downloading asks first (the quit popup's look)
+@merge 40 0 1
+darken opacity=0.5 darkenTime=0.15
+window x=160 y=120 w=290 h=130 style=1
+
+label x=160 y=78 text="Cancel Download" font=2 scale=0.85 align=CENTER
+label x=160 y=110 font=1 text="Are you sure you want to cancel?" scale=0.75 align=CENTER
+
+windowbutton x=103 y=152 style=5 text="No" scale=0.8 action="no" font=2 w=110px h=34px keyBinds="B"
+windowbutton x=217 y=152 style=5 text="Yes" scale=0.8 action="yes" font=2 w=110px h=34px

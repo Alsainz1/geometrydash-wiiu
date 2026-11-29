@@ -1,0 +1,2192 @@
+{
+ "spider_01_01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   40
+  ]
+ },
+ "spider_01_01_2_001.png": {
+  "offset": [
+   12.0,
+   3.0
+  ],
+  "source": [
+   44,
+   26
+  ]
+ },
+ "spider_01_01_extra_001.png": {
+  "offset": [
+   12.0,
+   3.0
+  ],
+  "source": [
+   44,
+   24
+  ]
+ },
+ "spider_01_01_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   64,
+   44
+  ]
+ },
+ "spider_01_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   32
+  ]
+ },
+ "spider_01_02_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_01_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   36
+  ]
+ },
+ "spider_01_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   20,
+   36
+  ]
+ },
+ "spider_01_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_01_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   40
+  ]
+ },
+ "spider_01_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_01_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_01_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_02_01_001.png": {
+  "offset": [
+   1.0,
+   2.0
+  ],
+  "source": [
+   70,
+   56
+  ]
+ },
+ "spider_02_01_2_001.png": {
+  "offset": [
+   2.0,
+   5.0
+  ],
+  "source": [
+   66,
+   52
+  ]
+ },
+ "spider_02_01_extra_001.png": {
+  "offset": [
+   13.0,
+   2.0
+  ],
+  "source": [
+   44,
+   24
+  ]
+ },
+ "spider_02_01_glow_001.png": {
+  "offset": [
+   1.0,
+   2.0
+  ],
+  "source": [
+   74,
+   60
+  ]
+ },
+ "spider_02_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   32
+  ]
+ },
+ "spider_02_02_2_001.png": {
+  "offset": [
+   -1.0,
+   4.0
+  ],
+  "source": [
+   12,
+   18
+  ]
+ },
+ "spider_02_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   36
+  ]
+ },
+ "spider_02_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   20,
+   36
+  ]
+ },
+ "spider_02_03_2_001.png": {
+  "offset": [
+   -4.0,
+   6.0
+  ],
+  "source": [
+   16,
+   26
+  ]
+ },
+ "spider_02_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   40
+  ]
+ },
+ "spider_02_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_02_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_02_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_03_01_001.png": {
+  "offset": [
+   3.0,
+   2.0
+  ],
+  "source": [
+   62,
+   60
+  ]
+ },
+ "spider_03_01_2_001.png": {
+  "offset": [
+   10.0,
+   4.0
+  ],
+  "source": [
+   40,
+   26
+  ]
+ },
+ "spider_03_01_extra_001.png": {
+  "offset": [
+   5.0,
+   12.0
+  ],
+  "source": [
+   56,
+   54
+  ]
+ },
+ "spider_03_01_glow_001.png": {
+  "offset": [
+   3.0,
+   2.0
+  ],
+  "source": [
+   66,
+   64
+  ]
+ },
+ "spider_03_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   32
+  ]
+ },
+ "spider_03_02_2_001.png": {
+  "offset": [
+   -1.0,
+   4.0
+  ],
+  "source": [
+   12,
+   18
+  ]
+ },
+ "spider_03_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   36
+  ]
+ },
+ "spider_03_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   20,
+   36
+  ]
+ },
+ "spider_03_03_2_001.png": {
+  "offset": [
+   -4.0,
+   6.0
+  ],
+  "source": [
+   16,
+   26
+  ]
+ },
+ "spider_03_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   40
+  ]
+ },
+ "spider_03_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_03_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_03_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_04_01_001.png": {
+  "offset": [
+   0.0,
+   3.0
+  ],
+  "source": [
+   60,
+   54
+  ]
+ },
+ "spider_04_01_2_001.png": {
+  "offset": [
+   12.0,
+   3.0
+  ],
+  "source": [
+   42,
+   24
+  ]
+ },
+ "spider_04_01_extra_001.png": {
+  "offset": [
+   13.0,
+   3.0
+  ],
+  "source": [
+   40,
+   22
+  ]
+ },
+ "spider_04_01_glow_001.png": {
+  "offset": [
+   0.0,
+   3.0
+  ],
+  "source": [
+   64,
+   58
+  ]
+ },
+ "spider_04_02_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   24,
+   32
+  ]
+ },
+ "spider_04_02_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_04_02_glow_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   28,
+   36
+  ]
+ },
+ "spider_04_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   40
+  ]
+ },
+ "spider_04_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_04_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   44
+  ]
+ },
+ "spider_04_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_04_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_04_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_05_01_001.png": {
+  "offset": [
+   3.0,
+   4.0
+  ],
+  "source": [
+   70,
+   62
+  ]
+ },
+ "spider_05_01_2_001.png": {
+  "offset": [
+   3.0,
+   4.0
+  ],
+  "source": [
+   68,
+   60
+  ]
+ },
+ "spider_05_01_extra_001.png": {
+  "offset": [
+   17.0,
+   0.0
+  ],
+  "source": [
+   66,
+   34
+  ]
+ },
+ "spider_05_01_glow_001.png": {
+  "offset": [
+   3.0,
+   4.0
+  ],
+  "source": [
+   74,
+   68
+  ]
+ },
+ "spider_05_02_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   28,
+   32
+  ]
+ },
+ "spider_05_02_2_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   26,
+   30
+  ]
+ },
+ "spider_05_02_glow_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   32,
+   36
+  ]
+ },
+ "spider_05_03_001.png": {
+  "offset": [
+   -1.0,
+   -1.0
+  ],
+  "source": [
+   24,
+   40
+  ]
+ },
+ "spider_05_03_2_001.png": {
+  "offset": [
+   -1.0,
+   -1.0
+  ],
+  "source": [
+   22,
+   38
+  ]
+ },
+ "spider_05_03_glow_001.png": {
+  "offset": [
+   -1.0,
+   -1.0
+  ],
+  "source": [
+   28,
+   44
+  ]
+ },
+ "spider_05_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_05_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_05_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_06_01_001.png": {
+  "offset": [
+   3.0,
+   0.0
+  ],
+  "source": [
+   72,
+   54
+  ]
+ },
+ "spider_06_01_2_001.png": {
+  "offset": [
+   3.0,
+   4.0
+  ],
+  "source": [
+   70,
+   40
+  ]
+ },
+ "spider_06_01_extra_001.png": {
+  "offset": [
+   16.0,
+   2.0
+  ],
+  "source": [
+   48,
+   22
+  ]
+ },
+ "spider_06_01_glow_001.png": {
+  "offset": [
+   3.0,
+   0.0
+  ],
+  "source": [
+   76,
+   58
+  ]
+ },
+ "spider_06_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   32
+  ]
+ },
+ "spider_06_02_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   30
+  ]
+ },
+ "spider_06_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   36
+  ]
+ },
+ "spider_06_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   40
+  ]
+ },
+ "spider_06_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   38
+  ]
+ },
+ "spider_06_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   44
+  ]
+ },
+ "spider_06_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_06_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_06_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_07_01_001.png": {
+  "offset": [
+   1.0,
+   2.0
+  ],
+  "source": [
+   70,
+   58
+  ]
+ },
+ "spider_07_01_2_001.png": {
+  "offset": [
+   3.0,
+   0.0
+  ],
+  "source": [
+   58,
+   36
+  ]
+ },
+ "spider_07_01_extra_001.png": {
+  "offset": [
+   9.0,
+   6.0
+  ],
+  "source": [
+   58,
+   58
+  ]
+ },
+ "spider_07_01_glow_001.png": {
+  "offset": [
+   1.0,
+   2.0
+  ],
+  "source": [
+   74,
+   62
+  ]
+ },
+ "spider_07_02_001.png": {
+  "offset": [
+   -3.0,
+   -1.0
+  ],
+  "source": [
+   28,
+   30
+  ]
+ },
+ "spider_07_02_2_001.png": {
+  "offset": [
+   -4.0,
+   -10.0
+  ],
+  "source": [
+   26,
+   28
+  ]
+ },
+ "spider_07_02_glow_001.png": {
+  "offset": [
+   -3.0,
+   -1.0
+  ],
+  "source": [
+   32,
+   34
+  ]
+ },
+ "spider_07_03_001.png": {
+  "offset": [
+   -2.0,
+   -5.0
+  ],
+  "source": [
+   30,
+   42
+  ]
+ },
+ "spider_07_03_2_001.png": {
+  "offset": [
+   0.0,
+   -13.0
+  ],
+  "source": [
+   18,
+   40
+  ]
+ },
+ "spider_07_03_glow_001.png": {
+  "offset": [
+   -3.0,
+   -5.0
+  ],
+  "source": [
+   36,
+   46
+  ]
+ },
+ "spider_07_04_001.png": {
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_07_04_2_001.png": {
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_07_04_glow_001.png": {
+  "offset": [
+   0.5,
+   -0.5
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_08_01_001.png": {
+  "offset": [
+   4.0,
+   0.0
+  ],
+  "source": [
+   78,
+   46
+  ]
+ },
+ "spider_08_01_2_001.png": {
+  "offset": [
+   -11.0,
+   4.0
+  ],
+  "source": [
+   36,
+   34
+  ]
+ },
+ "spider_08_01_extra_001.png": {
+  "offset": [
+   20.0,
+   5.0
+  ],
+  "source": [
+   74,
+   22
+  ]
+ },
+ "spider_08_01_glow_001.png": {
+  "offset": [
+   4.0,
+   0.0
+  ],
+  "source": [
+   82,
+   50
+  ]
+ },
+ "spider_08_02_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   24,
+   32
+  ]
+ },
+ "spider_08_02_2_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   22,
+   30
+  ]
+ },
+ "spider_08_02_glow_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   28,
+   36
+  ]
+ },
+ "spider_08_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   38
+  ]
+ },
+ "spider_08_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_08_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   42
+  ]
+ },
+ "spider_08_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_08_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   14
+  ]
+ },
+ "spider_08_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_09_01_001.png": {
+  "offset": [
+   1.0,
+   5.0
+  ],
+  "source": [
+   72,
+   66
+  ]
+ },
+ "spider_09_01_2_001.png": {
+  "offset": [
+   13.0,
+   8.0
+  ],
+  "source": [
+   70,
+   64
+  ]
+ },
+ "spider_09_01_extra_001.png": {
+  "offset": [
+   17.0,
+   2.0
+  ],
+  "source": [
+   66,
+   26
+  ]
+ },
+ "spider_09_01_glow_001.png": {
+  "offset": [
+   1.0,
+   5.0
+  ],
+  "source": [
+   76,
+   70
+  ]
+ },
+ "spider_09_02_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   24,
+   32
+  ]
+ },
+ "spider_09_02_2_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   22,
+   30
+  ]
+ },
+ "spider_09_02_glow_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   28,
+   36
+  ]
+ },
+ "spider_09_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   38
+  ]
+ },
+ "spider_09_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   16,
+   34
+  ]
+ },
+ "spider_09_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   42
+  ]
+ },
+ "spider_09_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_09_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   14
+  ]
+ },
+ "spider_09_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_10_01_001.png": {
+  "offset": [
+   4.0,
+   3.0
+  ],
+  "source": [
+   80,
+   58
+  ]
+ },
+ "spider_10_01_2_001.png": {
+  "offset": [
+   11.0,
+   9.0
+  ],
+  "source": [
+   80,
+   56
+  ]
+ },
+ "spider_10_01_extra_001.png": {
+  "offset": [
+   16.0,
+   0.0
+  ],
+  "source": [
+   56,
+   6
+  ]
+ },
+ "spider_10_01_glow_001.png": {
+  "offset": [
+   4.0,
+   4.0
+  ],
+  "source": [
+   84,
+   62
+  ]
+ },
+ "spider_10_02_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   26,
+   34
+  ]
+ },
+ "spider_10_02_2_001.png": {
+  "offset": [
+   -1.0,
+   3.0
+  ],
+  "source": [
+   12,
+   20
+  ]
+ },
+ "spider_10_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   38
+  ]
+ },
+ "spider_10_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   40
+  ]
+ },
+ "spider_10_03_2_001.png": {
+  "offset": [
+   0.0,
+   5.0
+  ],
+  "source": [
+   12,
+   26
+  ]
+ },
+ "spider_10_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   42
+  ]
+ },
+ "spider_10_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_10_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   14
+  ]
+ },
+ "spider_10_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_11_01_001.png": {
+  "offset": [
+   1.0,
+   2.0
+  ],
+  "source": [
+   68,
+   56
+  ]
+ },
+ "spider_11_01_2_001.png": {
+  "offset": [
+   2.0,
+   2.0
+  ],
+  "source": [
+   66,
+   52
+  ]
+ },
+ "spider_11_01_extra_001.png": {
+  "offset": [
+   21.0,
+   3.0
+  ],
+  "source": [
+   62,
+   12
+  ]
+ },
+ "spider_11_01_glow_001.png": {
+  "offset": [
+   1.0,
+   2.0
+  ],
+  "source": [
+   72,
+   60
+  ]
+ },
+ "spider_11_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   34
+  ]
+ },
+ "spider_11_02_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   20,
+   28
+  ]
+ },
+ "spider_11_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   38
+  ]
+ },
+ "spider_11_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   38
+  ]
+ },
+ "spider_11_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   20,
+   32
+  ]
+ },
+ "spider_11_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   42
+  ]
+ },
+ "spider_11_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_11_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_11_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_12_01_001.png": {
+  "offset": [
+   3.0,
+   0.0
+  ],
+  "source": [
+   66,
+   50
+  ]
+ },
+ "spider_12_01_2_001.png": {
+  "offset": [
+   4.0,
+   2.0
+  ],
+  "source": [
+   64,
+   40
+  ]
+ },
+ "spider_12_01_glow_001.png": {
+  "offset": [
+   3.0,
+   0.0
+  ],
+  "source": [
+   70,
+   54
+  ]
+ },
+ "spider_12_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   34
+  ]
+ },
+ "spider_12_02_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_12_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   38
+  ]
+ },
+ "spider_12_03_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   24,
+   40
+  ]
+ },
+ "spider_12_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_12_03_glow_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   28,
+   44
+  ]
+ },
+ "spider_12_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_12_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_12_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_13_01_001.png": {
+  "offset": [
+   -3.0,
+   3.0
+  ],
+  "source": [
+   86,
+   62
+  ]
+ },
+ "spider_13_01_2_001.png": {
+  "offset": [
+   6.0,
+   -2.0
+  ],
+  "source": [
+   66,
+   44
+  ]
+ },
+ "spider_13_01_extra_001.png": {
+  "offset": [
+   12.0,
+   1.0
+  ],
+  "source": [
+   70,
+   26
+  ]
+ },
+ "spider_13_01_glow_001.png": {
+  "offset": [
+   -3.0,
+   3.0
+  ],
+  "source": [
+   90,
+   66
+  ]
+ },
+ "spider_13_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   32
+  ]
+ },
+ "spider_13_02_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_13_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   36
+  ]
+ },
+ "spider_13_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   20,
+   36
+  ]
+ },
+ "spider_13_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_13_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   40
+  ]
+ },
+ "spider_13_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_13_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_13_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_14_01_001.png": {
+  "offset": [
+   0.0,
+   10.0
+  ],
+  "source": [
+   74,
+   92
+  ]
+ },
+ "spider_14_01_2_001.png": {
+  "offset": [
+   0.0,
+   9.0
+  ],
+  "source": [
+   70,
+   84
+  ]
+ },
+ "spider_14_01_glow_001.png": {
+  "offset": [
+   0.0,
+   9.0
+  ],
+  "source": [
+   78,
+   94
+  ]
+ },
+ "spider_14_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   32
+  ]
+ },
+ "spider_14_02_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   20,
+   30
+  ]
+ },
+ "spider_14_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   36
+  ]
+ },
+ "spider_14_03_001.png": {
+  "offset": [
+   -3.0,
+   0.0
+  ],
+  "source": [
+   28,
+   42
+  ]
+ },
+ "spider_14_03_2_001.png": {
+  "offset": [
+   -3.0,
+   0.0
+  ],
+  "source": [
+   24,
+   36
+  ]
+ },
+ "spider_14_03_glow_001.png": {
+  "offset": [
+   -3.0,
+   0.0
+  ],
+  "source": [
+   32,
+   46
+  ]
+ },
+ "spider_14_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_14_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_14_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_15_01_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   62,
+   42
+  ]
+ },
+ "spider_15_01_2_001.png": {
+  "offset": [
+   3.0,
+   0.0
+  ],
+  "source": [
+   52,
+   38
+  ]
+ },
+ "spider_15_01_extra_001.png": {
+  "offset": [
+   7.0,
+   4.0
+  ],
+  "source": [
+   40,
+   26
+  ]
+ },
+ "spider_15_01_glow_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   66,
+   46
+  ]
+ },
+ "spider_15_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   34
+  ]
+ },
+ "spider_15_02_2_001.png": {
+  "offset": [
+   0.0,
+   -3.0
+  ],
+  "source": [
+   16,
+   26
+  ]
+ },
+ "spider_15_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   38
+  ]
+ },
+ "spider_15_03_001.png": {
+  "offset": [
+   -3.0,
+   1.0
+  ],
+  "source": [
+   28,
+   40
+  ]
+ },
+ "spider_15_03_2_001.png": {
+  "offset": [
+   -2.0,
+   -3.0
+  ],
+  "source": [
+   20,
+   30
+  ]
+ },
+ "spider_15_03_glow_001.png": {
+  "offset": [
+   -3.0,
+   0.0
+  ],
+  "source": [
+   32,
+   42
+  ]
+ },
+ "spider_15_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_15_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_15_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_16_01_001.png": {
+  "offset": [
+   8.0,
+   8.0
+  ],
+  "source": [
+   66,
+   82
+  ]
+ },
+ "spider_16_01_2_001.png": {
+  "offset": [
+   13.0,
+   -3.0
+  ],
+  "source": [
+   58,
+   32
+  ]
+ },
+ "spider_16_01_extra_001.png": {
+  "offset": [
+   15.0,
+   4.0
+  ],
+  "source": [
+   50,
+   16
+  ]
+ },
+ "spider_16_01_glow_001.png": {
+  "offset": [
+   8.0,
+   8.0
+  ],
+  "source": [
+   70,
+   86
+  ]
+ },
+ "spider_16_02_001.png": {
+  "offset": [
+   -2.0,
+   0.0
+  ],
+  "source": [
+   28,
+   34
+  ]
+ },
+ "spider_16_02_2_001.png": {
+  "offset": [
+   -2.0,
+   -7.0
+  ],
+  "source": [
+   24,
+   30
+  ]
+ },
+ "spider_16_02_glow_001.png": {
+  "offset": [
+   -2.0,
+   0.0
+  ],
+  "source": [
+   32,
+   38
+  ]
+ },
+ "spider_16_03_001.png": {
+  "offset": [
+   -2.0,
+   0.0
+  ],
+  "source": [
+   28,
+   42
+  ]
+ },
+ "spider_16_03_2_001.png": {
+  "offset": [
+   -2.0,
+   -9.0
+  ],
+  "source": [
+   24,
+   38
+  ]
+ },
+ "spider_16_03_glow_001.png": {
+  "offset": [
+   -2.0,
+   0.0
+  ],
+  "source": [
+   32,
+   46
+  ]
+ },
+ "spider_16_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_16_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_16_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ },
+ "spider_17_01_001.png": {
+  "offset": [
+   3.0,
+   2.0
+  ],
+  "source": [
+   78,
+   54
+  ]
+ },
+ "spider_17_01_2_001.png": {
+  "offset": [
+   3.0,
+   2.0
+  ],
+  "source": [
+   74,
+   52
+  ]
+ },
+ "spider_17_01_extra_001.png": {
+  "offset": [
+   21.0,
+   5.0
+  ],
+  "source": [
+   70,
+   16
+  ]
+ },
+ "spider_17_01_glow_001.png": {
+  "offset": [
+   3.0,
+   2.0
+  ],
+  "source": [
+   82,
+   58
+  ]
+ },
+ "spider_17_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   32
+  ]
+ },
+ "spider_17_02_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   30
+  ]
+ },
+ "spider_17_02_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   36
+  ]
+ },
+ "spider_17_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   24,
+   40
+  ]
+ },
+ "spider_17_03_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   22,
+   34
+  ]
+ },
+ "spider_17_03_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   44
+  ]
+ },
+ "spider_17_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   28,
+   18
+  ]
+ },
+ "spider_17_04_2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   2,
+   2
+  ]
+ },
+ "spider_17_04_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   22
+  ]
+ }
+}

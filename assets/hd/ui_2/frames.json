@@ -1,0 +1,202 @@
+{
+ "GJ_compiledtable.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   800,
+   480
+  ]
+ },
+ "GJ_createbtn.png": {
+  "offset": [
+   5.0,
+   -5.0
+  ],
+  "source": [
+   209,
+   209
+  ]
+ },
+ "GJ_creatorBtn_001.png": {
+  "offset": [
+   3.0,
+   -3.0
+  ],
+  "source": [
+   140,
+   140
+  ]
+ },
+ "GJ_playBtn_001.png": {
+  "offset": [
+   4.0,
+   -5.0
+  ],
+  "source": [
+   219,
+   219
+  ]
+ },
+ "GJ_savedbtn.png": {
+  "offset": [
+   5.0,
+   -5.0
+  ],
+  "source": [
+   209,
+   209
+  ]
+ },
+ "GJ_searchbtn.png": {
+  "offset": [
+   5.0,
+   -5.0
+  ],
+  "source": [
+   209,
+   209
+  ]
+ },
+ "player_special_01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   61,
+   60
+  ]
+ },
+ "player_special_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   61,
+   60
+  ]
+ },
+ "player_special_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "player_special_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   61,
+   60
+  ]
+ },
+ "player_special_05_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "player_special_06_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "player_special_07_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "settingsbtn.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   101,
+   108
+  ]
+ },
+ "statisticsbtn.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   101,
+   108
+  ]
+ },
+ "tutorial_01.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   610,
+   182
+  ]
+ },
+ "tutorial_02.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   610,
+   182
+  ]
+ },
+ "tutorial_03.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   610,
+   182
+  ]
+ },
+ "tutorial_04.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   610,
+   182
+  ]
+ },
+ "tutorial_05.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   610,
+   182
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+# Build output: `make` recreates these
+/build/
+/out/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors and OS
+*~
+*.swp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Stray files from Windows redirects (`> NUL` run inside MSYS2/WSL)
+/NUL

@@ -1,0 +1,7 @@
+@merge 40 0 1
+darken opacity=0.60 darkenTime=0.12
+window x=160 y=120 w=272 h=116 style=1
+label x=160 y=88 text="Delete saved level?" scale=0.65 align=CENTER
+label x=160 y=117 text="Remove this level from Saved Levels?" font=1 scale=0.64 align=CENTER tag="message"
+windowbutton x=100 y=149 style=5 text="Cancel" scale=0.60 action="cancel" w=104 h=27 keyBinds="B"
+windowbutton x=220 y=149 style=5 text="Delete" scale=0.60 action="confirm" w=104 h=27

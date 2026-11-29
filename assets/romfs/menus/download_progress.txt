@@ -1,0 +1,5 @@
+@merge 40 0 1
+label x=160 y=92 text="Connecting..." font=0 scale=0.6 align=CENTER parseTags=false tag="status"
+progressbar x=160 y=132 max_value=100 style=2 scale=0.75 tag="bar"
+label x=160 y=164 text="" font=1 scale=0.6 align=CENTER parseTags=false tag="percent"
+label x=160 y=200 text="B: cancel" font=1 scale=0.5 align=CENTER

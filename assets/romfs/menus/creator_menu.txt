@@ -1,0 +1,12 @@
+bggradient tag="gradient"
+
+image x=36 y=35 id=178 sy=-1.0
+image x=36 y=205 id=178
+
+button x=24 y=28 id=8 action="exit" keyBinds="B"
+
+button x=83 y=82 id=8 sheet=1 scale=0.72 action="create" tag="create_button"
+button x=160 y=82 id=6 sheet=1 scale=0.72 action="saved"
+button x=237 y=82 id=7 sheet=1 scale=0.72 action="search"
+button x=122 y=164 id=5 sheet=1 scale=0.72 action="external"
+button x=198 y=164 id=53 sheet=1 scale=0.72 action="extras"

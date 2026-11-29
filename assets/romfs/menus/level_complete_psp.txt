@@ -1,0 +1,6 @@
+@merge 40 0 1
+
+darken opacity=0.0 x=160 y=120 w=320 h=240 tag="endDarken,window" darkenTime=0.0 psphide=1
+
+button x=122 y=205 id=155 scale=0.6 action="restart" tag="window,bottomWindow" keyBinds="X"
+button x=198 y=205 id=111 scale=0.6 action="exit" tag="window,bottomWindow" keyBinds="B"

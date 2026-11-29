@@ -1,0 +1,17 @@
+bggradient color="#1764ef" tag="gradient_top"
+image x=36 y=205 id=178 tag="edge_left"
+image x=364 y=205 id=178 sx=-1.0 tag="edge_right"
+
+label x=200 y=33 text="Unknown" font=0 scale=0.68 align=CENTER tag="levelname" w=268 parseTags=false
+label x=200 y=51 text="By Unknown" font=2 scale=0.47 align=CENTER tag="creatorname" w=224 parseTags=false
+image x=101 y=93 id=251 scale=0.58 tag="difficultyface"
+label x=101 y=114 text="" font=2 scale=0.36 align=CENTER tag="stars"
+image x=111 y=139 id=197 scale=0.56
+label x=124 y=139 text="-" scale=0.38 align=LEFT tag="length"
+image x=192 y=139 id=58 scale=0.52
+label x=205 y=139 text="-" scale=0.38 align=LEFT tag="downloadcount" w=55
+image x=272 y=139 id=97 scale=0.52 tag="likeimage"
+label x=285 y=139 text="-" scale=0.38 align=LEFT tag="likecount" w=57
+
+label x=303 y=225 text="" font=1 scale=0.43 align=CENTER tag="levelid" psphide=1
+label x=200 y=142 text="" font=1 tag="description" psphide=1

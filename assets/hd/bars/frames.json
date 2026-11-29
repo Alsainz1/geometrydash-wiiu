@@ -1,0 +1,52 @@
+{
+ "GJ_progressBar_001.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   680,
+   40
+  ]
+ },
+ "slidergroove.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   420,
+   32
+  ]
+ },
+ "slidergroove_02.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   420,
+   22
+  ]
+ },
+ "sliderthumb.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   76,
+   76
+  ]
+ },
+ "sliderthumbsel.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   76,
+   76
+  ]
+ }
+}

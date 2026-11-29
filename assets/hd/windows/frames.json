@@ -1,0 +1,92 @@
+{
+ "GJ_button_01_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   80,
+   80
+  ]
+ },
+ "GJ_button_02_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   80,
+   80
+  ]
+ },
+ "GJ_button_04_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   80,
+   80
+  ]
+ },
+ "GJ_square01_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   160,
+   160
+  ]
+ },
+ "GJ_square02_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   160,
+   160
+  ]
+ },
+ "GJ_square05_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   160,
+   160
+  ]
+ },
+ "square01_001_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   188,
+   188
+  ]
+ },
+ "square02b_001_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   160,
+   160
+  ]
+ },
+ "square02b_002_atlas.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   160,
+   160
+  ]
+ }
+}

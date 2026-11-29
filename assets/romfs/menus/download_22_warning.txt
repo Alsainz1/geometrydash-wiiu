@@ -1,0 +1,7 @@
+@merge 40 0 1
+darken opacity=0.5 darkenTime=0.15
+window x=160 y=120 w=310 h=155 style=1
+label x=160 y=65 text="Detected 2.2 level" font=2 scale=0.8 align=CENTER
+label x=160 y=114 w=274 font=1 scale=0.72 align=CENTER text="This level was made for 2.2, but this port doesnt<p>support it, however, you can still download the<p>level, but its not recommended."
+windowbutton x=99 y=172 style=5 text="Cancel" scale=0.8 action="no" font=2 w=122 h=34 keyBinds="B"
+windowbutton x=221 y=172 style=5 text="Download" scale=0.8 action="yes" font=2 w=132 h=34

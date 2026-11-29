@@ -1,0 +1,3 @@
+bggradient color="#276cdb"
+image x=36 y=205 id=178 tag="edge_left"
+image x=364 y=205 id=178 sx=-1.0 tag="edge_right"

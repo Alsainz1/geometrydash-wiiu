@@ -1,0 +1,4122 @@
+{
+ "GJLargeLock_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   121,
+   145
+  ]
+ },
+ "GJ_BPMOffBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_BPMOnBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_achBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   102,
+   108
+  ]
+ },
+ "GJ_achImage_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "GJ_adChestBtn_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   115,
+   131
+  ]
+ },
+ "GJ_arrow_01_001.png": {
+  "offset": [
+   1.0,
+   -2.0
+  ],
+  "source": [
+   65,
+   81
+  ]
+ },
+ "GJ_arrow_02_001.png": {
+  "offset": [
+   1.0,
+   -2.0
+  ],
+  "source": [
+   65,
+   80
+  ]
+ },
+ "GJ_arrow_03_001.png": {
+  "offset": [
+   1.0,
+   -2.0
+  ],
+  "source": [
+   65,
+   80
+  ]
+ },
+ "GJ_audioOffBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_audioOnBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_autoOffBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_autoOnBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_backBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   99,
+   102
+  ]
+ },
+ "GJ_bigDiamond_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   106,
+   97
+  ]
+ },
+ "GJ_bigDiamond_glow_001.png": {
+  "offset": [
+   0.0,
+   2.0
+  ],
+  "source": [
+   113,
+   109
+  ]
+ },
+ "GJ_bigDiamond_noShadow_001.png": {
+  "offset": [
+   0.0,
+   2.0
+  ],
+  "source": [
+   87,
+   85
+  ]
+ },
+ "GJ_bigKey_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   85,
+   51
+  ]
+ },
+ "GJ_bigKey_glow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   128,
+   95
+  ]
+ },
+ "GJ_bigStar_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   92,
+   99
+  ]
+ },
+ "GJ_bigStar_glow_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   137,
+   144
+  ]
+ },
+ "GJ_bigStar_noShadow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   81,
+   82
+  ]
+ },
+ "GJ_cancelDownloadBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_changeSongBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_chatBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_chatBtn_01_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   37,
+   35
+  ]
+ },
+ "GJ_chatBtn_02_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   32,
+   35
+  ]
+ },
+ "GJ_checkOff_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   62,
+   62
+  ]
+ },
+ "GJ_checkOn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   70,
+   69
+  ]
+ },
+ "GJ_checkpointBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   146,
+   96
+  ]
+ },
+ "GJ_chrSel_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   167,
+   79
+  ]
+ },
+ "GJ_closeBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_coinsIcon2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "GJ_coinsIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "GJ_coinsIcon_gray_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "GJ_colorBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   71,
+   73
+  ]
+ },
+ "GJ_commentSide2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   15,
+   60
+  ]
+ },
+ "GJ_commentSide_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   15,
+   60
+  ]
+ },
+ "GJ_commentTop2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   709,
+   44
+  ]
+ },
+ "GJ_commentTop_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   709,
+   44
+  ]
+ },
+ "GJ_completesIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   49,
+   47
+  ]
+ },
+ "GJ_copyBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_copyBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_copyStateBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_createLinesBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   120,
+   123
+  ]
+ },
+ "GJ_dailyRewardBtn_001.png": {
+  "offset": [
+   1.0,
+   -4.0
+  ],
+  "source": [
+   97,
+   92
+  ]
+ },
+ "GJ_deSelBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_deSelBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_deleteAllIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   53,
+   23
+  ]
+ },
+ "GJ_deleteBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_deleteIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   48,
+   48
+  ]
+ },
+ "GJ_deleteServerBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_deleteSongBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_demonIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   53,
+   51
+  ]
+ },
+ "GJ_diamondsIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   43,
+   38
+  ]
+ },
+ "GJ_dislikeBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_dislikesIcon_001.png": {
+  "offset": [
+   0.0,
+   -13.0
+  ],
+  "source": [
+   47,
+   73
+  ]
+ },
+ "GJ_downloadBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_downloadsIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   47,
+   47
+  ]
+ },
+ "GJ_duplicateBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_duplicateLockedBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_duplicateObjectBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_duplicateObjectBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_editBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   156,
+   163
+  ]
+ },
+ "GJ_editHSVBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_editModeBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   94
+  ]
+ },
+ "GJ_editObjBtn3_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_editObjBtn4_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_epicCoin2_001.png": {
+  "offset": [
+   0.0,
+   15.0
+  ],
+  "source": [
+   99,
+   135
+  ]
+ },
+ "GJ_epicCoin3_001.png": {
+  "offset": [
+   -2.0,
+   14.0
+  ],
+  "source": [
+   118,
+   135
+  ]
+ },
+ "GJ_epicCoin_001.png": {
+  "offset": [
+   0.0,
+   17.0
+  ],
+  "source": [
+   97,
+   133
+  ]
+ },
+ "GJ_extendedIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   47,
+   46
+  ]
+ },
+ "GJ_featuredCoin_001.png": {
+  "offset": [
+   0.0,
+   11.0
+  ],
+  "source": [
+   84,
+   108
+  ]
+ },
+ "GJ_featuredIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   47,
+   40
+  ]
+ },
+ "GJ_filterIcon_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   53,
+   50
+  ]
+ },
+ "GJ_followTxt_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   103,
+   38
+  ]
+ },
+ "GJ_freeStuffBtn_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   101,
+   95
+  ]
+ },
+ "GJ_garageBtn_001.png": {
+  "offset": [
+   3.0,
+   -3.0
+  ],
+  "source": [
+   140,
+   140
+  ]
+ },
+ "GJ_getSongInfoBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_goToLayerBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_groupIDBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_groupIDBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_hammerIcon_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   50,
+   43
+  ]
+ },
+ "GJ_helpBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_helpBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_hsv2Btn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_hsvBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_infoBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_infoIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   47,
+   46
+  ]
+ },
+ "GJ_levelComplete_001.png": {
+  "offset": [
+   3.0,
+   -3.0
+  ],
+  "source": [
+   758,
+   93
+  ]
+ },
+ "GJ_levelLeaderboardBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_like2Btn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_like2Btn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_likeBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_likeBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_likesIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   48,
+   47
+  ]
+ },
+ "GJ_listAddBtn_001.png": {
+  "offset": [
+   -1.0,
+   0.0
+  ],
+  "source": [
+   67,
+   59
+  ]
+ },
+ "GJ_lockGray_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   46,
+   55
+  ]
+ },
+ "GJ_lock_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   46,
+   55
+  ]
+ },
+ "GJ_lock_open_001.png": {
+  "offset": [
+   0.0,
+   -5.0
+  ],
+  "source": [
+   45,
+   71
+  ]
+ },
+ "GJ_longBtn01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   184,
+   61
+  ]
+ },
+ "GJ_longBtn02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   184,
+   61
+  ]
+ },
+ "GJ_longBtn03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   337,
+   61
+  ]
+ },
+ "GJ_longBtn04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   225,
+   61
+  ]
+ },
+ "GJ_longBtn05_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   79,
+   61
+  ]
+ },
+ "GJ_longBtn06_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   79,
+   61
+  ]
+ },
+ "GJ_longBtn07_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   79,
+   61
+  ]
+ },
+ "GJ_lvlEditWorld_001.png": {
+  "offset": [
+   4.0,
+   3.0
+  ],
+  "source": [
+   133,
+   78
+  ]
+ },
+ "GJ_lvlEdit_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   116,
+   78
+  ]
+ },
+ "GJ_menuBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   123,
+   129
+  ]
+ },
+ "GJ_moonsIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   38,
+   38
+  ]
+ },
+ "GJ_musicIcon_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   49,
+   52
+  ]
+ },
+ "GJ_musicLibraryBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   102,
+   108
+  ]
+ },
+ "GJ_musicOffBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_musicOnBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_myLevelsTxt_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   67,
+   23
+  ]
+ },
+ "GJ_myListsTxt_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   97,
+   38
+  ]
+ },
+ "GJ_myServerBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_nameTxt_001.png": {
+  "offset": [
+   0.0,
+   -3.0
+  ],
+  "source": [
+   176,
+   82
+  ]
+ },
+ "GJ_newBest_001.png": {
+  "offset": [
+   3.0,
+   -3.0
+  ],
+  "source": [
+   579,
+   103
+  ]
+ },
+ "GJ_newBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   107,
+   110
+  ]
+ },
+ "GJ_ngBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   102,
+   108
+  ]
+ },
+ "GJ_normalBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   123,
+   129
+  ]
+ },
+ "GJ_noteIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   43,
+   46
+  ]
+ },
+ "GJ_optionsBtn02_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_optionsBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   101,
+   108
+  ]
+ },
+ "GJ_optionsTxt_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   125,
+   47
+  ]
+ },
+ "GJ_orderUpBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   99,
+   102
+  ]
+ },
+ "GJ_paintBtn_001.png": {
+  "offset": [
+   1.0,
+   -2.0
+  ],
+  "source": [
+   81,
+   73
+  ]
+ },
+ "GJ_pasteBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_pasteBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_pasteColorBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_pasteStateBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "GJ_pauseBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_pauseBtn_clean_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   48,
+   48
+  ]
+ },
+ "GJ_pauseEditorBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_plainBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   94
+  ]
+ },
+ "GJ_playBtn2_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   157,
+   163
+  ]
+ },
+ "GJ_playEditorBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_playMusicBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_plus2Btn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   44,
+   47
+  ]
+ },
+ "GJ_plus3Btn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   41,
+   43
+  ]
+ },
+ "GJ_plusBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_pointsIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   47,
+   47
+  ]
+ },
+ "GJ_practiceBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   123,
+   129
+  ]
+ },
+ "GJ_practiceComplete_001.png": {
+  "offset": [
+   3.0,
+   -3.0
+  ],
+  "source": [
+   756,
+   78
+  ]
+ },
+ "GJ_practiceTxt_001.png": {
+  "offset": [
+   0.0,
+   -3.0
+  ],
+  "source": [
+   139,
+   82
+  ]
+ },
+ "GJ_profileButton_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   110,
+   116
+  ]
+ },
+ "GJ_rateDiffBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_rateDiffBtnMod_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   94
+  ]
+ },
+ "GJ_rateDiffBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_redoBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_removeCheckBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   93,
+   96
+  ]
+ },
+ "GJ_replayBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   123,
+   129
+  ]
+ },
+ "GJ_replayFullBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   123,
+   129
+  ]
+ },
+ "GJ_reportBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_resetBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   52,
+   55
+  ]
+ },
+ "GJ_restartCheckBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_rewardBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   107,
+   106
+  ]
+ },
+ "GJ_rotationControlBtn01_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   59,
+   62
+  ]
+ },
+ "GJ_rotationControlBtn02_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   59,
+   62
+  ]
+ },
+ "GJ_sDownloadIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   30
+  ]
+ },
+ "GJ_sFollowedIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   31,
+   29
+  ]
+ },
+ "GJ_sFriendsIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   35,
+   29
+  ]
+ },
+ "GJ_sLikeIcon_001.png": {
+  "offset": [
+   0.0,
+   2.0
+  ],
+  "source": [
+   31,
+   37
+  ]
+ },
+ "GJ_sMagicIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   33,
+   30
+  ]
+ },
+ "GJ_sModIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   31,
+   31
+  ]
+ },
+ "GJ_sRecentIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   31,
+   29
+  ]
+ },
+ "GJ_sStarsIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   29
+  ]
+ },
+ "GJ_sTrendingIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   33,
+   25
+  ]
+ },
+ "GJ_savedSongsBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   120,
+   123
+  ]
+ },
+ "GJ_selectSongBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_selectSongOnBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_select_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   76
+  ]
+ },
+ "GJ_shardsBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   71,
+   74
+  ]
+ },
+ "GJ_shareBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   156,
+   163
+  ]
+ },
+ "GJ_sideArt_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   143,
+   141
+  ]
+ },
+ "GJ_smallModeIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   47,
+   46
+  ]
+ },
+ "GJ_sortIcon_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   54,
+   48
+  ]
+ },
+ "GJ_starBtn2_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_starBtnMod_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_starBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_starsIcon_001.png": {
+  "offset": [
+   0.0,
+   1.0
+  ],
+  "source": [
+   47,
+   49
+  ]
+ },
+ "GJ_starsIcon_gray_001.png": {
+  "offset": [
+   0.0,
+   1.0
+  ],
+  "source": [
+   47,
+   49
+  ]
+ },
+ "GJ_statsBtn_001.png": {
+  "offset": [
+   1.0,
+   -3.0
+  ],
+  "source": [
+   101,
+   108
+  ]
+ },
+ "GJ_stopEditorBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_stopMusicBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_stuffTxt_001.png": {
+  "offset": [
+   7.0,
+   -3.0
+  ],
+  "source": [
+   150,
+   49
+  ]
+ },
+ "GJ_tabOff_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   64,
+   35
+  ]
+ },
+ "GJ_tabOn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   64,
+   35
+  ]
+ },
+ "GJ_table_bottom_001.png": {
+  "offset": [
+   0.0,
+   7.0
+  ],
+  "source": [
+   778,
+   103
+  ]
+ },
+ "GJ_table_corner_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   33,
+   33
+  ]
+ },
+ "GJ_table_side_001.png": {
+  "offset": [
+   5.0,
+   0.0
+  ],
+  "source": [
+   60,
+   128
+  ]
+ },
+ "GJ_table_top02_001.png": {
+  "offset": [
+   0.0,
+   -24.0
+  ],
+  "source": [
+   788,
+   108
+  ]
+ },
+ "GJ_table_top_001.png": {
+  "offset": [
+   0.0,
+   -7.0
+  ],
+  "source": [
+   788,
+   108
+  ]
+ },
+ "GJ_timeIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "GJ_topBar_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   613,
+   72
+  ]
+ },
+ "GJ_trashBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   82,
+   85
+  ]
+ },
+ "GJ_undoBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_unlockTxt_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   212,
+   36
+  ]
+ },
+ "GJ_updateBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   95
+  ]
+ },
+ "GJ_viewLevelsBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   92,
+   94
+  ]
+ },
+ "GJ_viewProfileTxt_001.png": {
+  "offset": [
+   0.0,
+   -3.0
+  ],
+  "source": [
+   167,
+   45
+  ]
+ },
+ "GJ_yourProfileTxt_001.png": {
+  "offset": [
+   0.0,
+   3.0
+  ],
+  "source": [
+   102,
+   75
+  ]
+ },
+ "GJ_zoomInBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "GJ_zoomOutBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   76,
+   79
+  ]
+ },
+ "PBtn_Arrow_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   31,
+   25
+  ]
+ },
+ "achievementGlow_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   162,
+   46
+  ]
+ },
+ "backArrowPlain_01_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   59,
+   62
+  ]
+ },
+ "bonusShard2Small_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   35,
+   38
+  ]
+ },
+ "btn_chatHistory_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   63
+  ]
+ },
+ "collaborationIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   23,
+   23
+  ]
+ },
+ "communityCreditsBtn_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   83,
+   81
+  ]
+ },
+ "controllerBtn_A_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   52,
+   55
+  ]
+ },
+ "controllerBtn_B_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   52,
+   55
+  ]
+ },
+ "controllerBtn_Back_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   45
+  ]
+ },
+ "controllerBtn_DPad_Down_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   63
+  ]
+ },
+ "controllerBtn_DPad_Left_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   63
+  ]
+ },
+ "controllerBtn_DPad_Right_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   63
+  ]
+ },
+ "controllerBtn_DPad_Up_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   63
+  ]
+ },
+ "controllerBtn_LThumb_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   52,
+   55
+  ]
+ },
+ "controllerBtn_RThumb_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   52,
+   55
+  ]
+ },
+ "controllerBtn_Start_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   45
+  ]
+ },
+ "controllerBtn_X_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   52,
+   55
+  ]
+ },
+ "controllerBtn_Y_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   52,
+   55
+  ]
+ },
+ "currencyDiamondIcon_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   54,
+   38
+  ]
+ },
+ "currencyOrbIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   40,
+   37
+  ]
+ },
+ "currencyOrb_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   40,
+   42
+  ]
+ },
+ "dailyLevelCorner_001.png": {
+  "offset": [
+   -1.0,
+   -1.0
+  ],
+  "source": [
+   99,
+   99
+  ]
+ },
+ "dailyLevelLabel_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   458,
+   75
+  ]
+ },
+ "deleteFilter_custom_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   55,
+   52
+  ]
+ },
+ "deleteFilter_details_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   52,
+   53
+  ]
+ },
+ "deleteFilter_none_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   41,
+   52
+  ]
+ },
+ "deleteFilter_static_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   53,
+   53
+  ]
+ },
+ "developedBy_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   132,
+   33
+  ]
+ },
+ "diamond_small01_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   27,
+   27
+  ]
+ },
+ "diffIcon_00_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "diffIcon_01_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "diffIcon_02_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "diffIcon_03_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "diffIcon_04_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "diffIcon_05_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "diffIcon_06_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   67,
+   64
+  ]
+ },
+ "diffIcon_07_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   66,
+   61
+  ]
+ },
+ "diffIcon_08_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   69,
+   61
+  ]
+ },
+ "diffIcon_09_btn_001.png": {
+  "offset": [
+   0.0,
+   1.0
+  ],
+  "source": [
+   74,
+   67
+  ]
+ },
+ "diffIcon_10_btn_001.png": {
+  "offset": [
+   0.0,
+   2.0
+  ],
+  "source": [
+   80,
+   72
+  ]
+ },
+ "diffIcon_auto_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "difficultySelected_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   66,
+   66
+  ]
+ },
+ "difficulty_00_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   87
+  ]
+ },
+ "difficulty_01_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   87
+  ]
+ },
+ "difficulty_02_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   86,
+   87
+  ]
+ },
+ "difficulty_03_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   85
+  ]
+ },
+ "difficulty_04_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   85,
+   85
+  ]
+ },
+ "difficulty_05_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   76,
+   87
+  ]
+ },
+ "difficulty_06_btn2_001.png": {
+  "offset": [
+   0.0,
+   -8.0
+  ],
+  "source": [
+   72,
+   123
+  ]
+ },
+ "difficulty_06_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   72,
+   90
+  ]
+ },
+ "difficulty_07_btn2_001.png": {
+  "offset": [
+   0.0,
+   -9.0
+  ],
+  "source": [
+   71,
+   124
+  ]
+ },
+ "difficulty_07_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   72,
+   86
+  ]
+ },
+ "difficulty_08_btn2_001.png": {
+  "offset": [
+   0.0,
+   -9.0
+  ],
+  "source": [
+   81,
+   123
+  ]
+ },
+ "difficulty_08_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   72,
+   86
+  ]
+ },
+ "difficulty_09_btn2_001.png": {
+  "offset": [
+   0.0,
+   -8.0
+  ],
+  "source": [
+   76,
+   123
+  ]
+ },
+ "difficulty_09_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   74,
+   90
+  ]
+ },
+ "difficulty_10_btn2_001.png": {
+  "offset": [
+   0.0,
+   -6.0
+  ],
+  "source": [
+   97,
+   123
+  ]
+ },
+ "difficulty_10_btn_001.png": {
+  "offset": [
+   0.0,
+   1.0
+  ],
+  "source": [
+   80,
+   95
+  ]
+ },
+ "difficulty_auto_btn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   87
+  ]
+ },
+ "edit_addCBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   58,
+   58
+  ]
+ },
+ "edit_areaModeBtn01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   33,
+   27
+  ]
+ },
+ "edit_areaModeBtn02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   33,
+   27
+  ]
+ },
+ "edit_areaModeBtn03_001.png": {
+  "offset": [
+   6.0,
+   0.0
+  ],
+  "source": [
+   33,
+   27
+  ]
+ },
+ "edit_areaModeBtn03b_001.png": {
+  "offset": [
+   6.0,
+   0.0
+  ],
+  "source": [
+   33,
+   27
+  ]
+ },
+ "edit_areaModeBtn04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   33,
+   33
+  ]
+ },
+ "edit_areaModeBtn05_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   33,
+   33
+  ]
+ },
+ "edit_buildBtn_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   62,
+   60
+  ]
+ },
+ "edit_ccwBtn_001.png": {
+  "offset": [
+   0.0,
+   1.0
+  ],
+  "source": [
+   55,
+   61
+  ]
+ },
+ "edit_cwBtn_001.png": {
+  "offset": [
+   0.0,
+   1.0
+  ],
+  "source": [
+   53,
+   61
+  ]
+ },
+ "edit_delBtnSmall_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   26,
+   26
+  ]
+ },
+ "edit_delBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   36,
+   50
+  ]
+ },
+ "edit_delCBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   58,
+   21
+  ]
+ },
+ "edit_deleteBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   59
+  ]
+ },
+ "edit_deselectBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   64,
+   32
+  ]
+ },
+ "edit_downBtn2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   37,
+   40
+  ]
+ },
+ "edit_downBtn3_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   38,
+   40
+  ]
+ },
+ "edit_downBtn5_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   42,
+   29
+  ]
+ },
+ "edit_downBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   42,
+   29
+  ]
+ },
+ "edit_editBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   50,
+   60
+  ]
+ },
+ "edit_enableRotateBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   58,
+   51
+  ]
+ },
+ "edit_findBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   40,
+   40
+  ]
+ },
+ "edit_flipXBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   62,
+   31
+  ]
+ },
+ "edit_flipYBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   31,
+   62
+  ]
+ },
+ "edit_freeMoveBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   56,
+   39
+  ]
+ },
+ "edit_freeRotateBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   50,
+   56
+  ]
+ },
+ "edit_leftBtn2_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   44,
+   37
+  ]
+ },
+ "edit_leftBtn3_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   44,
+   37
+  ]
+ },
+ "edit_leftBtn5_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   29,
+   42
+  ]
+ },
+ "edit_leftBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   29,
+   42
+  ]
+ },
+ "edit_rightBtn2_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   44,
+   37
+  ]
+ },
+ "edit_rightBtn3_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   44,
+   37
+  ]
+ },
+ "edit_rightBtn5_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   29,
+   42
+  ]
+ },
+ "edit_rightBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   29,
+   42
+  ]
+ },
+ "edit_rotate45lBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   50,
+   55
+  ]
+ },
+ "edit_rotate45rBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   50,
+   55
+  ]
+ },
+ "edit_rotateSnapBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   50,
+   55
+  ]
+ },
+ "edit_snapBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   58,
+   53
+  ]
+ },
+ "edit_swipeBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   61,
+   15
+  ]
+ },
+ "edit_upBtn2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   37,
+   40
+  ]
+ },
+ "edit_upBtn3_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   37,
+   40
+  ]
+ },
+ "edit_upBtn5_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   42,
+   29
+  ]
+ },
+ "edit_upBtn_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   42,
+   29
+  ]
+ },
+ "edit_vLine_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   3,
+   158
+  ]
+ },
+ "exMark_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   38,
+   87
+  ]
+ },
+ "explosionIcon_01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "featuredLabel_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   389,
+   76
+  ]
+ },
+ "fireShardBig_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   55,
+   71
+  ]
+ },
+ "fireShardSmall_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   21,
+   27
+  ]
+ },
+ "folderIcon_001.png": {
+  "offset": [
+   1.0,
+   -2.0
+  ],
+  "source": [
+   80,
+   62
+  ]
+ },
+ "friends_tab_off_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   184,
+   62
+  ]
+ },
+ "friends_tab_on_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   184,
+   62
+  ]
+ },
+ "garageRope_001.png": {
+  "offset": [
+   1.0,
+   3.0
+  ],
+  "source": [
+   76,
+   141
+  ]
+ },
+ "gauntletCorner_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   140,
+   139
+  ]
+ },
+ "gj_ballBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_ballBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_birdBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_birdBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_dartBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_dartBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_discordIcon_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   64,
+   61
+  ]
+ },
+ "gj_explosionBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_explosionBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_fbIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   63,
+   63
+  ]
+ },
+ "gj_findBtnOff_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "gj_findBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   66,
+   69
+  ]
+ },
+ "gj_folderBtn_001.png": {
+  "offset": [
+   0.0,
+   3.0
+  ],
+  "source": [
+   69,
+   63
+  ]
+ },
+ "gj_globalRankTxt_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   86,
+   18
+  ]
+ },
+ "gj_heartOff_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "gj_heartOn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "gj_iconBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_iconBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_jetpackBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_jetpackBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_linkBtnOff_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   63
+  ]
+ },
+ "gj_linkBtn_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   60,
+   63
+  ]
+ },
+ "gj_navDotBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   41,
+   44
+  ]
+ },
+ "gj_navDotBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   41,
+   44
+  ]
+ },
+ "gj_robotBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_robotBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_shipBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_shipBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_spiderBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_spiderBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_streakBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_streakBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_swingBtn_off_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "gj_swingBtn_on_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   64,
+   67
+  ]
+ },
+ "global_tab_off_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   185,
+   64
+  ]
+ },
+ "global_tab_on_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   184,
+   65
+  ]
+ },
+ "groundSquareShadow_001.png": {
+  "offset": [
+   -2.0,
+   0.0
+  ],
+  "source": [
+   256,
+   256
+  ]
+ },
+ "highObjectIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   23,
+   23
+  ]
+ },
+ "iceShardBig_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   55,
+   71
+  ]
+ },
+ "iceShardSmall_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   21,
+   27
+  ]
+ },
+ "lavaShardBig_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   55,
+   71
+  ]
+ },
+ "lavaShardSmall_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   21,
+   27
+  ]
+ },
+ "levelLeaderboard_friendsBtn_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   70,
+   67
+  ]
+ },
+ "levelLeaderboard_globalBtn_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   70,
+   67
+  ]
+ },
+ "levelLeaderboard_globalWeeklyBtn_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   70,
+   67
+  ]
+ },
+ "levelLeaderboard_localBtn_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   70,
+   67
+  ]
+ },
+ "miniSkull_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   56,
+   53
+  ]
+ },
+ "modBadge_01_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "modBadge_02_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "modBadge_03_001.png": {
+  "offset": [
+   1.0,
+   -1.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "moon_small01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   21,
+   25
+  ]
+ },
+ "navArrowBtn_001.png": {
+  "offset": [
+   0.0,
+   -5.0
+  ],
+  "source": [
+   53,
+   131
+  ]
+ },
+ "newMusicIcon2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   34
+  ]
+ },
+ "newMusicIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   32,
+   34
+  ]
+ },
+ "playerSquare_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "player_special_01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   61,
+   60
+  ]
+ },
+ "player_special_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   61,
+   60
+  ]
+ },
+ "player_special_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "player_special_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   61,
+   60
+  ]
+ },
+ "player_special_05_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "player_special_06_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "player_special_07_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "poisonShardBig_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   55,
+   71
+  ]
+ },
+ "poisonShardSmall_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   21,
+   27
+  ]
+ },
+ "poweredBy_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   123,
+   33
+  ]
+ },
+ "rankIcon_1_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   66,
+   53
+  ]
+ },
+ "rankIcon_all_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   40,
+   31
+  ]
+ },
+ "rankIcon_top1000_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   44,
+   35
+  ]
+ },
+ "rankIcon_top100_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   54,
+   43
+  ]
+ },
+ "rankIcon_top10_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   62,
+   50
+  ]
+ },
+ "rankIcon_top200_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   50,
+   40
+  ]
+ },
+ "rankIcon_top500_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   46,
+   36
+  ]
+ },
+ "rankIcon_top50_001.png": {
+  "offset": [
+   1.0,
+   0.0
+  ],
+  "source": [
+   58,
+   46
+  ]
+ },
+ "rewardCorner_001.png": {
+  "offset": [
+   -1.0,
+   -1.0
+  ],
+  "source": [
+   99,
+   99
+  ]
+ },
+ "rewardsLabel_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   372,
+   75
+  ]
+ },
+ "robtoplogo_small.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   200,
+   56
+  ]
+ },
+ "secretCoinUI2_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   88,
+   87
+  ]
+ },
+ "secretCoinUI_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   88,
+   87
+  ]
+ },
+ "secretDoorBtn2_closed_001.png": {
+  "offset": [
+   1.0,
+   -6.0
+  ],
+  "source": [
+   104,
+   146
+  ]
+ },
+ "secretDoorBtn2_open_001.png": {
+  "offset": [
+   -18.0,
+   -6.0
+  ],
+  "source": [
+   173,
+   146
+  ]
+ },
+ "secretDoorBtn_closed_001.png": {
+  "offset": [
+   1.0,
+   -4.0
+  ],
+  "source": [
+   70,
+   97
+  ]
+ },
+ "secretDoorBtn_open_001.png": {
+  "offset": [
+   -11.0,
+   -4.0
+  ],
+  "source": [
+   115,
+   97
+  ]
+ },
+ "shineBurst_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   86,
+   85
+  ]
+ },
+ "smallDot.png": {
+  "offset": [
+   0,
+   0
+  ],
+  "source": [
+   16,
+   16
+  ]
+ },
+ "star_small01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   25,
+   25
+  ]
+ },
+ "storeItemIcon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   39,
+   42
+  ]
+ },
+ "tier1Icon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "tier2Icon_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   46,
+   46
+  ]
+ },
+ "top_tab_off_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   184,
+   64
+  ]
+ },
+ "top_tab_on_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   184,
+   65
+  ]
+ },
+ "uiDot_001.png": {
+  "offset": [
+   0.0,
+   -1.0
+  ],
+  "source": [
+   16,
+   19
+  ]
+ },
+ "usercoin_small01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   25,
+   26
+  ]
+ }
+}

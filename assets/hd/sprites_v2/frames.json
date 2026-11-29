@@ -1,0 +1,142 @@
+{
+ "d_gradient_04_001.png": {
+  "offset": [
+   6.0,
+   0.0
+  ],
+  "source": [
+   40,
+   40
+  ]
+ },
+ "d_gradient_05_001.png": {
+  "offset": [
+   11.0,
+   0.0
+  ],
+  "source": [
+   40,
+   40
+  ]
+ },
+ "d_gradient_06_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   40
+  ]
+ },
+ "d_gradient_b_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   20,
+   20
+  ]
+ },
+ "d_gradient_b_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   30
+  ]
+ },
+ "d_gradient_b_04_001.png": {
+  "offset": [
+   3.0,
+   0.0
+  ],
+  "source": [
+   20,
+   20
+  ]
+ },
+ "d_gradient_b_05_001.png": {
+  "offset": [
+   5.0,
+   0.0
+  ],
+  "source": [
+   20,
+   20
+  ]
+ },
+ "d_gradient_b_06_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   20
+  ]
+ },
+ "d_gradient_c_01_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "d_gradient_c_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "d_gradient_c_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "d_gradient_c_04_001.png": {
+  "offset": [
+   9.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "d_gradient_c_05_001.png": {
+  "offset": [
+   16.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "d_gradient_c_06_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   60
+  ]
+ }
+}
