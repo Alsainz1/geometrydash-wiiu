@@ -14,7 +14,7 @@
 
 --- 
 
-NOTE: THIS GAME WILL ONLY WORK FOR AROMA, DONT TRY TO USE WITH TIRAMISU!
+NOTE: This port is only for Aroma, no tiramisu support.
 <p align="center">
   <img src="docs/screenshots/title-screen.png" alt="Main menu" width="31%">
   <img src="docs/screenshots/gameplay.png" alt="Gameplay" width="31%">
