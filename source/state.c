@@ -1,3 +1,4 @@
+#include <unistd.h> // access (the bundled custom song)
 #include "state.h"
 #include <string.h>
 #include <stdio.h>
@@ -25,10 +26,9 @@
 GameState state;
 
 bool level_has_unverified_coins(void) {
-    // the port's custom levels are .gmd files: never rated by the servers.
-    // The Extras ones are GD's own, and they keep their gold coins and stars;
-    // the map packs are GD's own too (a download), so theirs are verified
-    return state.custom_level && !state.extras_level && !state.mappack_level;
+    // Downloaded levels store their rating in the same progress metadata.
+    return state.custom_level && !state.extras_level && !state.mappack_level
+        && level_data.stars <= 0;
 }
 
 unsigned int noclip_total_steps = 0;
@@ -118,7 +118,8 @@ void run_camera() {
 
         state.camera_y = cam_y;
 
-        state.camera_x = player->x - 125.0f/SCALE;
+        float follow_x = player->x - SCREEN_WIDTH_AREA / 3.f;
+        state.camera_x = follow_x;
         
         if (state.current_data.attempts == 1) {
             if (state.camera_x < FIRST_ATTEMPT_CAMERA_OFFSET) {
@@ -126,7 +127,7 @@ void run_camera() {
             }
         }
 
-        if (state.current_data.attempts > 1 || player->x - 125.0f/SCALE >= FIRST_ATTEMPT_CAMERA_OFFSET) {
+        if (state.current_data.attempts > 1 || follow_x >= FIRST_ATTEMPT_CAMERA_OFFSET) {
             state.ground_x += player->vel_x * STEPS_DT * state.mirror_speed_factor;
             state.background_x += player->vel_x * STEPS_DT * state.mirror_speed_factor;
         }
@@ -253,6 +254,7 @@ void init_state() {
 
     state.dual = false;
     state.dead = false;
+    death_debug.pad_id = 0;
     state.mirror_mult = 1;
     state.speed = level_info.initial_speed;
     state.ground_y = 0;
@@ -262,6 +264,7 @@ void init_state() {
 
     state.end_wall_anim_playing = false;
     
+    memset(state.p1_trail_data, 0, sizeof(state.p1_trail_data));
     state.p1_trail_pos[0] = 0;
     state.p1_trail_pos[1] = 0;
 
@@ -539,6 +542,13 @@ void play_level_song(float seek) {
     }
     if (state.custom_level && user_song_id > 0) {
         char path[256];
+        // a Newgrounds song bundled with the game (Ultimate destruction's,
+        // the level select's easter egg), else the SD card's saved_songs
+        snprintf(path, sizeof(path), "romfs:/songs/%d.mp3", user_song_id);
+        if (access(path, F_OK) == 0 && play_mp3(path, false, seek)) {
+            song_loaded = true;
+            return;
+        }
         snprintf(path, sizeof(path), USER_SONGS_DIR "/%d.mp3", user_song_id);
         song_loaded = play_mp3(path, false, seek);
     } else {
@@ -651,7 +661,35 @@ bool is_coin_collected(int obj) {
     return false;
 }
 
+DeathDebug death_debug;
+
+void note_death_object(int obj) {
+    death_debug.obj_id = objects.id[obj];
+    death_debug.obj_x = objects.x[obj];
+    death_debug.obj_y = objects.y[obj];
+}
+
+void note_pad_touch(int obj, float player_x, float player_y, float vy_after) {
+    death_debug.pad_id = objects.id[obj];
+    death_debug.pad_x = objects.x[obj];
+    death_debug.pad_y = objects.y[obj];
+    death_debug.pad_player_x = player_x;
+    death_debug.pad_player_y = player_y;
+    death_debug.pad_vy = vy_after;
+}
+
 void kill_player(DeathReason reason) {
+    if (!state.dead) {
+        Player *p = state.current_player ? &state.player2 : &state.player;
+        death_debug.x = p->x;
+        death_debug.y = p->y;
+        death_debug.vy = p->vel_y;
+        death_debug.gamemode = p->gamemode;
+        death_debug.mini = p->mini;
+        death_debug.upside_down = p->upside_down;
+        death_debug.speed = state.speed;
+        if (reason != DEATH_BLOCK && reason != DEATH_SPIKE && reason != DEATH_SAW) death_debug.obj_id = 0;
+    }
     state.dead = true;
     state.death_reason = reason;
 }

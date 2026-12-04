@@ -4,6 +4,8 @@
 #include "main.h"
 #include "player/collision.h"
 #include "math_helpers.h"
+#include "triggers_v2.h"
+#include <math.h>
 
 ObjectParticles object_particle[MAX_OBJECT_PS];
 
@@ -118,14 +120,21 @@ static void remove_offscreen_object_particles() {
     }
 }
 
+static bool object_particles_hidden(int obj) {
+    return objects.toggled[obj] || trig2_object_hidden(obj) || objects.opacity[obj] <= 0.f;
+}
+
 void update_object_particles(float dt) {
     remove_offscreen_object_particles();
     for (size_t i = 0; i < MAX_OBJECT_PS; i++) {
         if (object_particle[i].occupied) {
             
             int obj = object_particle[i].id;
-            if (objects.toggled[obj]) {
-                object_particle[i].ps.emitting = false;
+            if (object_particles_hidden(obj)) {
+                // Discard old particles so they can't reappear with the emitter.
+                freeParticleData(&object_particle[i].ps.data);
+                object_particle[i].occupied = false;
+                continue;
             }
             // with its object, if a move trigger takes it somewhere
             object_particle[i].ps.emitterX = objects.x[obj];
@@ -141,6 +150,7 @@ void draw_object_particles() {
     for (size_t i = 0; i < MAX_OBJECT_PS; i++) {
         if (object_particle[i].occupied) {
             int obj = object_particle[i].id;
+            if (object_particles_hidden(obj)) continue;
             int fade_x = 0;
             int fade_y = 0;
 
@@ -158,7 +168,8 @@ void draw_object_particles() {
             // Add stationary fade offset
             fade_x += (new_offset - calc_x);
 
-            drawParticleSystem(&object_particle[i].ps, fade_x, fade_y, fade_val / 255.f);
+            float opacity = fminf(objects.opacity[obj], fade_val / 255.f);
+            drawParticleSystem(&object_particle[i].ps, fade_x, fade_y, opacity);
         }
     }
 }
@@ -174,6 +185,7 @@ void set_particle_color(ParticleDefinition *cfg, float red, float green, float b
 }
 
 void spawn_object_particles(int obj) {
+    if (object_particles_hidden(obj)) return;
     int index;
     switch (objects.id[obj]) {
         case YELLOW_ORB:

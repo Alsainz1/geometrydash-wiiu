@@ -239,7 +239,7 @@ void do_ball_reflection() {
                 if (player_1->on_ground || player_1->on_ceiling) {
                     state.current_player = 0;
 
-                    UseEffect *effect = add_use_effect(player_1->x, player_1->y, USE_EFFECT_OBJ_P1, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+                    UseEffect *effect = add_use_effect(player_1->x, player_1->y, USE_EFFECT_OBJ_P1, &orb_collide_ring_effect, get_use_effect_array_ptr(GFX_TOP));
                     if (effect) {
                         Color p1_white = get_white_if_black(p1_color);
                         effect->def.colorR = p1_white.r / 255.f;
@@ -252,7 +252,7 @@ void do_ball_reflection() {
                 } else if (player_2->on_ground || player_2->on_ceiling) {
                     state.current_player = 1;
 
-                    UseEffect *effect = add_use_effect(player_2->x, player_2->y, USE_EFFECT_OBJ_P2, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+                    UseEffect *effect = add_use_effect(player_2->x, player_2->y, USE_EFFECT_OBJ_P2, &orb_collide_ring_effect, get_use_effect_array_ptr(GFX_TOP));
                     if (effect) {
                         Color p2_white = get_white_if_black(p2_color);
                         effect->def.colorR = p2_white.r / 255.f;
@@ -378,7 +378,22 @@ void apply_pending_teleport(Player *player) {
 }
 
 // Handle collision with special objects (orbs, pads, portals)
+static void handle_special_hitbox_inner(Player *player, int obj, const ObjectHitbox *hitbox);
+
 void handle_special_hitbox(Player *player, int obj, const ObjectHitbox *hitbox) {
+    float debug_vy = player->vel_y;
+    handle_special_hitbox_inner(player, obj, hitbox);
+    // the pads and orbs: the last one touched, for the death overlay
+    switch (objects.id[obj]) {
+        case 35: case 67: case 140: case 1332: case 3005:
+        case 36: case 84: case 141: case 1022: case 1330: case 1333: case 1594: case 1704: case 1751:
+            if (player->vel_y != debug_vy || death_debug.pad_x != objects.x[obj] || death_debug.pad_y != objects.y[obj])
+                note_pad_touch(obj, player->x, player->y, player->vel_y);
+            break;
+    }
+}
+
+static void handle_special_hitbox_inner(Player *player, int obj, const ObjectHitbox *hitbox) {
     switch (objects.id[obj]) {
         case YELLOW_PAD:
             if (!GET_ACTIVATED(obj)) {
@@ -471,7 +486,7 @@ void handle_special_hitbox(Player *player, int obj, const ObjectHitbox *hitbox) 
             }
             break;
         case YELLOW_ORB:
-            if (!GET_COLLIDED(obj)) add_use_effect(objects.x[obj], objects.y[obj], obj, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+            if (!GET_COLLIDED(obj)) add_orb_touch_effect(objects.x[obj], objects.y[obj], obj, get_use_effect_array_ptr(GFX_TOP), 1.f, 1.f, 1.f);
             if (!GET_ACTIVATED(obj) && (state.input.holdJump) && player->buffering_state == BUFFER_READY) {
                 MotionTrail_ResumeStroke(trail);
                 player->vel_y = jump_heights_table[JUMP_SPEED][JUMP_YELLOW_ORB][jump_mode(player)][player->mini];
@@ -503,7 +518,7 @@ void handle_special_hitbox(Player *player, int obj, const ObjectHitbox *hitbox) 
             } 
             break;
         case PINK_ORB:
-            if (!GET_COLLIDED(obj)) add_use_effect(objects.x[obj], objects.y[obj], obj, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+            if (!GET_COLLIDED(obj)) add_orb_touch_effect(objects.x[obj], objects.y[obj], obj, get_use_effect_array_ptr(GFX_TOP), 1.f, 1.f, 1.f);
             if (!GET_ACTIVATED(obj) && (state.input.holdJump) && player->buffering_state == BUFFER_READY) {
                 MotionTrail_ResumeStroke(trail);
                 player->vel_y = jump_heights_table[JUMP_SPEED][JUMP_PINK_ORB][jump_mode(player)][player->mini];
@@ -534,7 +549,7 @@ void handle_special_hitbox(Player *player, int obj, const ObjectHitbox *hitbox) 
             // GD 2.1: the red orb jumps higher than the yellow one, the black
             // one throws the player down, away from where it jumps
             // (RED_ORB_MULT and BLACK_ORB_MULT, estimates)
-            if (!GET_COLLIDED(obj)) add_use_effect(objects.x[obj], objects.y[obj], obj, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+            if (!GET_COLLIDED(obj)) add_orb_touch_effect(objects.x[obj], objects.y[obj], obj, get_use_effect_array_ptr(GFX_TOP), 1.f, 1.f, 1.f);
             if (!GET_ACTIVATED(obj) && (state.input.holdJump) && player->buffering_state == BUFFER_READY) {
                 bool red = objects.id[obj] == RED_ORB;
                 MotionTrail_ResumeStroke(trail);
@@ -575,7 +590,7 @@ void handle_special_hitbox(Player *player, int obj, const ObjectHitbox *hitbox) 
         case CUSTOM_ORB:
             // GD 2.1's custom (toggle) orb: tapped like an orb, it doesn't
             // launch the player, it turns its group on or off
-            if (!GET_COLLIDED(obj)) add_use_effect(objects.x[obj], objects.y[obj], obj, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+            if (!GET_COLLIDED(obj)) add_orb_touch_effect(objects.x[obj], objects.y[obj], obj, get_use_effect_array_ptr(GFX_TOP), 1.f, 1.f, 1.f);
             if (!GET_ACTIVATED(obj) && state.input.holdJump && player->buffering_state == BUFFER_READY) {
                 player->buffering_state = BUFFER_END;
                 trig2_toggle_orb(obj);
@@ -598,19 +613,22 @@ void handle_special_hitbox(Player *player, int obj, const ObjectHitbox *hitbox) 
         case 1614: case 1587: case 1589: case 1598:
             if (!trig2_picked(obj)) {
                 trig2_pickup(obj);
-                add_use_effect(objects.x[obj], objects.y[obj], obj, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+                add_orb_touch_effect(objects.x[obj], objects.y[obj], obj, get_use_effect_array_ptr(GFX_TOP), 1.f, 1.f, 1.f);
             }
             break;
         case S_BLOCK:
             // a dash that reaches it ends there
-            if (player->dashing) player->dashing = false;
+            if (player->dashing) {
+                player->dashing = false;
+                player->hold_spent = true;
+            }
             break;
         case DASH_ORB:
         case PINK_DASH_ORB:
             // a dash: from the orb's height along its angle (0 straight ahead,
             // turned clockwise as the level has it), for as long as the jump
             // is held (player.c ends it); the pink one flips gravity first
-            if (!GET_COLLIDED(obj)) add_use_effect(objects.x[obj], objects.y[obj], obj, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+            if (!GET_COLLIDED(obj)) add_orb_touch_effect(objects.x[obj], objects.y[obj], obj, get_use_effect_array_ptr(GFX_TOP), 1.f, 1.f, 1.f);
             if (!GET_ACTIVATED(obj) && (state.input.holdJump) && player->buffering_state == BUFFER_READY) {
                 bool pink = objects.id[obj] == PINK_DASH_ORB;
                 MotionTrail_ResumeStroke(trail);
@@ -657,7 +675,7 @@ void handle_special_hitbox(Player *player, int obj, const ObjectHitbox *hitbox) 
             break;
         case GREEN_ORB:
             // GD 2.0 (as wiidash): flips gravity and jumps like the yellow orb
-            if (!GET_COLLIDED(obj)) add_use_effect(objects.x[obj], objects.y[obj], obj, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+            if (!GET_COLLIDED(obj)) add_orb_touch_effect(objects.x[obj], objects.y[obj], obj, get_use_effect_array_ptr(GFX_TOP), 1.f, 1.f, 1.f);
             if (!GET_ACTIVATED(obj) && (state.input.holdJump) && player->buffering_state == BUFFER_READY) {
                 MotionTrail_ResumeStroke(trail);
                 if (player->gamemode == GAMEMODE_DART) MotionTrail_AddWavePoint(wave_trail);
@@ -696,7 +714,7 @@ void handle_special_hitbox(Player *player, int obj, const ObjectHitbox *hitbox) 
             }
             break;
         case BLUE_ORB:
-            if (!GET_COLLIDED(obj)) add_use_effect(objects.x[obj], objects.y[obj], obj, &orb_collide_effect, get_use_effect_array_ptr(GFX_TOP));
+            if (!GET_COLLIDED(obj)) add_orb_touch_effect(objects.x[obj], objects.y[obj], obj, get_use_effect_array_ptr(GFX_TOP), 1.f, 1.f, 1.f);
             if (!GET_ACTIVATED(obj) && (state.input.holdJump) && player->buffering_state == BUFFER_READY) {    
                 MotionTrail_ResumeStroke(trail);
                 if (player->gamemode == GAMEMODE_DART) MotionTrail_AddWavePoint(wave_trail);
@@ -1530,12 +1548,14 @@ void handle_collision(Player *player, int obj, const ObjectHitbox *hitbox) {
                             return;
                         }
                     }
-                    // GD 2.1's letter blocks: a block overhead with an H block,
-                    // or any block for a wave with a D block, stops the
-                    // player at it instead of killing it
+                    // GD 2.1's letter blocks: a cube or robot touching an H
+                    // block, or a wave touching a D block, is pushed out of the
+                    // block (under it or onto it, either gravity) instead of
+                    // dying. Levels put H blocks over ceilings that a flipped
+                    // cube runs into (gravity pad tunnels)
                     float rel = (objects.y[obj] - player->y) * (player->upside_down ? -1.f : 1.f);
                     bool head = rel > 0;
-                    if ((player->touch_h > 0 && player->gamemode == GAMEMODE_PLAYER && head) ||
+                    if ((player->touch_h > 0 && player->gamemode == GAMEMODE_PLAYER) ||
                         (player->touch_d > 0 && player->gamemode == GAMEMODE_DART)) {
                         if (head) {
                             player->y = grav(player, obj_gravBottom(player, obj)) - grav(player, player->height / 2);
@@ -1555,6 +1575,7 @@ void handle_collision(Player *player, int obj, const ObjectHitbox *hitbox) {
                                     objects.x[obj], objects.y[obj], player->x, player->y, player->gamemode);
                         last_logged = obj;
                     }
+                    note_death_object(obj);
                     kill_player(DEATH_BLOCK);
                 }
 
@@ -1667,6 +1688,7 @@ void handle_collision(Player *player, int obj, const ObjectHitbox *hitbox) {
                             objects.x[obj], objects.y[obj], player->x, player->y, player->gamemode);
                 last_logged = obj;
             }
+            note_death_object(obj);
             kill_player(hitbox->type == COLLISION_CIRCLE ? DEATH_SAW : DEATH_SPIKE);
             break;
         case HITBOX_SPECIAL:

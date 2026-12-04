@@ -407,6 +407,24 @@ void action_open_level(UIElement* e) {
     start_level = true; 
 }
 
+/*
+An easter egg: Start on the main levels' "Coming Soon!" card plays "Ultimate
+destruction" (1745892), bundled with its song (romfs:/songs/134270.mp3,
+found by play_level_song). Its progress is saved like an extra level's, and
+the level ends back on this selector
+*/
+static void play_easter_egg(void) {
+    play_sfx(&play_sound, 1);
+    state.custom_level = true;
+    state.extras_level = true;
+    snprintf(state.custom_level_path, sizeof(state.custom_level_path),
+             "%s", BUNDLED_EXTRA_LEVELS_DIR "/UltimateDestruction.gmd");
+    load_level_progress("ext_Ultimate destruction_easter");
+    level_data.stars = 0;
+    set_fade_status(FADE_STATUS_OUT);
+    start_level = true;
+}
+
 void recenter(){
     update_level_name(curr_level_id, 0);
     update_level_stars(curr_level_id, 0);
@@ -665,7 +683,9 @@ void level_select_loop() {
         u32 kHeld = hidKeysHeld();
         u32 kUp = hidKeysUp();
 
-        if (kDown & (KEY_START | KEY_A)) {
+        if ((kDown & KEY_START) && level_is_soon(curr_level_id) && !start_level) {
+            play_easter_egg();
+        } else if (kDown & (KEY_START | KEY_A)) {
             action_open_level(NULL);
         }
 

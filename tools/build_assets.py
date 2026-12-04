@@ -217,9 +217,18 @@ def convert_sheet(manifest, output, replacement_frames=None):
         if manifest.stem == "ui_2" and path.name in ("GJ_extrasbtn_wiiu.png", "GJ_importbtn.png"):
             logical_sizes[i] = (105, 105)
             upgraded += 1
+        if manifest.stem == "extras" and path.name == "menu_cursor.png":
+            logical_sizes[i] = (16, 20)
+            images[i] = fit_logo(images[i], (32, 40))
+        if manifest.stem == "extras" and path.name == "menu_prank_button.png":
+            logical_sizes[i] = (48, 48)
+            images[i] = fit_logo(images[i], (96, 96))
         if manifest.stem == "extras" and path.name == "alsainz_logo.png":
             logical_sizes[i] = (88, 23)
             images[i] = fit_logo(images[i], (176, 46))
+        if manifest.stem == "extras" and path.name == "wiiu_gamepad.png":
+            logical_sizes[i] = (180, 95)
+            images[i] = fit_logo(images[i], (360, 190))
         if manifest.stem == "extras" and path.name == "extras_logo.png":
             logical_sizes[i] = (500, 80)
             upgraded += 1

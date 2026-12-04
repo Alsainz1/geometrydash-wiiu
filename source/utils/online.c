@@ -22,6 +22,7 @@ Downloads levels by ID from RobTop's servers (README: Online levels).
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+#include <time.h>
 #include <unistd.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
@@ -337,9 +338,11 @@ int online_search_levels(const char *query, const OnlineSearchFilters *filters, 
     char post[512];
     snprintf(post, sizeof(post),
              "gameVersion=22&type=%d&str=%s&page=%d&total=0&diff=%s&len=%s"
-             "&star=%d&featured=%d&original=%d&song=%d&customSong=%d&secret=" GD_SECRET,
+             "&star=%d&featured=%d&original=%d&song=%d&customSong=%d"
+             "&coins=%d&twoPlayer=%d&noStar=%d&secret=" GD_SECRET,
              filters->type, encoded, page, diff, length, filters->rated, filters->featured,
-             filters->original, filters->song, filters->custom_song);
+             filters->original, filters->song, filters->custom_song,
+             filters->coins, filters->two_player, filters->no_star);
 
     char *reply = NULL;
     size_t size;
@@ -474,6 +477,29 @@ char *online_level_display_author(const char *gmd) {
     return id > 0 ? cached_author(id) : NULL;
 }
 
+// the song's name, artist and size (MB), from getGJSongInfo.php: the level
+// page shows them before the song is downloaded
+static bool fetch_song_info(int song_id, char *name, size_t name_size, char *artist,
+                            size_t artist_size, char *mb, size_t mb_size) {
+    char post[96], *reply = NULL;
+    size_t len = 0;
+    snprintf(post, sizeof(post), "songID=%d&secret=" GD_SECRET, song_id);
+    int st = http_request(GD_SERVER "getGJSongInfo.php", post, &reply, &len);
+    bool ok = st == 200 && reply && reply[0] != '-' &&
+              robtop_value(reply, "~|~", "2", name, name_size);
+    if (ok) {
+        if (!robtop_value(reply, "~|~", "4", artist, artist_size)) artist[0] = '\0';
+        if (!robtop_value(reply, "~|~", "5", mb, mb_size)) mb[0] = '\0';
+        url_decode(name);
+        url_decode(artist);
+        // kept in the .gmd: no XML-unsafe characters
+        for (char *t[] = { name, artist, mb }, **q = t; q < t + 3; q++)
+            for (char *c = *q; *c; c++) if (*c == '<' || *c == '>' || *c == '&') *c = ' ';
+    }
+    free(reply);
+    return ok;
+}
+
 // the level's custom song to saved_songs/<id>.mp3 (already there: kept)
 static int download_song(int song_id, char *msg, size_t msg_size) {
     char path[256];
@@ -484,7 +510,7 @@ static int download_song(int song_id, char *msg, size_t msg_size) {
     char post[96], *reply = NULL;
     size_t len = 0;
     snprintf(post, sizeof(post), "songID=%d&secret=" GD_SECRET, song_id);
-    set_stage("Getting the song's info...", 0.40f, 0.05f);
+    set_stage("Getting the song's info...", 0.f, 0.05f);
     int st = http_request(GD_SERVER "getGJSongInfo.php", post, &reply, &len);
     if (st == ONLINE_HTTP_CANCELLED) { snprintf(msg, msg_size, "Song: cancelled"); free(reply); return ONLINE_CANCELLED; }
     if (st != 200 || !reply || reply[0] == '-') {
@@ -501,7 +527,7 @@ static int download_song(int song_id, char *msg, size_t msg_size) {
     }
     url_decode(url);
     char *mp3 = NULL;
-    set_stage("Downloading the song...", 0.45f, 0.55f);
+    set_stage("Downloading the song...", 0.05f, 0.95f);
     st = http_request(url, NULL, &mp3, &len);
     if (st == ONLINE_HTTP_CANCELLED) { snprintf(msg, msg_size, "Song: cancelled"); free(mp3); return ONLINE_CANCELLED; }
     if (st != 200 || !mp3 || len < 1024) {
@@ -525,7 +551,7 @@ int online_download_level(int id, char *msg, size_t msg_size, bool (*confirm_new
     size_t len = 0;
     snprintf(post, sizeof(post), "levelID=%d&secret=" GD_SECRET, id);
     cancelled = false;
-    set_stage("Downloading the level...", 0.f, 0.40f);
+    set_stage("Downloading the level...", 0.f, 0.90f);
     int st = http_request(GD_SERVER "downloadGJLevel22.php", post, &reply, &len);
     if (st == ONLINE_HTTP_CANCELLED) {
         snprintf(msg, msg_size, "Download cancelled.");
@@ -587,14 +613,28 @@ int online_download_level(int id, char *msg, size_t msg_size, bool (*confirm_new
         }
     }
     if (author) for (char *c = author; *c; c++) if (*c == '<' || *c == '>' || *c == '&') *c = ' ';
-    char head[640];
+
+    // the song isn't downloaded with the level any more (the level page has
+    // its box and a Download button, as GD): only its name, artist and size
+    char song_name[96] = "", song_artist[64] = "", song_mb[16] = "";
+    if (atoi(custom) > 0) {
+        set_stage("Getting the song's info...", 0.90f, 0.10f);
+        fetch_song_info(atoi(custom), song_name, sizeof(song_name), song_artist,
+                        sizeof(song_artist), song_mb, sizeof(song_mb));
+    }
+    char head[1024];
     int hn = snprintf(head, sizeof(head),
         "<?xml version=\"1.0\"?><plist version=\"1.0\" gjver=\"2.0\"><dict><k>kCEK</k><i>4</i>"
         "<k>k1</k><i>%d</i><k>k2</k><s>%s</s><k>k5</k><s>RobTop servers</s><k>k8</k><i>%s</i>"
         "<k>k45</k><i>%s</i><k>k11</k><i>%ld</i><k>k22</k><i>%ld</i><k>k26</k><i>%ld</i>"
-        "<k>kWiiULength</k><i>%ld</i><k>kWiiUAuthor</k><s>%.47s</s><k>k4</k><s>",
+        "<k>kWiiULength</k><i>%ld</i><k>kWiiUAuthor</k><s>%.47s</s>"
+        // when it was downloaded: the Saved page lists the newest first
+        "<k>kWiiUSavedAt</k><i>%lld</i>"
+        "<k>kWiiUSongName</k><s>%s</s><k>kWiiUSongArtist</k><s>%s</s><k>kWiiUSongSize</k><s>%s</s>"
+        "<k>k4</k><s>",
         id, name, official, custom, strtol(downloads, NULL, 10), strtol(likes, NULL, 10),
-        strtol(stars, NULL, 10), strtol(length, NULL, 10), author ? author : "");
+        strtol(stars, NULL, 10), strtol(length, NULL, 10), author ? author : "",
+        (long long) time(NULL), song_name, song_artist, song_mb);
     free(author);
     const char *tail = "</s></dict></plist>";
     char path[256];
@@ -606,21 +646,19 @@ int online_download_level(int id, char *msg, size_t msg_size, bool (*confirm_new
     free(reply);
     if (!ok) { snprintf(msg, msg_size, "Couldn't save %d.gmd.", id); return ONLINE_SAVE_FAILED; }
     *saved = true;
-
-    int song = atoi(custom);
-    if (song > 0) {
-        char smsg[128] = "";
-        int sr = download_song(song, smsg, sizeof(smsg));
-        if (sr == ONLINE_CANCELLED) {
-            snprintf(msg, msg_size, "\"%s\" downloaded; its song was cancelled.", name);
-            return ONLINE_CANCELLED;
-        }
-        if (sr != ONLINE_OK) {
-            snprintf(msg, msg_size, "\"%s\" downloaded, but its song failed:<p>%s", name, smsg);
-            return ONLINE_SONG_FAILED;
-        }
-    }
     report(1, 1);
     snprintf(msg, msg_size, "\"%s\" downloaded!", name);
     return ONLINE_OK;
+}
+
+int online_download_song(int song_id, char *msg, size_t msg_size) {
+    msg[0] = '\0';
+    if (!net_init()) { snprintf(msg, msg_size, "No internet connection."); return ONLINE_NO_NETWORK; }
+    cancelled = false;
+    int r = download_song(song_id, msg, msg_size);
+    if (r == ONLINE_OK) {
+        report(1, 1);
+        snprintf(msg, msg_size, "Song downloaded!");
+    }
+    return r;
 }

@@ -279,6 +279,10 @@ void required_loading_screen_assets_init() {
     extras_sheet = C2D_SpriteSheetLoad("romfs:/gfx/extras.t3x");
     if (!extras_sheet) svcBreak(USERBREAK_PANIC);
 
+    // the HD fonts' letter sizes and offsets, with the gold font's sheet: the
+    // loading screen's gold text was drawn with the low-resolution ones until
+    // ui_assets_init loaded these, and moved into place then
+    load_font_metrics();
 }
 
 void ui_assets_init() {
@@ -289,7 +293,6 @@ void ui_assets_init() {
     if (!bigFont_sheet) svcBreak(USERBREAK_PANIC);
 
     chatFont_sheet = C2D_SpriteSheetLoad("romfs:/gfx/chatFont.t3x");
-    load_font_metrics();
     if (!chatFont_sheet) svcBreak(USERBREAK_PANIC);
 
     bg_gradient_sheet = C2D_SpriteSheetLoad("romfs:/gfx/bg_gradient.t3x");

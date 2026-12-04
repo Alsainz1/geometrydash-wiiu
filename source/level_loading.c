@@ -950,6 +950,12 @@ void fill_object_data(int object, int key, GDValueType type, GDValue val) {
         case 11: // Touch triggered
             if (type == GD_VAL_BOOL) objects.touch_triggered[object] = val.b;
             break;
+        case 64: // Don't Fade
+            if (val.i) objects.fade_flags[object] |= OBJ_NO_FADE;
+            break;
+        case 67: // Don't Enter
+            if (val.i) objects.fade_flags[object] |= OBJ_NO_ENTER;
+            break;
         case 14: // Tint Ground
             if (type == GD_VAL_BOOL) objects.tintGround[object] = val.b;
             break;
@@ -1217,6 +1223,7 @@ void free_arrays() {
     if (objects.blending)           { free(objects.blending);           objects.blending = NULL; }
     if (objects.touch_triggered)    { free(objects.touch_triggered);    objects.touch_triggered = NULL; }
     if (objects.flippedH)           { free(objects.flippedH);           objects.flippedH = NULL; }
+    if (objects.fade_flags)         { free(objects.fade_flags);         objects.fade_flags = NULL; }
     if (objects.flippedV)           { free(objects.flippedV);           objects.flippedV = NULL; }
     if (objects.toggled)            { free(objects.toggled);            objects.toggled = NULL; }
     if (objects.activated)          { free(objects.activated);          objects.activated = NULL; }
@@ -1304,6 +1311,9 @@ bool init_arrays(int count) {
     
     objects.flippedH = malloc(sizeof(bool) * count);
     if (!objects.flippedH) return false;
+
+    objects.fade_flags = malloc(sizeof(u8) * count);
+    if (!objects.fade_flags) return false;
     
     objects.flippedV = malloc(sizeof(bool) * count);
     if (!objects.flippedV) return false;
@@ -1345,6 +1355,7 @@ bool init_arrays(int count) {
     memset(objects.blending,           0, sizeof(bool) * count);
     memset(objects.touch_triggered,    0, sizeof(bool) * count);
     memset(objects.flippedH,           0, sizeof(bool) * count);
+    memset(objects.fade_flags,         0, sizeof(u8) * count);
     memset(objects.flippedV,           0, sizeof(bool) * count);
     memset(objects.toggled,            0, sizeof(bool) * count);
     memset(objects.activated,          0, sizeof(u8) * count);
@@ -1510,13 +1521,14 @@ void set_color_channels() {
         }
     }
 
-    // a level that colors only the ground still needs the second layer's: its
-    // top strip would be the default blue
+    // A level without its own G2 follows G1 until a G2 color trigger
+    // takes over. Explicit G2 definitions keep their independent color.
     if (!has_ground_2) {
         int g1 = get_col_channel_index(CHANNEL_GROUND);
         int g2 = get_col_channel_index(CHANNEL_GROUND_2);
         channels[g2].color = channels[g1].color;
         channels[g2].alpha = channels[g1].alpha;
+        col_set_copy(CHANNEL_GROUND_2, CHANNEL_GROUND, 0.f, 1.f, 1.f, false, false);
     }
 }
 

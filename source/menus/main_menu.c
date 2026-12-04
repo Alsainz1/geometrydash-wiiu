@@ -13,6 +13,7 @@
 #include "main.h"
 #include "color_channels.h"
 #include "mp3_player.h"
+#include "wav_player.h"
 #include "graphics.h"
 
 #include "main_menu.h"
@@ -193,11 +194,23 @@ void open_soundtrack() {
     songs_init();
 }
 
+static const char prank_button_flag[] = CONFIG_FLAGS "prankButtonPopped";
+
+static void action_prank_button(UIElement *e) {
+    e->enabled = false;
+    float scale = default_screen.psp_scale > 0.f ? default_screen.psp_scale : 1.f;
+    spawn_touch_effect(160.f + (e->x - 160.f) * scale, 120.f + (e->y - 120.f) * scale);
+    play_sfx(&explode_sound, 1);
+    config_set_bool(&cfg, prank_button_flag, true);
+    cfg_save();
+}
+
 static UIAction actions[] = {
     { "level_select", action_open_level_select },
     { "creator_menu", action_open_creator_menu },
     { "settings", action_open_settings },
     { "statistics", action_open_statistics },
+    { "prank_button", action_prank_button },
     { "icon_kit", action_open_icon_kit },
     { "credits", action_open_credits },
     { "profile", action_open_profile },
@@ -250,7 +263,7 @@ void reset_players() {
     set_gamemode(&title_screen_player, random_int(0, GAMEMODE_COUNT - 1));
     set_mini(&title_screen_player, random_int(0,1));
 
-    title_screen_player.player_icons.cube = random_int(1, ICON_COUNT_PLAYER - 1);
+    title_screen_player.player_icons.cube = random_int(1, ICON_COUNT_PLAYER - 3); // (not the face or bunny cubes)
     title_screen_player.player_icons.ship = random_int(1, ICON_COUNT_SHIP - 1);
     title_screen_player.player_icons.ball = random_int(1, ICON_COUNT_PLAYER_BALL - 1);
     title_screen_player.player_icons.ufo  = random_int(1, ICON_COUNT_BIRD - 1);
@@ -336,6 +349,9 @@ void main_menu_loop() {
     ui_load_screen(&default_screen, actions, sizeof(actions) / sizeof(actions[0]), "romfs:/menus/main_menu.txt");
     ui_load_screen(&default_screen_top, actions_top, sizeof(actions_top) / sizeof(actions_top[0]), "romfs:/menus/main_menu_top.txt");
 
+    if (config_get_bool(&cfg, prank_button_flag, false))
+        ui_run_func_on_tag(&default_screen, "prank_button", ui_disable_element);
+
     // the player's name (kept in the config) and the profile button's picture
     {
         const char *stored_name = config_get_string(&cfg, "playerName", "Player");
@@ -375,10 +391,12 @@ void main_menu_loop() {
 
     int chan_bg = get_col_channel_index(CHANNEL_BG);
     int chan_ground = get_col_channel_index(CHANNEL_GROUND);
+    int chan_ground_2 = get_col_channel_index(CHANNEL_GROUND_2);
     int chan_line = get_col_channel_index(CHANNEL_LINE);
 
     channels[chan_bg].color = col;
     channels[chan_ground].color = col;
+    channels[chan_ground_2].color = col;
     channels[chan_line].color = white;
 
     UIImage *title = (UIImage *) ui_get_element_by_tag(&default_screen_top, "title");
@@ -396,6 +414,7 @@ void main_menu_loop() {
 
     get_buffer(CHANNEL_BG)->active = false;
     get_buffer(CHANNEL_GROUND)->active = false;
+    get_buffer(CHANNEL_GROUND_2)->active = false;
     get_buffer(CHANNEL_LINE)->active = false;
 
     allocate_particles();
@@ -533,6 +552,7 @@ void main_menu_loop() {
 
         handle_col_channel(CHANNEL_BG);
         handle_col_channel(CHANNEL_GROUND);
+        channels[chan_ground_2].color = channels[chan_ground].color;
 
         ColTriggerBuffer *trig = get_buffer(CHANNEL_BG);
         if (!trig->active) {

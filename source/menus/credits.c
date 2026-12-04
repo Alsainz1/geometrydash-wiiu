@@ -31,22 +31,28 @@ static UIList *list;
 typedef struct CreditsEntries {
     char *contributor;
     char *contribution;
+    float contribution_scale;
 } CreditsEntries;
 
 static const CreditsEntries credits[] = {
-    { "iPyle", "Wii U Port and tester" },
-    { "My Brother", "Wii U Testing" },
-    { "OptiJuegos", "PS2 Port (2.0) assets and menus" },
+    { "Alsainz", "Wii U Port and tester" },
+    { "My Brother", "Tester" },
     { "Claude", "Help with very hard stuff" },
     { "ChatGPT", "x2 Help with very hard stuff" },
-    { "AleFunky", "Original Lead Developer of 3DS Port" },
-    { "camila314", "Pathfinder (Physics)" },
-    { "advexed", "Menus and VFX" },
-    { "nittynatty", "VFX" }, 
-    { "orionconstel", "Concepts, Menus"},
-    { "Cloud54", "Menus" },
-    { "novex", "Optimization" },
-    { "DiegoWearden", "240hz input" },
+    {"Original Staff for the 3DS Port","", 0.5f},
+    {"<i400s0>", "Geometry Dash", 0.7f}, // Roberto agarra la Pala!
+    {"AleFunky", "Original Lead Developer", 0.5f},
+    {"novex", "Original General Developer", 0.5f},
+    {"Cloud54", "Original General Developer", 0.5f},
+    {"DiegoWearden", "240 Hz Input", 0.5f},
+    {"orionconstel", "Concepts, Menus", 0.48f},
+    {"StarryDawn72", "Decompilation", 0.5f},
+    {"iliasHDZ", "Trigger Optimization", 0.5f},
+    {"zylonity", "3D Support", 0.5f},
+    {"camila314", "Pathfinder (Physics)", 0.5f},
+    {"Crafty Jumper", "UI Assets", 0.5f},
+    {"nittynatty", "VFX Tweaks", 0.5f},
+    {"AleYoshi", "Tweaks", 0.5f},
 };
 
 void exit_credits(UIElement* e) {

@@ -184,3 +184,34 @@ void draw_new_best_popup() {
         draw_text(&bigFont_fontCharset, &bigFont_sheet, SCREEN_WIDTH_AREA / 2, (SCREEN_HEIGHT_AREA / 2) + (NEW_BEST_SEPARATION * scale), scale, scale, 0.5f, true, "%d%%", new_best_popup.progress);
     }
 }
+// "Enable debug keys" on: after a death, what happened, top left, so a
+// photo of the screen says it (the cause, the object, the player, the last
+// pad or orb touched and the speed it gave)
+void draw_death_debug(void) {
+    static const char *reasons[DEATH_REASON_COUNT] = {
+        "magic", "spike", "saw", "block", "slope", "fell off", "ground/ceiling"
+    };
+    static const char *modes[] = { "cube", "ship", "ball", "ufo", "wave" };
+    if (!state.dead || !settingsState.enableDebugLogging) return;
+    const DeathDebug *d = &death_debug;
+    float x = 8, y = 14, s = 0.36f, line = 14;
+    draw_text(&bigFont_fontCharset, &bigFont_sheet, x, y, s, s, 0.f, false,
+              "Died: %s  %d%%", reasons[state.death_reason < DEATH_REASON_COUNT ? state.death_reason : 0],
+              (int)state.level_progress);
+    y += line;
+    if (d->obj_id)
+        draw_text(&bigFont_fontCharset, &bigFont_sheet, x, y, s, s, 0.f, false,
+                  "By object %d at %.0f, %.0f", d->obj_id, d->obj_x, d->obj_y);
+    y += line;
+    draw_text(&bigFont_fontCharset, &bigFont_sheet, x, y, s, s, 0.f, false,
+              "Player %.0f, %.0f  vy %.0f  %s%s%s  speed %d",
+              d->x, d->y, d->vy, modes[d->gamemode >= 0 && d->gamemode < 5 ? d->gamemode : 0],
+              d->mini ? " mini" : "", d->upside_down ? " flipped" : "", d->speed);
+    y += line;
+    if (d->pad_id)
+        draw_text(&bigFont_fontCharset, &bigFont_sheet, x, y, s, s, 0.f, false,
+                  "Last pad/orb %d at %.0f, %.0f: player %.0f, %.0f, vy %.0f",
+                  d->pad_id, d->pad_x, d->pad_y, d->pad_player_x, d->pad_player_y, d->pad_vy);
+    else
+        draw_text(&bigFont_fontCharset, &bigFont_sheet, x, y, s, s, 0.f, false, "No pad/orb touched");
+}

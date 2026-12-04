@@ -17,4 +17,5 @@
 void init_new_best_popup(int progress);
 void handle_new_best_popup(float delta);
 void draw_new_best_popup();
+void draw_death_debug(void);
 void clear_new_best_popup();

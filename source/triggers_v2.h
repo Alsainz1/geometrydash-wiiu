@@ -27,6 +27,7 @@ const char *trig2_viewer_label(int obj, char value[32]);
 bool trig2_color_info(int obj, float *opacity, int *copied, float *h, float *s, float *v, bool *s_add, bool *v_add);
 
 // main.c, each frame the level runs: moves, fades, spawns, pulses
+void trig2_follow_player(void);
 void trig2_update(float dt);
 // the camera's jolt from a shake trigger (GD 2.1), for the level's drawing
 void trig2_shake_offset(float *dx, float *dy);
@@ -60,6 +61,9 @@ extern float *trig2_obj_scale;
 #define OBJ_SCALE(o) (trig2_obj_scale ? trig2_obj_scale[o] : 1.f)
 
 // practice.c: the groups' state in a checkpoint
+void trig2_step(float dt);
+void trig2_set_player_hidden(bool hidden);
+bool trig2_player_hidden(void);
 void *trig2_save(void);
 void trig2_restore(const void *snapshot);
 void trig2_free_snapshot(void *snapshot);

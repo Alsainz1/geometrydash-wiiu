@@ -1054,13 +1054,16 @@ void game_loop() {
                     trail = &trail_p1;
                     wave_trail = &wave_trail_p1;
                     if (viewer_mode) {
+                        trig2_step(STEPS_DT);
                         viewer_step();
                         accumulator -= STEPS_DT;
                         steps++;
                         level_frame++;
                         continue;
                     }
+                    trig2_step(STEPS_DT);
                     handle_player(&state.player);
+                    trig2_follow_player();
                     handle_mirror_transition();
 
                     state.level_progress = (state.player.x / level_info.last_obj_x) * 100;
@@ -1087,6 +1090,12 @@ void game_loop() {
                         if (state.dead) break;
                     }
                     
+                    if (p1_trail && !settingsState.lowDetailMode &&
+                        level_frame % P1_TRAIL_SPAWN_TICKS == 0) {
+                        spawn_p1_trail(&state.player, 0);
+                        if (state.dual) spawn_p1_trail(&state.player2, 1);
+                    }
+
                     run_camera();
                     handle_bg_flash();
                     handle_respawn_effect();
@@ -1345,6 +1354,7 @@ void game_loop() {
 
                 begin_eye_layer(DEPTH_POPUP);
                 draw_new_best_popup();
+                draw_death_debug();
                 end_eye_layer();
 
                 if (viewer_mode) draw_viewer_triggers();
@@ -1526,10 +1536,10 @@ void game_loop() {
             psp_wave_update_us = (u32)((svcGetSystemTick() - start_wave) / CPU_TICKS_PER_MSEC * 1000);
             if (!settingsState.lowDetailMode) {
                 MotionTrail_Update(&trail_p1, delta);
-                update_p1_trail(&state.player, 0);
+                update_p1_trail(0);
 
                 MotionTrail_Update(&trail_p2, delta);
-                update_p1_trail(&state.player2, 1);
+                update_p1_trail(1);
             }
             // If not dual, fade the p2 wave trial
             if (!state.dual) {

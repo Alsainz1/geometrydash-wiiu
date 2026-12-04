@@ -16,7 +16,8 @@ extern int frame_skipped;
 // a copy every 1/40 s that lives 0.35 s: fourteen copies, a bit shorter than
 // GD's (0.45 s looked long on the PSP screen); it was 0.16 s before
 #define P1_TRAIL_LENGTH 20
-#define P1_TRAIL_DURATION 0.4f  // GD's ghost fade
+#define P1_TRAIL_SPAWN_TICKS 16
+#define P1_TRAIL_DURATION 0.3f
 #define P1_TRAIL_END_SCALE 0.8f
 
 #define BURST_PARTICLES_DURATION 0.10f
@@ -129,6 +130,9 @@ typedef struct {
     // GD 2.1's letter blocks touched lately (seconds left; collision.c):
     // D lets the wave slide on blocks, J stops held jumps, H no head deaths
     float touch_d, touch_j, touch_h;
+    // a dash stopped by an S block (GD: stopDashing(), m_jumpBuffered =
+    // false): the jump still held doesn't jump again until it's let go
+    bool hold_spent;
     // the speed up of the block it stands on (a moving block carries it;
     // slowing faster than gravity, it throws the player: GD's boost)
     float carry_vy;
@@ -287,7 +291,8 @@ void draw_player_hitbox(Player *player);
 void draw_hitbox_trail(int player);
 void add_new_hitbox(Player *player);
 
-void update_p1_trail(Player *player, int player_id);
+void spawn_p1_trail(Player *player, int player_id);
+void update_p1_trail(int player_id);
 void draw_p1_trail(Player *player, int player_id);
 
 void update_rotation_direction(Player *player);

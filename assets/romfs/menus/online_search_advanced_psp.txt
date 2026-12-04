@@ -1,0 +1,30 @@
+@merge 40 0 1
+@scale 1.14
+
+# + : Advanced Options, as GD 2.2's (from a 960x640 screenshot of the real
+# game, GD pixels x 0.375 from the center, then through this page's @scale
+# 1.14): a big GJ_square01 window (half scale: GD's thin border) over the
+# dimmed page, the close X on its corner, checkboxes in two columns. GD's
+# Uncompleted needs an account (the completed levels it sends): left out
+rectangle x=160 y=120 w=480 h=260 color="#000000A0" tag="adv"
+window x=159.6 y=119.6 w=577 h=381 scale=0.5 style=0 tag="adv"
+label x=160 y=38.4 text="Advanced Options" font=0 scale=0.5 align=CENTER tag="adv"
+button x=21.8 y=31.2 id=31 scale=0.61 action="adv_close" tag="adv" keyBinds="B"
+
+checkbox x=67.9 y=70.9 scale=0.53 action="original" tag="adv,chk_original"
+label x=82.8 y=70.9 text="Original" scale=0.3 align=LEFT tag="adv"
+checkbox x=67.9 y=100.3 scale=0.53 action="song_check" tag="adv,chk_song"
+label x=82.8 y=100.3 w=105 text="Song" scale=0.3 align=LEFT tag="adv,song_label" parseTags=false
+checkbox x=67.9 y=129.6 scale=0.53 action="coins" tag="adv,chk_coins"
+label x=82.8 y=129.6 text="Coins" scale=0.3 align=LEFT tag="adv"
+checkbox x=67.9 y=159.5 scale=0.53 action="show22" tag="adv,chk_show22"
+label x=82.8 y=159.5 text="Show 2.2 Levels" scale=0.3 align=LEFT tag="adv"
+
+checkbox x=199.5 y=70.9 scale=0.53 action="featured" tag="adv,chk_featured"
+label x=214.4 y=70.9 text="Featured" scale=0.3 align=LEFT tag="adv"
+checkbox x=199.5 y=100.3 scale=0.53 action="two_player" tag="adv,chk_two_player"
+label x=214.4 y=100.3 text="2-Player" scale=0.3 align=LEFT tag="adv"
+checkbox x=199.5 y=129.6 scale=0.53 action="no_star" tag="adv,chk_no_star"
+label x=214.4 y=129.6 text="No Star" scale=0.3 align=LEFT tag="adv"
+
+windowbutton x=160 y=190 w=120 h=22 style=5 text="Download by ID" action="direct" tag="adv"

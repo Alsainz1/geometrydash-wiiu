@@ -1,5 +1,6 @@
 #include <3ds.h>
 #include <citro2d.h>
+#include <sys/stat.h>
 #include "menus/components/ui_button.h"
 #include "menus/components/ui_window_button.h"
 #include "menus/core/common_setters.h"
@@ -69,6 +70,8 @@ void external_levels_open_file(const char *path) {
 }
 
 static bool reload_pending;
+// the Saved page shown (10 levels a page: fill_saved_page)
+static int saved_page;
 static char reload_path[320];
 
 static UIScreen screen = {
@@ -111,6 +114,7 @@ static int mappack_face(const char *name) {
 
 static void action_exit(UIElement *e) {
     exit_flag = true;
+    saved_page = 0; // the saved levels open on their first page again
     current_path[0] = '\0'; // Reset it
     set_folder_base(NULL); // back to the custom levels
     set_fade_status(FADE_STATUS_OUT);
@@ -145,11 +149,12 @@ static bool add_saved_row(const FileOrFolder *entry, int index) {
     char *downloads = extract_gmd_key(gmd, "k11", "i");
     char *likes = extract_gmd_key(gmd, "k22", "i");
     char *length = extract_gmd_key(gmd, "kWiiULength", "i");
-    free(gmd);
 
+    // by its ID (two downloaded levels with the same name shared one progress)
     char progress_key[516];
-    snprintf(progress_key, sizeof(progress_key), "ext_%.255s_%.255s",
-             name ? name : tr("Unknown"), creator ? creator : tr("Unknown"));
+    external_level_progress_key(gmd, name ? name : tr("Unknown"), creator ? creator : tr("Unknown"),
+                                progress_key, sizeof(progress_key));
+    free(gmd);
     LevelData progress = {0};
     peek_level_progress(progress_key, &progress);
 
@@ -180,6 +185,79 @@ static bool add_saved_row(const FileOrFolder *entry, int index) {
     return row != NULL;
 }
 
+/*
+The saved (downloaded) levels: 10 a page, the newest download first, as GD's
+Saved page. online.c writes the time of the download in the file
+(kWiiUSavedAt); downloads from before it have the file's date.
+*/
+#define SAVED_PAGE_SIZE 10
+
+typedef struct {
+    int index;
+    long long when;
+} SavedEntry;
+
+// whether the file is a saved online level, and when it was downloaded
+static bool saved_level_time(const FileOrFolder *entry, long long *when) {
+    if (entry->is_dir) return false;
+    FILE *file = fopen(entry->name, "rb");
+    if (!file) return false;
+    char header[1024];
+    size_t size = fread(header, 1, sizeof(header) - 1, file);
+    fclose(file);
+    header[size] = '\0';
+    if (!external_level_is_saved(header)) return false;
+    static const char saved_at[] = "<k>kWiiUSavedAt</k><i>";
+    const char *at = strstr(header, saved_at);
+    if (at) {
+        *when = atoll(at + sizeof(saved_at) - 1);
+    } else {
+        struct stat st;
+        *when = stat(entry->name, &st) == 0 ? (long long) st.st_mtime : 0;
+    }
+    return true;
+}
+
+static int newest_first(const void *a, const void *b) {
+    const SavedEntry *x = a, *y = b;
+    if (x->when != y->when) return x->when < y->when ? 1 : -1;
+    return x->index - y->index;
+}
+
+// the current page of the saved levels; returns how many there are in all
+static int fill_saved_page(FileOrFolder *entries, int count) {
+    SavedEntry *saved = count > 0 ? malloc(sizeof(*saved) * count) : NULL;
+    int total = 0;
+    if (saved) {
+        for (int i = 0; i < count; i++) {
+            if (strlen(entries[i].name) >= sizeof(((LevelCardData *)0)->path)) continue;
+            long long when;
+            if (saved_level_time(&entries[i], &when)) saved[total++] = (SavedEntry){ i, when };
+        }
+        qsort(saved, total, sizeof(*saved), newest_first);
+    }
+
+    int pages = (total + SAVED_PAGE_SIZE - 1) / SAVED_PAGE_SIZE;
+    if (saved_page >= pages) saved_page = pages > 0 ? pages - 1 : 0;
+    if (saved_page < 0) saved_page = 0;
+    int first = saved_page * SAVED_PAGE_SIZE, shown = 0;
+    for (int k = first; k < total && k < first + SAVED_PAGE_SIZE; k++)
+        if (add_saved_row(&entries[saved[k].index], shown)) shown++;
+    free(saved);
+
+    // "1 to 10 of 23", top right, and the arrows and Delete all when they apply
+    UILabel *page_count = (UILabel *) ui_get_element_by_tag(&screen, "page_count");
+    if (page_count) {
+        char text[64] = "";
+        if (total) snprintf(text, sizeof(text), "%d to %d of %d", first + 1, first + shown, total);
+        ui_label_set_text(page_count, text);
+    }
+    ui_run_func_on_tag(&screen, "saved_prev", saved_page > 0 ? ui_enable_element : ui_disable_element);
+    ui_run_func_on_tag(&screen, "saved_next", saved_page + 1 < pages ? ui_enable_element : ui_disable_element);
+    ui_run_func_on_tag(&screen, "delete_all", total ? ui_enable_element : ui_disable_element);
+    return total;
+}
+
 void load_level_folder(char *folder) {
     if (strncmp(last_path, current_path, sizeof(last_path)) == 0) return;
     path_label = (UILabel *) ui_get_element_by_tag(&screen, "path");
@@ -199,14 +277,14 @@ void load_level_folder(char *folder) {
     
     ui_list_reset(list);
     
-    if (entries && list) {
+    if (external_saved_mode) {
+        // a page of them, newest first (fill_saved_page)
+        if (list) shown = fill_saved_page(entries, entries ? count : 0);
+        if (shown == 0) ui_run_func_on_tag(&screen, "no_levels", ui_enable_element);
+    } else if (entries && list) {
         for (int i = 0; i < count; i++) {
             FileOrFolder *entry = &entries[i];
             if (strlen(entry->name) >= sizeof(((LevelCardData *)0)->path)) continue;
-            if (external_saved_mode) {
-                if (add_saved_row(entry, shown)) shown++;
-                continue;
-            }
             strncpy(level_name, entry->name, sizeof(level_name) - 1);
             level_name[sizeof(level_name) - 1] = '\0';
 
@@ -322,9 +400,61 @@ static void open_folder(UIElement *e) {
 
 #pragma GCC diagnostic pop
 
+// the saved levels' pages: read again at the top of the loop (not in the
+// middle of the screen's update, which these run from)
+static void reload_saved_page(void) {
+    last_path[0] = '\1';
+    last_path[1] = '\0';
+    snprintf(reload_path, sizeof(reload_path), "%s", current_path);
+    reload_pending = true;
+}
+
+static void action_saved_prev(UIElement *e) {
+    saved_page--;
+    reload_saved_page();
+}
+
+static void action_saved_next(UIElement *e) {
+    saved_page++;
+    reload_saved_page();
+}
+
+// the red X: "Delete all" asks first, then removes every saved online level
+static UIScreen delete_all_dialog = { .isBottom = true };
+static bool delete_all_close;
+
+static void delete_all_cancel(UIElement *e) {
+    delete_all_close = true;
+}
+
+static void delete_all_confirm(UIElement *e) {
+    int count = 0;
+    FileOrFolder *entries = load_folder(current_path, &count);
+    for (int i = 0; entries && i < count; i++) {
+        long long when;
+        if (saved_level_time(&entries[i], &when)) remove(entries[i].name);
+    }
+    saved_page = 0;
+    delete_all_close = true;
+    reload_saved_page();
+}
+
+static void action_delete_all(UIElement *e) {
+    static UIAction dialog_actions[] = {
+        { "cancel", delete_all_cancel },
+        { "confirm", delete_all_confirm },
+    };
+    delete_all_close = false;
+    ui_load_screen(&delete_all_dialog, dialog_actions, 2, "romfs:/menus/delete_all_saved.txt");
+    ui_screen_open(&delete_all_dialog, ANIM_ZOOM_SUBTLE);
+}
+
 static UIAction actions[] = {
     {"exit", action_exit },
     {"go_back", action_go_back },
+    {"saved_prev", action_saved_prev },
+    {"saved_next", action_saved_next },
+    {"delete_all", action_delete_all },
 };
 
 static void show_error_message() {
@@ -434,7 +564,16 @@ void external_levels_loop() {
             reload_pending = false;
         }
 
-        if (!in_external_popup) ui_screen_update(&screen, &touch);
+        // the Delete all dialog takes the input while it's up
+        if (delete_all_dialog.loaded) {
+            ui_screen_update(&delete_all_dialog, &touch);
+            if (delete_all_close) {
+                ui_unload_screen(&delete_all_dialog);
+                delete_all_close = false;
+            }
+        } else if (!in_external_popup) {
+            ui_screen_update(&screen, &touch);
+        }
 
         if (in_external_popup) {
             int returned = external_popup_loop();
@@ -469,6 +608,7 @@ void external_levels_loop() {
             // so the list would cover the level's window
             if (!in_external_popup || (platform_opti_layouts && !external_popup_fullscreen()))
             ui_screen_draw(&screen);
+            if (delete_all_dialog.loaded) ui_screen_draw(&delete_all_dialog);
 
             if (in_external_popup) external_popup_draw_bot();
 
@@ -519,6 +659,7 @@ void external_levels_loop() {
     // loaded only while the menu shows (the folder is read again anyway)
     ui_unload_screen(&screen);
     ui_unload_screen(&screen_top);
+    if (delete_all_dialog.loaded) ui_unload_screen(&delete_all_dialog);
     if (in_external_popup) {
         external_popup_close(external_start_level);
         in_external_popup = false;

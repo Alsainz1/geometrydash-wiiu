@@ -67,7 +67,11 @@ UIElement *create_level_row(const UIContext *ctx, float width, int index, const 
     UILabel *progress = row_label(ctx, row, percent, left + 46 + name_width, -15, 0.35f);
     if (progress) progress->font = 2;
     row_icon(ctx, row, data->face, left + 20, -5, 0.72f);
-    if (data->stars > 0) row_label(ctx, row, stars, left + 13, 15, 0.33f);
+    if (data->stars > 0) {
+        UILabel *rating = row_label(ctx, row, stars, left + 11, 15, 0.33f);
+        if (rating) rating->font = 2;
+        row_icon(ctx, row, 408, left + 29, 15, 0.45f);
+    }
 
     static const char *const lengths[] = {"Tiny", "Short", "Medium", "Long", "XL", "Platformer"};
     row_icon(ctx, row, 197, left + 46, 15, 0.47f);

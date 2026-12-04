@@ -178,13 +178,11 @@ static bool fade_to_black;
 bool handle_fading() {
     if (!fade_status) return false;
 
+    // menus too: all the way to black over FADE_DURATION each way, as old
+    // GD's transitions (they were shortened to 30 a frame and 180, which
+    // left the outgoing page showing)
     float peak = 255.f;
     float step = FADE_SPEED * DT;
-    if (game_state != STATE_GAME) {
-        // Keep menu changes short and leave the outgoing page visible.
-        if (!fade_to_black) peak = 180.f;
-        step = 30.f;
-    }
     if (fade_status == FADE_STATUS_OUT) {
         opacity += step;
         if (opacity >= peak) {

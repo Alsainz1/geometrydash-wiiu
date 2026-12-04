@@ -194,10 +194,10 @@
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1522 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1523 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1524 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1525 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1526 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1527 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1528 - */
+    { V21_TEXTURE_START + 368, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1525 d_rotatingSquare_01 (deco, planned) */
+    { V21_TEXTURE_START + 369, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1526 d_rotatingSquare_02 (deco, planned) */
+    { V21_TEXTURE_START + 370, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1527 d_rotatingSquare_03 (deco, planned) */
+    { V21_TEXTURE_START + 371, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1528 d_rotatingSquare_04 (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1529 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1530 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1531 - */
@@ -279,7 +279,7 @@
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1607 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1608 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1609 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1610 - */
+    { V21_TEXTURE_START + 372, -1, 0.00, 0.00, 3, -6, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1610 d_sign_paint_03 (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1611 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1612 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1613 - */
@@ -374,7 +374,7 @@
     { V21_TEXTURE_START + 20, -1, 0.00, 0.00, 5, 2, 1004, COLOR_TYPE_BASE, 0, 1.00, 1, children_v21_1702, hitbox_v21_1702, 0 }, /* 1702 bladeTrap02 */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1703 - */
     { V21_TEXTURE_START + 14, -1, 0.00, 0.00, 3, 12, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, hitbox_v21_orb, 0 }, /* 1704 dash orb, dashRing_01 */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1705 - */
+    { V21_TEXTURE_START + 373, -1, 0.00, 0.00, 3, 2, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, hitbox_v21_1705, 0 }, /* 1705 sawblade_01 (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1706 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1707 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1708 - */
@@ -394,8 +394,8 @@
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1722 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1723 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1724 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1725 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1726 - */
+    { V21_TEXTURE_START + 374, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1725 pit_05 (deco, planned) */
+    { V21_TEXTURE_START + 375, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1726 pit_05_02 (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1727 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1728 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1729 - */
@@ -416,8 +416,8 @@
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1744 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1745 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1746 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1747 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1748 - */
+    { V21_TEXTURE_START + 376, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1747 lighttriangle_01_02_color (deco, planned) */
+    { V21_TEXTURE_START + 377, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1748 lighttriangle_01_04_color (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1749 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1750 - */
     { V21_TEXTURE_START + 15, -1, 0.00, 0.00, 3, 12, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, hitbox_v21_orb, 0 }, /* 1751 pink dash orb, dashRing_02 */
@@ -427,16 +427,16 @@
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, hitbox_v21_dblock, 0 }, /* 1755 D block (the wave slides on blocks) */
     { V21_TEXTURE_START + 363, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1756 d_link_b_06 (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1757 - */
-    { V21_TEXTURE_START + 368, -1, 0.00, 0.00, 1, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 1, children_v21_1758, NULL, 0 }, /* 1758 gradient slope (d_gradient_01 along it) */
-    { V21_TEXTURE_START + 368, -1, 0.00, 0.00, 1, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 1, children_v21_1759, NULL, 0 }, /* 1759 gradient slope (d_gradient_01 along it) */
+    { V21_TEXTURE_START + 382, -1, 0.00, 0.00, 1, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 1, children_v21_1758, NULL, 0 }, /* 1758 gradient slope (d_gradient_01 along it) */
+    { V21_TEXTURE_START + 382, -1, 0.00, 0.00, 1, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 1, children_v21_1759, NULL, 0 }, /* 1759 gradient slope (d_gradient_01 along it) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1760 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1761 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1762 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1763 - */
     { V21_TEXTURE_START + 366, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1764 d_small_ball_01 (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1765 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1766 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1767 - */
+    { V21_TEXTURE_START + 378, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1766 d_small_ball_03 (deco, planned) */
+    { V21_TEXTURE_START + 379, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1767 d_small_ball_04 (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1768 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1769 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1770 - */
@@ -505,11 +505,11 @@
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1833 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1834 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1835 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1836 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1837 - */
-    { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1838 - */
+    { V21_TEXTURE_START + 367, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1836 d_scaleFadeRing_03 (deco, planned) */
+    { V21_TEXTURE_START + 380, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1837 d_scaleFadeRing_02 (deco, planned) */
+    { V21_TEXTURE_START + 381, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1838 d_scaleFadeRing_04 (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1839 - */
-    { V21_TEXTURE_START + 367, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1840 d_scaleFadeRing_03 (deco, planned) */
+    { -1, -1, 0.00, 0.00, 3, 9, 1004, COLOR_TYPE_BASE, 0, 1.00, 4, children_v21_1840, NULL, 0 }, /* 1840 d_scaleFadeRing_03 x4, a whole ring (deco, planned) */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1841 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1842 - */
     { -1, -1, 0.00, 0.00, 0, 0, 0, COLOR_TYPE_WHITE, 0, 1.00, 0, NULL, NULL, 0 }, /* 1843 - */

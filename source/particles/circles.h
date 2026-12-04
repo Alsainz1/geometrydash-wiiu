@@ -68,6 +68,7 @@ typedef struct {
 extern const UseEffectDefinition pad_use_effect;
 extern const UseEffectDefinition orb_use_effect;
 extern const UseEffectDefinition orb_collide_effect;
+extern const UseEffectDefinition orb_collide_ring_effect;
 extern const UseEffectDefinition speed_collide_effect;
 extern const UseEffectDefinition portal_use_effect;
 extern const UseEffectDefinition death_effect;
@@ -88,6 +89,7 @@ void init_default_use_effect_pools();
 void init_use_effect_pool(UseEffectPool *pool, int capacity);
 UseEffectPool *get_use_effect_array_ptr(int screen);
 UseEffect *add_use_effect(float x, float y, int obj, const UseEffectDefinition *def, UseEffectPool *pool);
+void add_orb_touch_effect(float x, float y, int obj, UseEffectPool *pool, float r, float g, float b);
 void update_use_effects(float delta, UseEffectPool *pool);
 void draw_use_effects(UseEffectPool *pool);
 void clear_use_effects(UseEffectPool *pool);

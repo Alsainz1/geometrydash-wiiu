@@ -9,6 +9,9 @@ const ObjectHitbox hitbox_v21_dblock[] = { { HITBOX_SPECIAL, 0.00, 0.00, 30.00, 
 const ObjectHitbox hitbox_v21_1584[] = { { HITBOX_HAZARD, 0.00, 0.00, 10.00, 10.00, COLLISION_CIRCLE } };
 const ObjectHitbox hitbox_v21_solid[] = { { HITBOX_SOLID, 0.00, 0.00, 30.00, 30.00, COLLISION_BOX } };
 const ObjectHitbox hitbox_v21_pickup[] = { { HITBOX_SPECIAL, 0.00, 0.00, 10.00, 10.00, COLLISION_CIRCLE } };
+const ObjectHitbox hitbox_v21_1705[] = { { HITBOX_HAZARD, 0.00, 0.00, 32.30, 0.00, COLLISION_CIRCLE } };
+const ObjectHitbox hitbox_v21_1706[] = { { HITBOX_HAZARD, 0.00, 0.00, 21.60, 0.00, COLLISION_CIRCLE } };
+const ObjectHitbox hitbox_v21_1707[] = { { HITBOX_HAZARD, 0.00, 0.00, 12.00, 0.00, COLLISION_CIRCLE } };
 const ChildSprite children_v21_1584[] = {
     { V21_TEXTURE_START + 55, 0.00, 0.00, 1.00, 1.00, 0, 0, -1, 0, 0.00, COLOR_TYPE_BASE, 1.00 },
     { V21_TEXTURE_START + 56, 0.00, 0.00, 1.00, 1.00, 0, 0, -1, 0, 0.00, COLOR_TYPE_BASE, 1.00 },
@@ -289,4 +292,10 @@ const ChildSprite children_v21_1795[] = {
 };
 const ChildSprite children_v21_1801[] = {
     { V21_TEXTURE_START + 293, 0.00, 0.00, 1.00, 1.00, 0, 0, 1, 0, 0.00, COLOR_TYPE_DETAIL, 1.00 },
+};
+const ChildSprite children_v21_1840[] = {
+    { V21_TEXTURE_START + 367, -7.50, 7.50, 1.00, 1.00, 0, 0, 0, 0, 0.00, COLOR_TYPE_BASE, 1.00 },
+    { V21_TEXTURE_START + 367, 7.50, 7.50, 1.00, 1.00, 1, 0, 0, 0, 0.00, COLOR_TYPE_BASE, 1.00 },
+    { V21_TEXTURE_START + 367, 7.50, -7.50, 1.00, 1.00, 1, 1, 0, 0, 0.00, COLOR_TYPE_BASE, 1.00 },
+    { V21_TEXTURE_START + 367, -7.50, -7.50, 1.00, 1.00, 0, 1, 0, 0, 0.00, COLOR_TYPE_BASE, 1.00 },
 };

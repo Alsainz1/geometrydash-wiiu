@@ -2109,7 +2109,67 @@
    89
   ]
  },
+ "d_rotatingSquare_01_001.png": {
+  "offset": [
+   0.0,
+   112.0
+  ],
+  "source": [
+   12,
+   238
+  ]
+ },
+ "d_rotatingSquare_02_001.png": {
+  "offset": [
+   0.0,
+   90.0
+  ],
+  "source": [
+   10,
+   192
+  ]
+ },
+ "d_rotatingSquare_03_001.png": {
+  "offset": [
+   0.0,
+   64.0
+  ],
+  "source": [
+   8,
+   138
+  ]
+ },
+ "d_rotatingSquare_04_001.png": {
+  "offset": [
+   0.0,
+   42.0
+  ],
+  "source": [
+   6,
+   92
+  ]
+ },
+ "d_scaleFadeRing_02_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
  "d_scaleFadeRing_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   30,
+   30
+  ]
+ },
+ "d_scaleFadeRing_04_001.png": {
   "offset": [
    0.0,
    0.0
@@ -2169,6 +2229,16 @@
    24
   ]
  },
+ "d_sign_paint_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   10,
+   11
+  ]
+ },
  "d_sign_pole_001.png": {
   "offset": [
    0.0,
@@ -2197,6 +2267,26 @@
   "source": [
    16,
    16
+  ]
+ },
+ "d_small_ball_03_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   16,
+   16
+  ]
+ },
+ "d_small_ball_04_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   16,
+   6
   ]
  },
  "d_zag_01_001.png": {
@@ -2519,6 +2609,26 @@
    22
   ]
  },
+ "lighttriangle_01_02_color_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   60,
+   60
+  ]
+ },
+ "lighttriangle_01_04_color_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   120,
+   60
+  ]
+ },
  "persp_block011_01_001.png": {
   "offset": [
    0.0,
@@ -2647,6 +2757,26 @@
   "source": [
    25,
    25
+  ]
+ },
+ "pit_05_001.png": {
+  "offset": [
+   0.0,
+   0.0
+  ],
+  "source": [
+   61,
+   26
+  ]
+ },
+ "pit_05_02_001.png": {
+  "offset": [
+   0.0,
+   -2.0
+  ],
+  "source": [
+   61,
+   26
   ]
  },
  "playerDash2_001.png": {
@@ -3047,6 +3177,16 @@
   "source": [
    28,
    28
+  ]
+ },
+ "sawblade_01_001.png": {
+  "offset": [
+   -41.0,
+   0.0
+  ],
+  "source": [
+   167,
+   164
   ]
  },
  "smallCoin_01_001.png": {

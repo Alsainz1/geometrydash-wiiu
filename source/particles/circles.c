@@ -5,6 +5,12 @@
 #include "main.h"
 #include <stdlib.h>
 
+// GD 2.1's own (GeometryDash.exe: CCCircleWave::create(start, end, time,
+// fadeIn, easeOut) where each is made). fadeIn: the radius goes straight
+// there while the opacity goes 0 -> 255 -> 0 (trifading here); without it
+// the opacity goes 255 -> 0, and easeOut is cocos2d's CCEaseOut rate 2 on
+// both (EASE_OUT, 2). Filled unless it says otherwise
+// the pad (10 -> 40 in 0.3 s, eased out)
 const UseEffectDefinition pad_use_effect = {
     .colorR = 1, 
     .colorG = 1,
@@ -12,64 +18,93 @@ const UseEffectDefinition pad_use_effect = {
     .duration = 0.3f,
     .start_opacity = 1,
     .end_opacity = 0,
-    .start_rad = 4,
+    .start_rad = 10,
     .end_rad = 40,
     .hollow = false,
     .trifading = false,
-    .start_opacity_ease = EASE_IN,
-    .end_opacity_ease = EASE_LINEAR,
-    .start_rad_ease = QUAD_OUT,
-    .end_rad_ease = QUAD_OUT,
+    .start_opacity_ease = EASE_OUT,
+    .end_opacity_ease = EASE_OUT,
+    .start_rad_ease = EASE_OUT,
+    .end_rad_ease = EASE_OUT,
 };
+// an orb used (PlayerObject's ring jump: 35 -> 5 in 0.35 s, fading in and out)
 const UseEffectDefinition orb_use_effect = {
     .colorR = 1, 
     .colorG = 1,
     .colorB = 0,
-    .duration = 0.4f,
-    .start_opacity = 0.03f,
-    .end_opacity = 0.90f,
-    .start_rad = 37,
-    .end_rad = 3,
+    .duration = 0.35f,
+    .start_opacity = 0,
+    .end_opacity = 1,
+    .start_rad = 35,
+    .end_rad = 5,
     .hollow = false,
     .trifading = true,
-    .start_opacity_ease = CUBIC_OUT,
+    .start_opacity_ease = EASE_LINEAR,
     .end_opacity_ease = EASE_LINEAR,
     .start_rad_ease = EASE_LINEAR,
     .end_rad_ease = EASE_LINEAR,
 };
+// a portal gone through (50 -> 2 in 0.25 s, fading in and out)
 const UseEffectDefinition portal_use_effect = {
     .colorR = 1, 
     .colorG = 1,
     .colorB = 0,
-    .duration = 0.4f,
-    .start_opacity = 0.01f,
-    .end_opacity = 0.91f,
-    .start_rad = 48,
-    .end_rad = 0,
+    .duration = 0.25f,
+    .start_opacity = 0,
+    .end_opacity = 1,
+    .start_rad = 50,
+    .end_rad = 2,
     .hollow = false,
     .trifading = true,
-    .start_opacity_ease = CUBIC_OUT,
+    .start_opacity_ease = EASE_LINEAR,
     .end_opacity_ease = EASE_LINEAR,
     .start_rad_ease = EASE_LINEAR,
     .end_rad_ease = EASE_LINEAR,
 };
+// an orb touched (RingObject): two at once, a filled circle closing in
+// (25 -> 5 in 0.3 s) and a 4 px outline going out (5 -> 60, eased out).
+// It was one outline going out to 65: twice GD's size
 const UseEffectDefinition orb_collide_effect = {
     .colorR = 1, 
     .colorG = 1,
     .colorB = 1,
-    .duration = 0.35f,
-    .start_opacity = .7f,
+    .duration = 0.3f,
+    .start_opacity = 1,
     .end_opacity = 0,
-    .start_rad = 0,
-    .end_rad = 65,
+    .start_rad = 25,
+    .end_rad = 5,
+    .hollow = false,
+    .trifading = false,
+    .start_opacity_ease = EASE_LINEAR,
+    .end_opacity_ease = EASE_LINEAR,
+    .start_rad_ease = EASE_LINEAR,
+    .end_rad_ease = EASE_LINEAR,
+};
+const UseEffectDefinition orb_collide_ring_effect = {
+    .colorR = 1, 
+    .colorG = 1,
+    .colorB = 1,
+    .duration = 0.3f,
+    .start_opacity = 1,
+    .end_opacity = 0,
+    .start_rad = 5,
+    .end_rad = 60,
     .hollow = true,
     .trifading = false,
-    .start_opacity_ease = EASE_IN,
+    .start_opacity_ease = EASE_OUT,
     .end_opacity_ease = EASE_OUT,
-    .start_rad_ease = QUAD_OUT,
-    .end_rad_ease = QUAD_OUT,
-    .line_thickness = 1.f
+    .start_rad_ease = EASE_OUT,
+    .end_rad_ease = EASE_OUT,
+    .line_thickness = 2.f   // GD's 4 px at its 2x art
 };
+
+// both of an orb's touch circles, in the color the orb gives them
+void add_orb_touch_effect(float x, float y, int obj, UseEffectPool *pool, float r, float g, float b) {
+    UseEffect *e = add_use_effect(x, y, obj, &orb_collide_effect, pool);
+    if (e) { e->def.colorR = r; e->def.colorG = g; e->def.colorB = b; }
+    e = add_use_effect(x, y, obj, &orb_collide_ring_effect, pool);
+    if (e) { e->def.colorR = r; e->def.colorG = g; e->def.colorB = b; }
+}
 const UseEffectDefinition speed_collide_effect = {
     .colorR = 1, 
     .colorG = 1,

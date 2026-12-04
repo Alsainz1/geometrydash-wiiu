@@ -371,6 +371,14 @@ void run_trigger(int obj) {
             p1_trail = false;
             break;
 
+        case 1612: // GD 2.1's hide player
+            trig2_set_player_hidden(true);
+            break;
+
+        case 1613: // and show player
+            trig2_set_player_hidden(false);
+            break;
+
         case COL_TRIGGER: // 2.0 color trigger
             upload_to_buffer(obj, v2_channel(objects.target_color_id[obj]));
             break;
@@ -423,6 +431,8 @@ bool is_trigger_object(int obj) {
         case TRIGGER_FADE_RIGHT_SEMICIRCLE:
         case ENABLE_TRAIL:
         case DISABLE_TRAIL:
+        case 1612: // hide / show player
+        case 1613:
         // the color triggers (the 2.0 build also marks them with trig_of)
         case BG_TRIGGER:
         case GROUND_TRIGGER:

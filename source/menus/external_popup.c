@@ -21,6 +21,8 @@
 #include "utils/i18n.h"
 #include "utils/gfx.h"
 #include "utils/online.h"
+#include "menus/download_level.h"
+#include "level_loading.h"
 
 static bool yes_exit = false;
 
@@ -39,13 +41,13 @@ static UIScreen screen = {
 
 static UILabel *level_name;
 static UILabel *creator_name;
+static UILabel *song_name_label, *song_artist_label, *song_info_label;
 static UILabel *description;
 
 static UILabel *downloads_label;
 static UILabel *likes_label;
 static UILabel *stars_label;
 static UILabel *level_id_label;
-static UILabel *song_label;
 
 static UIImage *difficulty_face;
 static UIImage *like_image;
@@ -158,12 +160,15 @@ static void open_delete(UIElement *e) {
     ui_screen_open(&delete_dialog, ANIM_ZOOM_SUBTLE);
 }
 
+static void download_song_action(UIElement *e);
+
 static UIAction actions[] = {
     { "exit", exit_external_popup },
     { "play", open_level },
     { "view", view_level },
     { "info", open_info },
-    { "delete", open_delete }
+    { "delete", open_delete },
+    { "song_download", download_song_action }
 };
 
 static void set_name_creator(char *gmd) {
@@ -189,9 +194,9 @@ static void set_name_creator(char *gmd) {
         snprintf(level_info.creator_name, sizeof(level_info.creator_name), "%s", tr(default_name));
     }
 
-    // Load data
+    // Load data (a downloaded level's by its ID: external_level_progress_key)
     char file[516];
-    snprintf(file, sizeof(file), "ext_%s_%s", level_info.level_name, level_info.creator_name);
+    external_level_progress_key(gmd, level_info.level_name, level_info.creator_name, file, sizeof(file));
     load_level_progress(file);
 }
 
@@ -268,24 +273,17 @@ static void set_downloads_likes(char *gmd) {
 
 static void set_stars(char *gmd) {
     char *stars = extract_gmd_key((const char *) gmd, "k26", "i");
-    if (stars) {
-        ui_label_set_text(stars_label, stars);
-        stars_num = atoi(stars);
-        
-        // Clamp
-        if (stars_num < 0 || stars_num > MAX_STARS) {
-            stars_num = 0;
-        }
-
-        if (level_data.stars != stars_num) {
-            level_data.stars = stars_num;
-            save_level_progress();
-        }
-
-        free(stars);
-    } else {
-        stars_num = 0;
+    stars_num = stars ? atoi(stars) : 0;
+    if (stars_num < 0 || stars_num > MAX_STARS) stars_num = 0;
+    // an unrated level: N/A, as the likes and downloads without a count
+    ui_label_set_text(stars_label, stars_num ? stars : "N/A");
+    UIElement *star = ui_get_element_by_tag(&screen_top, "rating_star");
+    if (star) star->enabled = true;
+    if (level_data.stars != stars_num) {
+        level_data.stars = stars_num;
+        save_level_progress();
     }
+    free(stars);
 }
 
 static void set_level_id(char *gmd) {
@@ -300,9 +298,15 @@ static void set_level_id(char *gmd) {
     }
 }
 
-static void set_song_id(char *gmd) {
-    char tmp[512];
+/*
+The song's box (as GD's level page): its name, "By: <artist>", its ID and
+size, and a blue Download button while a custom song isn't downloaded. A
+downloaded level has the name, artist and size in its .gmd (online.c); the
+song itself downloads here, not with the level.
+*/
+static int popup_song_id;  // the custom song (0: an official song)
 
+static void set_song_id(char *gmd) {
     int custom_song_id = -1;
     int song_id = 0;
 
@@ -317,21 +321,44 @@ static void set_song_id(char *gmd) {
         free(gmd_song_id);
     }
 
+    char name[128], by[128] = "", info[96] = "";
+    popup_song_id = custom_song_id > 0 ? custom_song_id : 0;
     if (custom_song_id > 0) {
-        if (check_song(custom_song_id)) {
-            snprintf(tmp, sizeof(tmp), "%s %d.mp3", tr("Using song:"), custom_song_id);
-        } else {
-            snprintf(tmp, sizeof(tmp), "%s %d.mp3 %s", tr("Using song:"), custom_song_id,
-                tr("(NOT FOUND)"));
-        }
+        char *song_name = extract_gmd_key((const char *) gmd, "kWiiUSongName", "s");
+        char *artist = extract_gmd_key((const char *) gmd, "kWiiUSongArtist", "s");
+        char *mb = extract_gmd_key((const char *) gmd, "kWiiUSongSize", "s");
+        if (song_name && *song_name) snprintf(name, sizeof(name), "%s", song_name);
+        else snprintf(name, sizeof(name), "%s %d", tr("Song"), custom_song_id);
+        if (artist && *artist) snprintf(by, sizeof(by), "%s %s", tr("By:"), artist);
+        if (mb && *mb) snprintf(info, sizeof(info), "SongID: %d   Size: %sMB", custom_song_id, mb);
+        else snprintf(info, sizeof(info), "SongID: %d", custom_song_id);
+        free(song_name);
+        free(artist);
+        free(mb);
     } else {
-        char *song_name = (char *) tr("Unknown");
         extern const char *official_song_name(int id);
-        if (official_song_name(song_id)) song_name = (char *)official_song_name(song_id);
-        snprintf(tmp, sizeof(tmp), "%s %s", tr("Using song:"), song_name);
+        const char *official = official_song_name(song_id);
+        snprintf(name, sizeof(name), "%s", official ? official : tr("Unknown"));
     }
 
-    ui_label_set_text(song_label, tmp);
+    ui_label_set_text(song_name_label, name);
+    ui_label_set_text(song_artist_label, by);
+    ui_label_set_text(song_info_label, info);
+    bool missing = custom_song_id > 0 && !check_song(custom_song_id);
+    ui_run_func_on_tag(&screen, "songdownload", missing ? ui_enable_element : ui_disable_element);
+}
+
+// the blue Download button: the song, with the download screen (B cancels)
+static void download_song_action(UIElement *e) {
+    (void)e;
+    if (popup_song_id <= 0) return;
+    char msg[160];
+    int result = download_selected_song(popup_song_id, msg, sizeof(msg));
+    if (result == ONLINE_OK) {
+        ui_run_func_on_tag(&screen, "songdownload", ui_disable_element);
+    } else if (result != ONLINE_CANCELLED) {
+        ui_label_set_text(song_info_label, msg);
+    }
 }
 
 static void set_progress() {
@@ -361,6 +388,24 @@ bool external_level_is_saved(const char *gmd) {
            strstr(gmd, "<k>k5</k><s>RobTop servers</s>");
 }
 
+void online_level_progress_key(int id, char *out, size_t size) {
+    snprintf(out, size, "online_%d", id);
+}
+
+void external_level_progress_key(const char *gmd, const char *name, const char *creator,
+                                 char *out, size_t size) {
+    if (gmd && external_level_is_saved(gmd)) {
+        char *id = extract_gmd_key(gmd, "k1", "i");
+        int n = id ? atoi(id) : 0;
+        free(id);
+        if (n > 0) {
+            online_level_progress_key(n, out, size);
+            return;
+        }
+    }
+    snprintf(out, size, "ext_%.255s_%.255s", name, creator);
+}
+
 bool external_popup_fullscreen(void) {
     return fullscreen;
 }
@@ -369,11 +414,12 @@ bool external_popup_init(void) {
     size_t out_size;
     char *gmd = read_file(state.custom_level_path, &out_size);
     if (!gmd) return false;
-    fullscreen = external_level_is_saved(gmd);
+    // every level opens in the online level page (a custom .gmd too)
+    fullscreen = true;
     ui_load_screen(&screen, actions, sizeof(actions) / sizeof(actions[0]),
-        fullscreen ? "romfs:/menus/downloaded_level.txt" : "romfs:/menus/external_pop_up.txt");
+        "romfs:/menus/downloaded_level.txt");
     ui_load_screen(&screen_top, actions, sizeof(actions) / sizeof(actions[0]),
-        fullscreen ? "romfs:/menus/downloaded_level_top.txt" : "romfs:/menus/external_pop_up_top.txt");
+        "romfs:/menus/downloaded_level_top.txt");
 
     UIAnimation animation = fullscreen ? ANIM_NONE : ANIM_ZOOM_SUBTLE;
     ui_screen_open(&screen, animation);
@@ -381,13 +427,15 @@ bool external_popup_init(void) {
 
     level_name      = (UILabel *) ui_get_element_by_tag(&screen_top, "levelname");
     creator_name    = (UILabel *) ui_get_element_by_tag(&screen_top, "creatorname");
+    song_name_label   = (UILabel *) ui_get_element_by_tag(&screen, "songname");
+    song_artist_label = (UILabel *) ui_get_element_by_tag(&screen, "songartist");
+    song_info_label   = (UILabel *) ui_get_element_by_tag(&screen, "songinfo");
     description     = (UILabel *) ui_get_element_by_tag(&screen_top, "description");
     downloads_label = (UILabel *) ui_get_element_by_tag(&screen_top, "downloadcount");
     likes_label     = (UILabel *) ui_get_element_by_tag(&screen_top, "likecount");
     stars_label     = (UILabel *) ui_get_element_by_tag(&screen_top, "stars");
     difficulty_face = (UIImage *) ui_get_element_by_tag(&screen_top, "difficultyface");
     level_id_label  = (UILabel *) ui_get_element_by_tag(&screen_top, "levelid");
-    song_label      = (UILabel *) ui_get_element_by_tag(&screen, "songid");
     
     like_image = (UIImage *) ui_get_element_by_tag(&screen_top, "likeimage");
 
@@ -472,7 +520,7 @@ int external_popup_loop() {
 }
 
 void external_popup_draw_top() {
-    if (in_infobox && !fullscreen) return;
+    // the level window stays drawn under the info popup
     ui_screen_draw(&screen_top);
 }
 

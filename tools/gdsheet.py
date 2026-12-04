@@ -31,7 +31,8 @@ class Frame:
 def load_sheet(plist_path):
     data = plistlib.load(open(plist_path, "rb"))
     meta = data.get("metadata", {})
-    png = Path(plist_path).with_name(meta.get("textureFileName") or Path(plist_path).with_suffix(".png").name)
+    # (GD 2.2's icon plists name theirs with the folder: "icons/player_143-hd.png")
+    png = Path(plist_path).with_name(Path(meta.get("textureFileName") or Path(plist_path).with_suffix(".png").name).name)
     sheet = Image.open(png).convert("RGBA")
     fmt = int(meta.get("format", 2))
     frames = {}

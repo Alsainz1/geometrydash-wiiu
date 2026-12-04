@@ -3,33 +3,33 @@
 # Wii U: the level search laid out like GD 2.2's (measured from the real game,
 # mapped to this screen): the search bar, Quick Search, the difficulty and
 # length filters; the round X resets the filters, + opens the advanced ones.
-# No list or user search (no account here)
+# No list or user search (no account here). The dark panels are drawn at
+# scale 0.6 with w and h divided by it: the same size, smaller corners
 button x=9.1 y=44.6 id=6 scale=0.746 action="exit" keyBinds="B" tag="form"
 
 # the search bar
-window x=160 y=45 w=230 h=28 style=2 color="#00000058" tag="form"
-window x=113 y=45 w=128 h=21 style=2 color="#00000070" tag="form"
+window x=160 y=45 w=383 h=47 scale=0.6 style=2 color="#00000058" tag="form"
+window x=113 y=45 w=213 h=35 scale=0.6 style=2 color="#00000070" tag="form"
 label x=113 y=45 w=120 text="Enter a level or ID" font=0 scale=0.30 align=CENTER parseTags=false tag="form,query_text"
 button x=113 y=45 w=126 h=18 invisible=1 action="query" tag="form"
-button x=198 y=45 id=336 scale=0.42 action="search" tag="form" keyBinds="START"
-button x=230 y=45 id=49 scale=0.42 action="clear_query" tag="form"
+windowbutton x=226 y=45 w=80 h=20 style=10 text="Search" textScale=0.5 action="search" tag="form" keyBinds="START"
 
 label x=160 y=70 text="Quick Search" font=0 scale=0.42 align=CENTER tag="form"
-window x=160 y=92 w=230 h=30 style=2 color="#00000058" tag="form"
-windowbutton x=120 y=92 w=74 h=19 style=5 text="" action="quick" tag="form,quick0"
+window x=160 y=92 w=383 h=50 scale=0.6 style=2 color="#00000058" tag="form"
+windowbutton x=106 y=92 w=104 h=21 style=5 text="" action="quick" tag="form,quick0"
 {
-  label x=-6 y=0 text="Downloads" font=0 scale=0.27 align=CENTER
-  image x=26 y=0 id=163 scale=0.42
+  label x=-9 y=0 w=76 text="Most Downloaded" font=0 scale=0.26 align=CENTER
+  image x=38 y=0 id=163 scale=0.56
 }
-windowbutton x=200 y=92 w=74 h=19 style=5 text="" action="quick" tag="form,quick1"
+windowbutton x=214 y=92 w=104 h=21 style=5 text="" action="quick" tag="form,quick1"
 {
-  label x=-6 y=0 text="Likes" font=0 scale=0.27 align=CENTER
-  image x=26 y=0 id=166 scale=0.42
+  label x=-9 y=0 w=76 text="Most Liked" font=0 scale=0.26 align=CENTER
+  image x=38 y=0 id=166 scale=0.56
 }
 
 label x=160 y=116 text="Filters" font=0 scale=0.42 align=CENTER tag="form"
 # the difficulties (a tap picks one, again clears it; the others dim)
-window x=160 y=141 w=230 h=34 style=2 color="#00000058" tag="form"
+window x=160 y=141 w=383 h=57 scale=0.6 style=2 color="#00000058" tag="form"
 button x=60 y=141 id=251 scale=0.55 action="difficulty" tag="form,diff1"
 button x=86 y=141 id=252 scale=0.55 action="difficulty" tag="form,diff2"
 button x=115 y=141 id=253 scale=0.55 action="difficulty" tag="form,diff3"
@@ -40,7 +40,7 @@ button x=233 y=141 id=258 scale=0.55 action="difficulty" tag="form,diff7"
 button x=260 y=141 id=267 scale=0.55 action="difficulty" tag="form,diff8"
 
 # the lengths (dim until picked) and the star (rated only)
-window x=160 y=175 w=230 h=25 style=2 color="#00000058" tag="form"
+window x=160 y=175 w=383 h=42 scale=0.6 style=2 color="#00000058" tag="form"
 image x=60 y=175 id=197 scale=0.42 tag="form"
 label x=85 y=175 text="Tiny" font=0 scale=0.27 align=CENTER tag="form,lenlabel0"
 label x=116 y=175 text="Short" font=0 scale=0.27 align=CENTER tag="form,lenlabel1"
@@ -55,28 +55,21 @@ button x=219 y=175 w=20 h=16 invisible=1 action="length_pick" tag="form,len4"
 button x=259 y=175 id=185 scale=0.42 action="star" tag="form,star"
 
 # the right side: reset the filters, the advanced ones
-button x=333.7 y=47.2 id=31 scale=0.439 action="reset" tag="form"
-button x=333.7 y=75.3 id=144 scale=0.439 action="adv" tag="form"
+button x=333.7 y=26 id=31 scale=0.54 action="reset" tag="form"
+button x=333.7 y=52 id=144 scale=0.54 action="adv" tag="form"
 
 label x=160 y=196 text="" w=290 scale=0.32 align=CENTER parseTags=false tag="form,form_status"
 
-# + : the advanced search (the rest of the filters)
-rectangle x=160 y=120 w=480 h=260 color="#0a1f4d" tag="adv"
-window x=160 y=124 w=250 h=190 style=1 tag="adv"
-label x=160 y=46 text="Advanced Search" font=0 scale=0.5 align=CENTER tag="adv"
-button x=48 y=42 id=31 scale=0.45 action="adv_close" tag="adv" keyBinds="B"
-windowbutton x=160 y=76 w=170 h=22 style=5 text="Rating" action="rating" tag="adv,rating"
-windowbutton x=160 y=102 w=170 h=22 style=5 text="Origin" action="original" tag="adv,original"
-windowbutton x=160 y=128 w=170 h=22 style=5 text="Song" action="song" tag="adv,song"
-windowbutton x=160 y=154 w=170 h=22 style=5 text="Show 2.2 Levels: Off" action="show22" tag="adv,show22"
-windowbutton x=160 y=180 w=170 h=22 style=5 text="Download by ID" action="direct" tag="adv"
-
 # the results
 # GD's table (the Level Complete one), the title drawn after it
-list x=160 y=124 w=272 h=144 tag="results,result_list" bgColor="#a1582b"
+list x=160 y=123 w=272 h=150 tag="results,result_list" bgColor="#a1582b"
 image x=160 y=124 id=14 sheet=1 sx=1.0 sy=0.86 tag="results"
 button x=-12 y=34 id=6 scale=0.85 action="exit" keyBinds="B" tag="results"
-label x=160 y=42 text="Search Results" font=0 scale=0.5 align=CENTER tag="results"
+label x=160 y=39 text="Online Levels" font=0 scale=0.5 align=CENTER tag="results"
+# "1 to 10 of 23" in gold, top right, as the Saved page's
+label x=370 y=10 text="" font=2 scale=0.42 align=RIGHT tag="results,page_count"
+# GD's refresh button, bottom right: the same page again
+button x=328.4 y=204.2 id=202 scale=0.61 action="refresh_page" tag="results"
 button x=-13 y=124 id=8 scale=0.6 action="prev" tag="results,prev" keyBinds="L,ZL"
 label x=160 y=222 w=230 scale=0.32 align=CENTER text="" tag="results,status" parseTags=false
 button x=333 y=124 id=8 sx=-0.6 sy=0.6 action="next" tag="results,next" keyBinds="R,ZR"

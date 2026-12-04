@@ -125,3 +125,13 @@ void download_selected_level(int id, char *msg, size_t size, int *saved_id) {
     snprintf(trace, sizeof(trace), "online: download finished for %d (saved=%d)", id, saved);
     platform_trace(trace);
 }
+
+int download_selected_song(int song_id, char *msg, size_t size) {
+    dl_screens(true);
+    dl_frame(false);
+    online_set_progress(download_progress);
+    int result = online_download_song(song_id, msg, size);
+    online_set_progress(NULL);
+    dl_screens(false);
+    return result;
+}

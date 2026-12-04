@@ -331,18 +331,21 @@ void cache_all_sprites() {
     for (int id = 0; id < GAME_OBJECT_COUNT; id++) {
         const GameObject* obj = &game_objects[id];
 
-        // Skip if object has no texture
-        if (obj->texture < 0) continue;
+        // Skip if object has no texture and no children (an object can be
+        // its children only: 2.1's rings 1839..1842 are four quarters)
+        if (obj->texture < 0 && obj->child_count == 0) continue;
 
-        int tex;
-        C2D_SpriteSheet *sheet = get_sprite_sheet(obj->texture, &tex);
+        if (obj->texture >= 0) {
+            int tex;
+            C2D_SpriteSheet *sheet = get_sprite_sheet(obj->texture, &tex);
 
-        C2D_SpriteFromSheet(&sprite_templates[id].parent_template, *sheet, tex);
-        C3D_TexSetFilter(sprite_templates[id].parent_template.image.tex, GPU_LINEAR, GPU_LINEAR);
-        C2D_SpriteSetCenter(&sprite_templates[id].parent_template, 0.5f, 0.5f);
+            C2D_SpriteFromSheet(&sprite_templates[id].parent_template, *sheet, tex);
+            C3D_TexSetFilter(sprite_templates[id].parent_template.image.tex, GPU_LINEAR, GPU_LINEAR);
+            C2D_SpriteSetCenter(&sprite_templates[id].parent_template, 0.5f, 0.5f);
+        }
 
         // Get glow frame
-        if (obj->glow_frame >= 0) {
+        if (obj->texture >= 0 && obj->glow_frame >= 0) {
             // the 2.0 objects' glows are in their own sheet
             if (obj->glow_frame >= V2_TEXTURE_START)
                 C2D_SpriteFromSheet(&sprite_templates[id].glow_template, spriteSheetV2, obj->glow_frame - V2_TEXTURE_START);
@@ -355,7 +358,7 @@ void cache_all_sprites() {
         // Children
         sprite_templates[id].child_count = obj->child_count;
         if (obj->child_count > 0) {
-            sprite_templates[id].child_templates = malloc(sizeof(C2D_Sprite) * obj->child_count);
+            sprite_templates[id].child_templates = calloc(obj->child_count, sizeof(C2D_Sprite));
             for (int i = 0; i < obj->child_count; i++) {
                 const ChildSprite* c = &obj->children[i];
                 if (c->texture < 0) continue;
@@ -726,6 +729,7 @@ float get_rotation_speed(int id) {
             lut[1330] = 180; // 2.1's black orb turns like the green one
         }
         if (id >= 746 && id < 1400) return lut[id];
+        if (id >= 1705 && id <= 1707) return 360.f; // 2.1's saws, as 2.0's blades
         if (id >= 1400) return 0.f;
     }
     switch (id) {
@@ -1046,6 +1050,21 @@ void spawn_object_at(
         }
     }
     bool turned = (flip_x != 0) ^ (flip_y != 0);
+
+    // GD 2.1's scale-fade rings (1839-1842): a 0.8 s loop (40 steps of
+    // 0.02 s) where the four quarters grow 0.1 -> 1.5 about the ring's center
+    // (ease in-out quad) and fade out over the loop's last two thirds
+    // (GameObject's animation update in GeometryDash.exe, 0x4e8777)
+    if (id >= 1839 && id <= 1842) {
+        float t = fmodf(anim_clock, 0.8f) / 0.8f;
+        float p = t * 2.f, rs;
+        if (p < 1.f) rs = 0.1f + 0.7f * p * p;
+        else { float q = p - 1.f; rs = 0.1f + 0.7f * (-q * q + 2.f * q + 1.f); }
+        scale *= rs;
+        sx *= rs;
+        sy *= rs;
+        if (t > 1.f / 3.f) obj_opacity *= (1.f - t) * 1.5f;
+    }
 
     // Spawn parent, skip if no texture
     if (obj->texture >= 0) {
@@ -2007,9 +2026,16 @@ static void draw_robot_boost_fire(Player *player) {
 
 void draw_player_effects() {
     change_blending(true);
-    draw_robot_boost_fire(&state.player);
-    if (state.dual) draw_robot_boost_fire(&state.player2);
+    // a hide player trigger (1612): no players, trails or their particles
+    // (the death's explosion still shows)
+    bool hidden = trig2_player_hidden();
+    if (!hidden) {
+        draw_robot_boost_fire(&state.player);
+        if (state.dual) draw_robot_boost_fire(&state.player2);
+    }
     for (int i = 0; i < 2; i++) {
+        drawParticleSystem(&explosion_particles[i], 0, 0, 1.f);
+        if (hidden) continue;
         drawParticleSystem(&drag_particles[i], 0, 0, 1.f);
         drawParticleSystem(&ship_fire_particles[i], 0, 0, 1.f);
         drawParticleSystem(&robot_fire_particles[i], 0, 0, 1.f);
@@ -2017,11 +2043,11 @@ void draw_player_effects() {
         drawParticleSystem(&secondary_particles[i], 0, 0, 1.f);
         drawParticleSystem(&burst_particles[i], 0, 0, 1.f);
         drawParticleSystem(&land_particles[i], 0, 0, 1.f);
-        drawParticleSystem(&explosion_particles[i], 0, 0, 1.f);
     }
     drawParticleSystem(&brick_destroy_particles, 0, 0, 1.f);
     drawParticleSystem(&coin_pickup_particles, 0, 0, 1.f);
     drawParticleSystem(&glitter_particles, 0, 0, 1.f);
+    if (hidden) return;
     if (!settingsState.lowDetailMode) draw_p1_trail(&state.player, 0);
     if (!settingsState.noPlayerTrail && !settingsState.lowDetailMode) MotionTrail_Draw(&trail_p1);
     {
@@ -2033,7 +2059,7 @@ void draw_player_effects() {
 
 void draw_post_player_effects() {
     change_blending(true);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < 2 && !trig2_player_hidden(); i++) {
         drawParticleSystem(&drag_particles_2[i], 0, 0, 1.f);
     }
     change_blending(false);
@@ -2055,10 +2081,11 @@ void draw_player_graphics() {
     draw_object_particles();
     draw_player_effects();
 
-    if (!settingsState.lowDetailMode) draw_p1_trail(&state.player2, 1);
+    bool hidden = trig2_player_hidden();
+    if (!hidden && !settingsState.lowDetailMode) draw_p1_trail(&state.player2, 1);
     
-    if (!settingsState.noPlayerTrail && !settingsState.lowDetailMode) MotionTrail_Draw(&trail_p2);
-    {
+    if (!hidden && !settingsState.noPlayerTrail && !settingsState.lowDetailMode) MotionTrail_Draw(&trail_p2);
+    if (!hidden) {
         u64 t0 = svcGetSystemTick();
         MotionTrail_DrawWaveTrail(&wave_trail_p2);
         psp_wave_draw_us += (u32)((svcGetSystemTick() - t0) / CPU_TICKS_PER_MSEC * 1000);
@@ -2066,9 +2093,9 @@ void draw_player_graphics() {
     change_blending(false);
     state.current_player = 0;
     draw_checkpoints();
-    draw_player(&state.player);
+    if (!hidden) draw_player(&state.player);
     
-    if (state.dual) {
+    if (state.dual && !hidden) {
         state.current_player = 1;
         draw_player(&state.player2);
     }  
@@ -2189,6 +2216,20 @@ void draw_objects() {
     object_drawing_time = ticks / CPU_TICKS_PER_MSEC;
 }
 
+void spawn_touch_effect(float x, float y) {
+    UseEffect *effect = add_use_effect(x, y, USE_EFFECT_OBJ_NOTHING, &tap_effect,
+                                      get_use_effect_array_ptr(GFX_BOTTOM));
+    touch_explosion_particles.emitterX = x;
+    touch_explosion_particles.emitterY = SCREEN_HEIGHT - y;
+    spawnMultipleParticles(&touch_explosion_particles, 50);
+    if (effect) {
+        Color color = get_white_if_black(p1_color);
+        effect->def.colorR = color.r / 255.f;
+        effect->def.colorG = color.g / 255.f;
+        effect->def.colorB = color.b / 255.f;
+    }
+}
+
 void update_touch_effect(float delta) {
     touchPosition pos;
     hidTouchRead(&pos);
@@ -2204,17 +2245,7 @@ void update_touch_effect(float delta) {
 
         // Use effect
         if (kDown & KEY_TOUCH) {
-            UseEffect *effect = add_use_effect(pos.px, pos.py, USE_EFFECT_OBJ_NOTHING, &tap_effect, get_use_effect_array_ptr(GFX_BOTTOM));    
-            touch_explosion_particles.emitterX = pos.px;
-            touch_explosion_particles.emitterY = flipped_y;
-            spawnMultipleParticles(&touch_explosion_particles, 50);
-            if (effect) {
-                Color p1_not_white = get_white_if_black(p1_color);
-
-                effect->def.colorR = p1_not_white.r / 255.f;
-                effect->def.colorG = p1_not_white.g / 255.f;
-                effect->def.colorB = p1_not_white.b / 255.f;
-            }
+            spawn_touch_effect(pos.px, pos.py);
             touch_effect_drag_timer = 0.08f;
         }
 

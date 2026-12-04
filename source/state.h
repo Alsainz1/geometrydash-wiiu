@@ -232,4 +232,16 @@ bool is_coin_collected(int obj);
 
 void kill_player(DeathReason reason);
 
+// what the last death was (shown with "Enable debug keys" on, new_best.c):
+// the player then, the object that killed it, the last pad or orb touched
+typedef struct {
+    float x, y, vy;
+    int gamemode, mini, upside_down, speed;
+    int obj_id; float obj_x, obj_y;
+    int pad_id; float pad_x, pad_y, pad_player_x, pad_player_y, pad_vy;
+} DeathDebug;
+extern DeathDebug death_debug;
+void note_death_object(int obj);
+void note_pad_touch(int obj, float player_x, float player_y, float vy_after);
+
 extern bool disableHitboxesAfterRespawn;

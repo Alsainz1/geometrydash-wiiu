@@ -96,6 +96,8 @@ void platform_boot_error(const char *message, const char *detail);
 bool platform_exit_requested(void);
 // the GamePad's touch in its own pixels (854x480), this frame
 extern bool platform_raw_touch;
+extern bool platform_ir_valid, platform_ir_click;
+extern int platform_ir_x, platform_ir_y;
 extern int platform_raw_tx, platform_raw_ty;
 // the Wii U's own keyboard: open it, then poll each frame (0 open, 1 OK with
 // the text, -1 cancelled)

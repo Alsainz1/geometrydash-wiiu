@@ -16,9 +16,11 @@
 #include <dirent.h>
 #include <nn/save.h>
 #include <malloc.h>
+#include <math.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <vpad/input.h>
+#include <padscore/kpad.h>
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_syswm.h>
 #include <SDL2/SDL_system.h>
@@ -30,6 +32,8 @@ static bool kb_open;
 
 // the GamePad's touch as it is (854x480 pixels): the level viewer drags with it
 bool platform_raw_touch;
+bool platform_ir_valid, platform_ir_click;
+int platform_ir_x, platform_ir_y;
 int platform_raw_tx, platform_raw_ty;
 
 /* ------------------------------------------------------------------------ */
@@ -82,17 +86,34 @@ void sceKernelExitGame(void)
 
 /* ------------------------------------------------------------------------ */
 /* controller                                                               */
+static bool kpad_ready;
+
+// a stick axis (-1..1) as -128..127 around 0
+static int stick_axis(float v)
+{
+    int i = (int)(v * 127.0f);
+    if (i > 127) i = 127;
+    if (i < -128) i = -128;
+    return i;
+}
 
 void sceCtrlPeekBufferPositive(SceCtrlData *pad, int count)
 {
-    // a read with no new sample keeps the last state (else every button
-    // would drop for that frame); the GamePad gone reads as nothing held
-    static SceCtrlData last = { .Lx = 128, .Ly = 128 };
+    if (!kpad_ready) {
+        KPADInit();
+        WPADEnableURCC(TRUE);
+        kpad_ready = true;
+    }
+
+    static SceCtrlData last_vpad = { .Lx = 128, .Ly = 128 };
+    static KPADStatus wireless[4];
+    static bool wireless_ready[4];
     static int touch_x, touch_y;
     VPADStatus status;
     VPADReadError error = VPAD_READ_SUCCESS;
     (void)count;
 
+    platform_ir_valid = platform_ir_click = false;
     VPADRead(VPAD_CHAN_0, &status, 1, &error);
 
     // the system keyboard is up: it gets the GamePad every frame (a lasting
@@ -109,64 +130,132 @@ void sceCtrlPeekBufferPositive(SceCtrlData *pad, int count)
         }
         SDL_WiiUSetSWKBDVPAD(&kb);
         *pad = (SceCtrlData){ .Lx = 128, .Ly = 128 };
-        last = *pad;
         return;
     }
 
     if (error == VPAD_READ_NO_SAMPLES) {
-        *pad = last;
-        return;
-    }
-    *pad = (SceCtrlData){ .Lx = 128, .Ly = 128 };
-    if (error != VPAD_READ_SUCCESS) {
-        last = *pad;
-        return;
+        *pad = last_vpad;
+    } else {
+        *pad = (SceCtrlData){ .Lx = 128, .Ly = 128 };
     }
 
-
-    // the touchscreen, in GamePad pixels (854x480); a sample with a bad axis
-    // keeps the last good point while the finger stays down
-    if (status.tpNormal.touched) {
-        VPADTouchData tp;
-        VPADGetTPCalibratedPointEx(VPAD_CHAN_0, VPAD_TP_854X480, &tp, &status.tpNormal);
-        if (tp.validity == VPAD_VALID) {
-            touch_x = tp.x;
-            touch_y = tp.y;
+    if (error == VPAD_READ_SUCCESS) {
+        // the touchscreen, in GamePad pixels (854x480); a sample with a bad axis
+        // keeps the last good point while the finger stays down
+        if (status.tpNormal.touched) {
+            VPADTouchData tp;
+            VPADGetTPCalibratedPointEx(VPAD_CHAN_0, VPAD_TP_854X480, &tp, &status.tpNormal);
+            if (tp.validity == VPAD_VALID) {
+                touch_x = tp.x;
+                touch_y = tp.y;
+            }
+            pad->touched = true;
+            pad->tx = touch_x;
+            pad->ty = touch_y;
         }
-        pad->touched = true;
-        pad->tx = touch_x;
-        pad->ty = touch_y;
+        platform_raw_touch = pad->touched;
+        platform_raw_tx = touch_x;
+        platform_raw_ty = touch_y;
+
+        uint32_t b = status.hold;
+        // A jumps and confirms, B goes back, + pauses; the shoulders page menus
+        if (b & VPAD_BUTTON_A) pad->Buttons |= CTRL_BUTTON_CROSS;
+        if (b & VPAD_BUTTON_B) pad->Buttons |= CTRL_BUTTON_CIRCLE;
+        if (b & VPAD_BUTTON_Y) pad->Buttons |= CTRL_BUTTON_SQUARE;
+        if (b & VPAD_BUTTON_X) pad->Buttons |= CTRL_BUTTON_TRIANGLE;
+        if (b & VPAD_BUTTON_PLUS) pad->Buttons |= CTRL_BUTTON_START;
+        if (b & VPAD_BUTTON_MINUS) pad->Buttons |= CTRL_BUTTON_SELECT;
+        if (b & VPAD_BUTTON_L) pad->Buttons |= CTRL_BUTTON_LTRIGGER;
+        if (b & VPAD_BUTTON_R) pad->Buttons |= CTRL_BUTTON_RTRIGGER;
+        if (b & VPAD_BUTTON_ZL) pad->Buttons |= CTRL_BUTTON_ZL;
+        if (b & VPAD_BUTTON_ZR) pad->Buttons |= CTRL_BUTTON_ZR;
+        if (b & VPAD_BUTTON_UP) pad->Buttons |= CTRL_BUTTON_UP;
+        if (b & VPAD_BUTTON_DOWN) pad->Buttons |= CTRL_BUTTON_DOWN;
+        if (b & VPAD_BUTTON_LEFT) pad->Buttons |= CTRL_BUTTON_LEFT;
+        if (b & VPAD_BUTTON_RIGHT) pad->Buttons |= CTRL_BUTTON_RIGHT;
+
+        // the stick goes -1..1, up positive; the game expects 0..255 around 128
+        int x = (int)(status.leftStick.x * 127.0f), y = (int)(-status.leftStick.y * 127.0f);
+        if (x > 127) x = 127;
+        if (x < -128) x = -128;
+        if (y > 127) y = 127;
+        if (y < -128) y = -128;
+        pad->Lx = 128 + x;
+        pad->Ly = 128 + y;
+        // the right stick, around 0 (the lists scroll with it)
+        pad->Rx = stick_axis(status.rightStick.x);
+        pad->Ry = stick_axis(-status.rightStick.y);
+        last_vpad = *pad;
     }
+
     platform_raw_touch = pad->touched;
-    platform_raw_tx = touch_x;
-    platform_raw_ty = touch_y;
+    for (int channel = 0; channel < 4; channel++) {
+        KPADStatus sample;
+        KPADError wireless_error;
+        if (KPADReadEx(channel, &sample, 1, &wireless_error) > 0 && sample.error == KPAD_ERROR_OK) {
+            bool remote = sample.extensionType == WPAD_EXT_CORE || sample.extensionType == WPAD_EXT_NUNCHUK
+                || sample.extensionType == WPAD_EXT_MPLUS || sample.extensionType == WPAD_EXT_MPLUS_NUNCHUK;
+            if (remote && !wireless_ready[channel]) KPADEnableDPD(channel);
+            wireless[channel] = sample;
+            wireless_ready[channel] = true;
+        } else if (wireless_error != KPAD_ERROR_NO_SAMPLES && wireless_error != KPAD_ERROR_BUSY) {
+            wireless_ready[channel] = false;
+        }
+        if (!wireless_ready[channel]) continue;
 
-    uint32_t b = status.hold;
-    // A jumps and confirms, B goes back, + pauses; the shoulders page menus
-    if (b & VPAD_BUTTON_A) pad->Buttons |= PSP_CTRL_CROSS;
-    if (b & VPAD_BUTTON_B) pad->Buttons |= PSP_CTRL_CIRCLE;
-    if (b & VPAD_BUTTON_Y) pad->Buttons |= PSP_CTRL_SQUARE;
-    if (b & VPAD_BUTTON_X) pad->Buttons |= PSP_CTRL_TRIANGLE;
-    if (b & VPAD_BUTTON_PLUS) pad->Buttons |= PSP_CTRL_START;
-    if (b & VPAD_BUTTON_MINUS) pad->Buttons |= PSP_CTRL_SELECT;
-    if (b & VPAD_BUTTON_L) pad->Buttons |= PSP_CTRL_LTRIGGER;
-    if (b & VPAD_BUTTON_R) pad->Buttons |= PSP_CTRL_RTRIGGER;
-    if (b & VPAD_BUTTON_ZL) pad->Buttons |= PSP_CTRL_ZL;
-    if (b & VPAD_BUTTON_ZR) pad->Buttons |= PSP_CTRL_ZR;
-    if (b & VPAD_BUTTON_UP) pad->Buttons |= PSP_CTRL_UP;
-    if (b & VPAD_BUTTON_DOWN) pad->Buttons |= PSP_CTRL_DOWN;
-    if (b & VPAD_BUTTON_LEFT) pad->Buttons |= PSP_CTRL_LEFT;
-    if (b & VPAD_BUTTON_RIGHT) pad->Buttons |= PSP_CTRL_RIGHT;
+        const KPADStatus *k = &wireless[channel];
+        bool pro = k->extensionType == WPAD_EXT_PRO_CONTROLLER;
+        bool classic = k->extensionType == WPAD_EXT_CLASSIC || k->extensionType == WPAD_EXT_MPLUS_CLASSIC;
+        if (pro || classic) {
+            uint32_t buttons = pro ? k->pro.hold : k->classic.hold;
+#define MAP_EXT(button, target) \
+            if (buttons & (pro ? WPAD_PRO_BUTTON_##button : WPAD_CLASSIC_BUTTON_##button)) pad->Buttons |= CTRL_BUTTON_##target
+            MAP_EXT(A, CROSS);
+            MAP_EXT(B, CIRCLE);
+            MAP_EXT(X, TRIANGLE);
+            MAP_EXT(Y, SQUARE);
+            MAP_EXT(PLUS, START);
+            MAP_EXT(MINUS, SELECT);
+            MAP_EXT(L, LTRIGGER);
+            MAP_EXT(R, RTRIGGER);
+            MAP_EXT(ZL, ZL);
+            MAP_EXT(ZR, ZR);
+            MAP_EXT(LEFT, LEFT);
+            MAP_EXT(RIGHT, RIGHT);
+            MAP_EXT(UP, UP);
+            MAP_EXT(DOWN, DOWN);
+#undef MAP_EXT
+            KPADVec2D left = pro ? k->pro.leftStick : k->classic.leftStick;
+            KPADVec2D right = pro ? k->pro.rightStick : k->classic.rightStick;
+            if (abs(pad->Lx - 128) < 32 && abs(pad->Ly - 128) < 32) {
+                pad->Lx = 128 + stick_axis(left.x);
+                pad->Ly = 128 + stick_axis(-left.y);
+            }
+            if (abs(pad->Rx) < 32 && abs(pad->Ry) < 32) {
+                pad->Rx = stick_axis(right.x);
+                pad->Ry = stick_axis(-right.y);
+            }
+        } else if (k->extensionType == WPAD_EXT_CORE || k->extensionType == WPAD_EXT_NUNCHUK
+                   || k->extensionType == WPAD_EXT_MPLUS || k->extensionType == WPAD_EXT_MPLUS_NUNCHUK) {
+            uint32_t buttons = k->hold;
+            if (buttons & (WPAD_BUTTON_A | WPAD_BUTTON_2)) pad->Buttons |= CTRL_BUTTON_CROSS;
+            if (buttons & WPAD_BUTTON_B) pad->Buttons |= CTRL_BUTTON_CIRCLE;
+            if (buttons & WPAD_BUTTON_1) pad->Buttons |= CTRL_BUTTON_TRIANGLE;
+            if (buttons & WPAD_BUTTON_PLUS) pad->Buttons |= CTRL_BUTTON_START;
+            if (buttons & WPAD_BUTTON_MINUS) pad->Buttons |= CTRL_BUTTON_SELECT;
+            if (buttons & WPAD_BUTTON_LEFT) pad->Buttons |= CTRL_BUTTON_LEFT;
+            if (buttons & WPAD_BUTTON_RIGHT) pad->Buttons |= CTRL_BUTTON_RIGHT;
+            if (buttons & WPAD_BUTTON_UP) pad->Buttons |= CTRL_BUTTON_UP;
+            if (buttons & WPAD_BUTTON_DOWN) pad->Buttons |= CTRL_BUTTON_DOWN;
 
-    // the stick goes -1..1, up positive; the game expects 0..255 around 128
-    int x = (int)(status.leftStick.x * 127.0f), y = (int)(-status.leftStick.y * 127.0f);
-    if (x > 127) x = 127;
-    if (x < -128) x = -128;
-    if (y > 127) y = 127;
-    if (y < -128) y = -128;
-    pad->Lx = 128 + x;
-    pad->Ly = 128 + y;
-    last = *pad;
+            if (!platform_ir_valid && k->posValid > 0 && fabsf(k->pos.x) <= 1.f && fabsf(k->pos.y) <= 1.f) {
+                platform_ir_valid = true;
+                platform_ir_click = (buttons & WPAD_BUTTON_A) != 0;
+                platform_ir_x = (int)((k->pos.x + 1.f) * 0.5f * (WIIU_DRC_W - 1));
+                platform_ir_y = (int)((k->pos.y + 1.f) * 0.5f * (WIIU_DRC_H - 1));
+            }
+        }
+    }
 }
 
 /* ------------------------------------------------------------------------ */
@@ -582,7 +671,7 @@ void platform_boot_error(const char *message, const char *detail)
 
         SceCtrlData pad;
         sceCtrlPeekBufferPositive(&pad, 1);
-        if ((pad.Buttons & PSP_CTRL_START) || platform_exit_requested())
+        if ((pad.Buttons & CTRL_BUTTON_START) || platform_exit_requested())
             break;
         OSSleepTicks(OSMillisecondsToTicks(16));
     }

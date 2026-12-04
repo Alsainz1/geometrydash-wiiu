@@ -377,6 +377,23 @@ static const IconPart player_142[] = {
  { 467, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
 };
 
+// the user's own cube: just a face (a photo, in the untinted extra layer;
+// the colored layers are empty; its frames are at the end of icons.t3s)
+static const IconPart player_143[] = {
+ { 1036, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
+ { 1037, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
+ { 1038, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
+ { 1039, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
+};
+
+// GD 2.2's bunny cube (its 459), from the player's own GD 2.2: the frames
+// player_459_* at the end of icons.t3s
+static const IconPart player_144[] = {
+ { 1040, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
+ { 1041, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
+ { 1042, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
+};
+
 static const IconPart player_15[] = {
  { 471, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
  { 472, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
@@ -1960,7 +1977,7 @@ static const IconPart dart_35[] = {
  { 267, 0.00, 0.00, 1.00, 1.00, 0, 0, 0, 0.00, 0, 1.00 },
 };
 
-const Icon icons_player[143] = {
+const Icon icons_player[145] = {
     { 3, player_0 },
     { 3, player_1 },
     { 3, player_2 },
@@ -2104,6 +2121,8 @@ const Icon icons_player[143] = {
     { 3, player_140 },
     { 4, player_141 },
     { 4, player_142 },
+    { 4, player_143 },
+    { 3, player_144 },
 };
 
 const Icon icons_ship[52] = {

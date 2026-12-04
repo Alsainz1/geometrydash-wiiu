@@ -55,9 +55,13 @@ def main(gmd, resources):
             names |= set(gdsheet.load_sheet(p))
         except Exception:
             pass
-    plan = []
+    # added to what earlier levels planned (kept first, in their order: the
+    # 2.1 sheet's frames are numbered in it)
+    out = ROOT / "tools" / "v21_auto.json"
+    plan = json.loads(out.read_text()) if out.exists() else []
+    planned = {p["id"] for p in plan}
     for i in sorted(level_ids(gmd)):
-        if i < 1330 or i in mk.HAND_MADE:
+        if i < 1330 or i in mk.HAND_MADE or i in planned:
             continue
         frame = frames.get(str(i))
         if not frame or frame.startswith("edit_e") or frame not in names:
@@ -66,7 +70,6 @@ def main(gmd, resources):
         kind = ("solid" if i in SOLID else "slope45" if i in SLOPE_45
                 else "slope21" if i in SLOPE_21 else "deco")
         plan.append({"id": i, "frame": frame, "color": color if color in names else None, "kind": kind})
-    out = ROOT / "tools" / "v21_auto.json"
     out.write_text(json.dumps(plan, indent=1), encoding="utf-8")
     kinds = {}
     for p in plan:

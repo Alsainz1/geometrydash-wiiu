@@ -23,5 +23,5 @@ window x=160 y=120 w=300 h=220 style=0
 
 }
 
-# the back arrow where Custom Levels has it (worked back through @scale 1.0)
-button x=-12 y=34 id=6 scale=0.85 action="exit" keyBinds="B"
+# GD's close button (the yellow X) on the window's top left corner
+button x=14 y=14 id=31 scale=0.75 action="exit" keyBinds="B"

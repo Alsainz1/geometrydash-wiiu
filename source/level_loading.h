@@ -64,11 +64,17 @@ typedef struct {
         u8 *coin_id;
     };
     bool *flippedH, *flippedV;
+    // the editor's Don't Fade (64: OBJ_NO_FADE) and Don't Enter (67:
+    // OBJ_NO_ENTER) checkboxes
+    u8 *fade_flags;
     bool *toggled;
 
     u8 *activated;
     u8 *collided;
 } ObjectsArray;
+
+#define OBJ_NO_FADE  1
+#define OBJ_NO_ENTER 2
 
 typedef struct {
     int fromRed;

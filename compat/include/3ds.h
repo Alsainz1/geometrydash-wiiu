@@ -189,6 +189,8 @@ u32 hidKeysHeld(void);
 u32 hidKeysUp(void);
 void hidTouchRead(touchPosition *pos);
 void hidCircleRead(circlePosition *pos);
+// the right stick (the New 3DS's C-stick), up positive
+void hidCstickRead(circlePosition *pos);
 Result HIDUSER_GetSoundVolume(u8 *volume);
 
 // the HID shared memory layout, filled by hidScanInput (utils/precise_input.c

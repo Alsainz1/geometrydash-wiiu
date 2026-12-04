@@ -24,7 +24,8 @@ image w=305 h=91 y=86 x=160 scale=0.6 sheet=1 id=49 tag="page6"
 image w=305 h=91 y=86 x=160 scale=0.6 sheet=1 id=47 tag="page7"
 image w=305 h=91 y=86 x=160 scale=0.6 sheet=1 id=48 tag="page8"
 
-button x=-12 y=34 id=6 scale=0.85 action="exit" keyBinds="B"
+# GD's close button (the yellow X) on the window's top left corner
+button x=-16 y=16 id=31 scale=0.75 action="exit" keyBinds="B"
 label x=160 y=158 text="<#00FF00>Tap</> the screen or<p><#00FF00>press</> X to jump.<p><p><#00FF00>Hold</> down to keep<p>jumping." tag="page1" scale=0.5 align=CENTER
 label x=160 y=158 text="<#00FF00>Hold</> to fly up.<p><p><#00FF00>Release</> to fly down." tag="page2" scale=0.5 align=CENTER
 label x=160 y=158 text="<#00FF00>Tap</> to switch gravity." tag="page3" scale=0.5 align=CENTER

@@ -220,6 +220,12 @@ def add_planned():
     # GD 2.1's pickups (collision.c counts them): a small circle to touch
     DEFS["hitbox_v21_pickup"] = "{ HITBOX_SPECIAL, 0.00, 0.00, 10.00, 10.00, COLLISION_CIRCLE }"
     PICKUPS = {1614, 1587, 1589, 1598}
+    # GD 2.1's saws (sawblade_01..03): hazards, their sprites the size of
+    # 2.0's blade_01..03 (88, 89, 98), so their hitboxes (graphics.c spins them)
+    SAWS = {1705: 32.30, 1706: 21.60, 1707: 12.00}
+    QUARTER_RINGS = {1839, 1840, 1841, 1842}
+    for i, r in SAWS.items():
+        DEFS[f"hitbox_v21_{i}"] = f"{{ HITBOX_HAZARD, 0.00, 0.00, {r:.2f}, 0.00, COLLISION_CIRCLE }}"
     for o in json.loads(auto.read_text()):
         i, frame = o["id"], o["frame"]
         if i in HAND_MADE:
@@ -244,7 +250,24 @@ def add_planned():
             z = (3, -8)
         elif frame.startswith(("d_sign_img", "d_sign_paint")):
             z = (3, -6)
-        hb = "hitbox_v21_pickup" if i in PICKUPS else hitboxes[o["kind"]]
+        if i in SAWS:
+            z = (3, 2)
+        if i in QUARTER_RINGS:
+            # GD builds these from four copies of the frame (a quarter of the
+            # ring), mirrored around the middle: GameObject's setup for
+            # 1839..1842 in GeometryDash.exe (anchors (1,0), (0,0)+flipX,
+            # (0,1)+flipX+flipY, (1,1)+flipY). Child offsets are y up
+            from PIL import Image
+            h = Image.open(ROOT / "assets" / "gfx" / "v21" / frame).size[0] / 2
+            t = f"V21_TEXTURE_START + {index[frame]}"
+            name = f"children_v21_{i}"
+            CHILDREN[name] = [f"{{ {t}, {x * h:.2f}, {y * h:.2f}, 1.00, 1.00, {fx}, {fy}, 0, 0, 0.00, COLOR_TYPE_BASE, 1.00 }}"
+                              for x, y, fx, fy in ((-1, 1, 0, 0), (1, 1, 1, 0), (1, -1, 1, 1), (-1, -1, 0, 1))]
+            ROWS[i] = (row(-1, *z, 1004, "COLOR_TYPE_BASE", name),
+                       f"{frame[:-8]} x4, a whole ring ({o['kind']}, planned)")
+            continue
+        hb = ("hitbox_v21_pickup" if i in PICKUPS else f"hitbox_v21_{i}" if i in SAWS
+              else hitboxes[o["kind"]])
         ROWS[i] = (row(V21 + str(index[frame]), *z, 1004, "COLOR_TYPE_BASE", children, hb),
                    f"{frame[:-8]} ({o['kind']}, planned)")
 

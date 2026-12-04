@@ -4,11 +4,13 @@
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stddef.h>
 #include <unistd.h>
 #include "level_loading.h"
 #include "main.h"
 #include "graphics.h"
 #include "menus/components/ui_button.h"
+#include "menus/components/ui_checkbox.h"
 #include "menus/components/ui_list.h"
 #include "menus/level_row.h"
 #include "save/saving.h"
@@ -16,6 +18,7 @@
 #include "menus/core/ui_screen.h"
 #include "menus/download_level.h"
 #include "menus/external_levels.h"
+#include "menus/external_popup.h"
 #include "state.h"
 #include "utils/gfx.h"
 #include "utils/keyboard.h"
@@ -24,6 +27,7 @@
 
 static UIScreen screen = { .isBottom = true };
 static UIScreen background;
+static UIScreen advanced = { .isBottom = true };
 static OnlineSearchResult results[ONLINE_SEARCH_PAGE_SIZE];
 static OnlineSearchFilters filters, submitted_filters;
 enum { SEARCH_QUERY_MAX = 20 };
@@ -33,7 +37,7 @@ static int result_total, result_offset;
 static bool has_next, exit_pending, showing_results;
 static char level_to_open[sizeof(state.custom_level_path)];
 static char local_paths[ONLINE_SEARCH_PAGE_SIZE][sizeof(state.custom_level_path)];
-static enum { SEARCH_IDLE, EDIT_QUERY, SEARCH, PREV, NEXT, SONG, GET_ID, DOWNLOAD } pending;
+static enum { SEARCH_IDLE, EDIT_QUERY, SEARCH, PREV, NEXT, SONG, GET_ID, DOWNLOAD, REFRESH, BACK_FROM_RESULTS } pending;
 
 static const int difficulties[] = {0, -1, 1, 2, 3, 4, 5, -2, -3};
 static const char *const difficulty_names[] = {
@@ -84,12 +88,25 @@ static void refresh_filters(void) {
     button_text("show22", filters.show_22 ? "Show 2.2 Levels: On" : "Show 2.2 Levels: Off");
     (void)length_names;
     (void)difficulty_names;
-    button_text("rating", filters.featured ? "Featured only" : filters.rated ? "Rated only" : "Any rating");
-    button_text("original", filters.original ? "Originals" : "Any origin");
-    char song[32] = "Any song";
-    if (filters.song) snprintf(song, sizeof(song), "%s %d",
-                               filters.custom_song ? "Custom" : "Official", filters.song);
-    button_text("song", song);
+    // Advanced Options' checkboxes, and the song picked (beside "Song")
+    static const struct { const char *tag; size_t offset; } checks[] = {
+        { "chk_original", offsetof(OnlineSearchFilters, original) },
+        { "chk_featured", offsetof(OnlineSearchFilters, featured) },
+        { "chk_coins", offsetof(OnlineSearchFilters, coins) },
+        { "chk_two_player", offsetof(OnlineSearchFilters, two_player) },
+        { "chk_no_star", offsetof(OnlineSearchFilters, no_star) },
+        { "chk_show22", offsetof(OnlineSearchFilters, show_22) },
+    };
+    for (size_t i = 0; i < sizeof(checks) / sizeof(checks[0]); i++) {
+        UICheckBox *box = (UICheckBox *)ui_get_element_by_tag(&advanced, checks[i].tag);
+        if (box) ui_set_checkbox_checked(box, *(bool *)((char *)&filters + checks[i].offset));
+    }
+    UICheckBox *song_box = (UICheckBox *)ui_get_element_by_tag(&advanced, "chk_song");
+    if (song_box) ui_set_checkbox_checked(song_box, filters.song != 0);
+    char song[48] = "Song";
+    if (filters.song) snprintf(song, sizeof(song), "Song (%s %d)",
+                               filters.custom_song ? "custom" : "official", filters.song);
+    ui_label_set_text((UILabel *)ui_get_element_by_tag(&advanced, "song_label"), song);
 }
 
 static void pick(UIElement *e);
@@ -139,11 +156,9 @@ static void refresh_results(const char *message) {
     for (int i = 0; i < count; i++) {
         OnlineSearchResult *entry = &results[i];
         if (local_paths[i][0]) online_cache_level_author(entry->id, entry->creator);
-        char saved_name[sizeof(entry->name)], progress_key[160];
-        strcpy(saved_name, entry->name);
-        for (char *p = saved_name; *p; p++)
-            if (*p == '<' || *p == '>' || *p == '&') *p = ' ';
-        snprintf(progress_key, sizeof(progress_key), "ext_%s_RobTop servers", saved_name);
+        // by its ID, as the saved level's (external_level_progress_key)
+        char progress_key[160];
+        online_level_progress_key(entry->id, progress_key, sizeof(progress_key));
         LevelData progress = {0};
         peek_level_progress(progress_key, &progress);
         LevelRow data = {
@@ -158,13 +173,16 @@ static void refresh_results(const char *message) {
     }
     ui_get_element_by_tag(&screen, "prev")->enabled = page > 0;
     ui_get_element_by_tag(&screen, "next")->enabled = has_next;
-    char page_text[64];
-    if (result_total >= 0)
-        snprintf(page_text, sizeof(page_text), "Page %d to %d of %d", result_offset + 1,
+    // "1 to 10 of 23" in gold, top right, as the Saved page (the line under
+    // the table only for messages now)
+    char page_text[64] = "";
+    if (count && result_total >= 0)
+        snprintf(page_text, sizeof(page_text), "%d to %d of %d", result_offset + 1,
                  result_offset + count, result_total);
-    else
+    else if (count)
         snprintf(page_text, sizeof(page_text), "Page %d", page + 1);
-    label_text("status", message ? message : page_text);
+    label_text("page_count", page_text);
+    label_text("status", message ? message : "");
 }
 
 static void reset_filters(UIElement *e) {
@@ -175,7 +193,7 @@ static void reset_filters(UIElement *e) {
 static void show_adv(bool show) {
     adv_open = show;
     ui_run_func_on_tag(&screen, "form", show ? ui_disable_element : ui_enable_element);
-    ui_run_func_on_tag(&screen, "adv", show ? ui_enable_element : ui_disable_element);
+    if (show) ui_screen_open(&advanced, ANIM_ZOOM);
 }
 
 static float search_form_scale;
@@ -184,7 +202,6 @@ static void show_results(bool show) {
     screen.psp_scale = show && search_form_scale > 1.f ? 1.f : search_form_scale;
     showing_results = show;
     if (adv_open) show_adv(false);
-    ui_run_func_on_tag(&screen, "adv", ui_disable_element);
     ui_run_func_on_tag(&screen, "form", show ? ui_disable_element : ui_enable_element);
     ui_run_func_on_tag(&screen, "results", show ? ui_enable_element : ui_disable_element);
     if (show) refresh_results("Searching...");
@@ -196,7 +213,7 @@ static void exit_menu(UIElement *e) {
         return;
     }
     if (showing_results) {
-        show_results(false);
+        pending = BACK_FROM_RESULTS;
         return;
     }
     exit_pending = true;
@@ -207,6 +224,8 @@ static void search(UIElement *e) { quick_search_type = 0; pending = SEARCH; }
 static void previous(UIElement *e) { pending = PREV; }
 static void next(UIElement *e) { pending = NEXT; }
 static void edit_song(UIElement *e) { pending = SONG; }
+// the results' refresh button: the same page again
+static void refresh_page(UIElement *e) { pending = REFRESH; }
 static void direct_id(UIElement *e) { pending = GET_ID; }
 
 static int tagged_button_index(UIElement *e, const char *prefix, int count) {
@@ -286,6 +305,27 @@ static void toggle_original(UIElement *e) {
     refresh_filters();
 }
 
+// Advanced Options' checkboxes (each one's filter; refresh_filters ticks them)
+static void toggle_featured(UIElement *e) {
+    filters.featured = !filters.featured;
+    rating_index = filters.featured ? 2 : filters.rated ? 1 : 0;
+    refresh_filters();
+}
+static void toggle_coins(UIElement *e) { filters.coins = !filters.coins; refresh_filters(); }
+static void toggle_two_player(UIElement *e) { filters.two_player = !filters.two_player; refresh_filters(); }
+static void toggle_no_star(UIElement *e) { filters.no_star = !filters.no_star; refresh_filters(); }
+// Song: ticked, it asks for the song's ID; unticked, any song again
+static void toggle_song(UIElement *e) {
+    if (filters.song) {
+        filters.song = 0;
+        filters.custom_song = false;
+        refresh_filters();
+    } else {
+        refresh_filters();  // stays unticked until an ID is entered
+        pending = SONG;
+    }
+}
+
 static void pick(UIElement *e) {
     const OnlineSearchResult *entry = e->userdata;
     if (!entry) return;
@@ -325,6 +365,7 @@ static void draw_frame(void) {
     C2D_SceneBegin(bot);
     draw_fade();
     ui_screen_draw(&screen);
+    if (adv_open) ui_screen_draw(&advanced);
     draw_loading_circle();
     for (int eye = 0; begin_top_eye(eye); eye++) {
         draw_fade();
@@ -334,6 +375,18 @@ static void draw_frame(void) {
     }
     C2D_ViewReset();
     C3D_FrameEnd(0);
+}
+
+static void fade_search_frame(void) {
+    do { draw_frame(); } while (handle_fading());
+}
+
+static void transition_results(bool show) {
+    fade_out_to_black();
+    fade_search_frame();
+    show_results(show);
+    fade_in_from_black();
+    fade_search_frame();
 }
 
 // while the page comes in: frames keep coming (the circle turns)
@@ -397,7 +450,7 @@ static void handle_action(void) {
             char *end;
             long id = strtol(text + official, &end, 10);
             if (*end || id < 0 || id > INT_MAX || (official && !text[1])) {
-                button_text("song", "Invalid song ID");
+                ui_label_set_text((UILabel *)ui_get_element_by_tag(&advanced, "song_label"), "Song (invalid ID)");
                 return;
             }
             filters.song = (int)id;
@@ -410,12 +463,16 @@ static void handle_action(void) {
         submitted_filters.type = quick_search_type;
         count = page = 0;
         has_next = false;
-        show_results(true);
+        transition_results(true);
         fetch_page(0);
+    } else if (action == BACK_FROM_RESULTS) {
+        transition_results(false);
     } else if (action == PREV) {
         if (page) fetch_page(page - 1);
     } else if (action == NEXT) {
         if (has_next) fetch_page(page + 1);
+    } else if (action == REFRESH) {
+        fetch_page(page);
     } else if (action == GET_ID || action == DOWNLOAD) {
         char message[256] = "";
         int saved;
@@ -441,12 +498,15 @@ void online_search_menu_loop(void) {
         {"difficulty", select_difficulty}, {"length", cycle_length}, {"quick", quick_search},
         {"rating", cycle_rating}, {"original", toggle_original}, {"reset", reset_filters},
         {"length_pick", pick_length}, {"star", toggle_star}, {"clear_query", clear_query},
-        {"adv", open_adv}, {"adv_close", close_adv}, {"show22", toggle_22}
+        {"adv", open_adv}, {"adv_close", close_adv}, {"show22", toggle_22},
+        {"featured", toggle_featured}, {"coins", toggle_coins}, {"two_player", toggle_two_player},
+        {"no_star", toggle_no_star}, {"song_check", toggle_song}, {"refresh_page", refresh_page}
     };
     if (!loading_sheet) loading_sheet = C2D_SpriteSheetLoad("romfs:/gfx/loading.t3x");
     ui_load_screen(&background, NULL, 0, "romfs:/menus/online_search_top.txt");
     ui_load_screen(&screen, actions, sizeof(actions) / sizeof(*actions), "romfs:/menus/online_search.txt");
     search_form_scale = screen.psp_scale;
+    ui_load_screen(&advanced, actions, sizeof(actions) / sizeof(*actions), "romfs:/menus/online_search_advanced.txt");
     bool resuming = resume;
     if (!resuming) {
         query[0] = '\0';
@@ -473,15 +533,16 @@ void online_search_menu_loop(void) {
         hidScanInput();
         UIInput input = {0};
         hidTouchRead(&input.touchPosition);
-        ui_screen_update(&screen, &input);
+        ui_screen_update(adv_open ? &advanced : &screen, &input);
         handle_action();
-        if (level_to_open[0]) break;
+        if (level_to_open[0]) fade_out_to_black();
         update_stereo_target();
-        do { draw_frame(); } while (handle_fading());
-        if (exit_pending) break;
+        fade_search_frame();
+        if (exit_pending || level_to_open[0]) break;
     }
     ui_unload_screen(&screen);
     ui_unload_screen(&background);
+    ui_unload_screen(&advanced);
     if (level_to_open[0]) {
         external_levels_open_file(level_to_open);
         external_from_search = true;

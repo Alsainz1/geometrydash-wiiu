@@ -1,7 +1,8 @@
 # Wii U loading screen
 image x=200 y=95 id=0 sheet=1 sx=0.75 sy=0.75 tag="title"
+# the ALSAINZ logo (extras sheet) over the Geometry Dash one
+image x=200 y=40 id=3 sheet=10 scale=0.8 tag="alsainz_logo"
 progressbar x=200 y=158 max_value=100 style=2 scale=0.75 tag="loadprogress"
 label x=200 y=186 text="Welcome to robert game" font=2 scale=0.6 align=CENTER tag="splashtext"
-label x=200 y=207 text="This game must not be sold in any way, shape or form." font=2 scale=0.34 align=CENTER w=370
-label x=200 y=217 text="If you paid for this, ask for a refund immediately!" font=2 scale=0.34 align=CENTER w=370
-label x=200 y=229 text="Geometry Dash and its respective resources are by RobTop Games." font=2 scale=0.33 align=CENTER w=370
+label x=200 y=211 text="Not for sale. If paid, request a refund" font=2 scale=0.36 align=CENTER w=370
+label x=200 y=224 text="Geometry Dash and assets by RobTop Games" font=2 scale=0.36 align=CENTER w=370

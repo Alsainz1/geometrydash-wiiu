@@ -25,6 +25,7 @@ Controls (the 3DS has a touch screen the PSP lacks):
 
 #include <citro2d.h>
 #include "compat.h"
+#include "menus/core/ui_screen.h"
 #include "main.h" // game_state
 
 
@@ -439,6 +440,7 @@ Input
 static u32 keys_held, keys_old;
 static touchPosition touch_pos;
 static circlePosition circle_pos;
+static circlePosition cstick_pos;
 static float cursor_x = TOUCH_W / 2, cursor_y = TOUCH_H / 2;
 static bool cursor_used;
 static bool finger_mode; // the GamePad touchscreen was used last: no cursor
@@ -493,7 +495,7 @@ static void PSP_InputInit( void )
 	u64 frame = (u64)( CPU_TICKS_PER_MSEC * 16.7 );
 
 	sceCtrlSetSamplingCycle( 0 );
-	sceCtrlSetSamplingMode( PSP_CTRL_MODE_ANALOG );
+	sceCtrlSetSamplingMode( CTRL_MODE_ANALOG );
 
 	// a lap of history, so the sample interval is sane from the start
 	PSP_SetTick( PAD_TICK_WORD, now );
@@ -698,30 +700,38 @@ void hidScanInput( void )
 	if( PSP_TouchShown())
 	{
 		float sx = ( pad.Lx - 128 ) / 128.0f, sy = ( pad.Ly - 128 ) / 128.0f;
-		if( sx > 0.5f )  pad.Buttons |= PSP_CTRL_RIGHT;
-		if( sx < -0.5f ) pad.Buttons |= PSP_CTRL_LEFT;
-		if( sy > 0.5f )  pad.Buttons |= PSP_CTRL_DOWN;
-		if( sy < -0.5f ) pad.Buttons |= PSP_CTRL_UP;
+		if( sx > 0.5f )  pad.Buttons |= CTRL_BUTTON_RIGHT;
+		if( sx < -0.5f ) pad.Buttons |= CTRL_BUTTON_LEFT;
+		if( sy > 0.5f )  pad.Buttons |= CTRL_BUTTON_DOWN;
+		if( sy < -0.5f ) pad.Buttons |= CTRL_BUTTON_UP;
 		pad.Lx = pad.Ly = 128;
 	}
 
+    // Pointing A uses the same press/release path as a GamePad tap.
+    if (platform_ir_valid && platform_ir_click && !pad.touched && PSP_TouchShown()) {
+        pad.Buttons &= ~CTRL_BUTTON_CROSS;
+        pad.touched = true;
+        pad.tx = platform_ir_x;
+        pad.ty = platform_ir_y;
+    }
+
 	// Cross touches in the menus (A would also fire the buttons bound to A,
 	// whichever is selected), jumps when playing
-	if(( pad.Buttons & PSP_CTRL_CROSS ) && !PSP_TouchShown()) keys |= KEY_A;
-	if( pad.Buttons & PSP_CTRL_CIRCLE )   keys |= KEY_B;
-	if( pad.Buttons & PSP_CTRL_SQUARE )   keys |= KEY_Y;
-	if( pad.Buttons & PSP_CTRL_TRIANGLE ) keys |= KEY_X;
-	if( pad.Buttons & PSP_CTRL_START )    keys |= KEY_START;
-	if( pad.Buttons & PSP_CTRL_SELECT )   keys |= KEY_SELECT;
-	if( pad.Buttons & PSP_CTRL_RTRIGGER ) keys |= KEY_R;
+	if(( pad.Buttons & CTRL_BUTTON_CROSS ) && !PSP_TouchShown()) keys |= KEY_A;
+	if( pad.Buttons & CTRL_BUTTON_CIRCLE )   keys |= KEY_B;
+	if( pad.Buttons & CTRL_BUTTON_SQUARE )   keys |= KEY_Y;
+	if( pad.Buttons & CTRL_BUTTON_TRIANGLE ) keys |= KEY_X;
+	if( pad.Buttons & CTRL_BUTTON_START )    keys |= KEY_START;
+	if( pad.Buttons & CTRL_BUTTON_SELECT )   keys |= KEY_SELECT;
+	if( pad.Buttons & CTRL_BUTTON_RTRIGGER ) keys |= KEY_R;
 	// left in the level select and the icon kit, a checkpoint off in practice
-	if( pad.Buttons & PSP_CTRL_LTRIGGER ) keys |= KEY_L;
-	if( pad.Buttons & PSP_CTRL_ZL )       keys |= KEY_ZL;
-	if( pad.Buttons & PSP_CTRL_ZR )       keys |= KEY_ZR;
-	if( pad.Buttons & PSP_CTRL_UP )       keys |= KEY_DUP;
-	if( pad.Buttons & PSP_CTRL_DOWN )     keys |= KEY_DDOWN;
-	if( pad.Buttons & PSP_CTRL_LEFT )     keys |= KEY_DLEFT;
-	if( pad.Buttons & PSP_CTRL_RIGHT )    keys |= KEY_DRIGHT;
+	if( pad.Buttons & CTRL_BUTTON_LTRIGGER ) keys |= KEY_L;
+	if( pad.Buttons & CTRL_BUTTON_ZL )       keys |= KEY_ZL;
+	if( pad.Buttons & CTRL_BUTTON_ZR )       keys |= KEY_ZR;
+	if( pad.Buttons & CTRL_BUTTON_UP )       keys |= KEY_DUP;
+	if( pad.Buttons & CTRL_BUTTON_DOWN )     keys |= KEY_DDOWN;
+	if( pad.Buttons & CTRL_BUTTON_LEFT )     keys |= KEY_DLEFT;
+	if( pad.Buttons & CTRL_BUTTON_RIGHT )    keys |= KEY_DRIGHT;
 
 
 	ax = ( pad.Lx - 128 ) / 128.0f;
@@ -729,8 +739,18 @@ void hidScanInput( void )
 	if( ax > -0.25f && ax < 0.25f ) ax = 0;
 	if( ay > -0.25f && ay < 0.25f ) ay = 0;
 
+	// the right stick, as the New 3DS's C-stick (up positive, like the circle
+	// pad): the menus' lists scroll with it (ui_list.c)
+	{
+		float rx = pad.Rx / 128.0f, ry = pad.Ry / 128.0f;
+		if( rx > -0.25f && rx < 0.25f ) rx = 0;
+		if( ry > -0.25f && ry < 0.25f ) ry = 0;
+		cstick_pos.dx = (s16)( rx * 156 );
+		cstick_pos.dy = (s16)( -ry * 156 );
+	}
+
 	circle_pos.dx = circle_pos.dy = 0;
-	if( !( pad.Buttons & PSP_CTRL_CROSS ))
+	if( !( pad.Buttons & CTRL_BUTTON_CROSS ))
 		cross_swallowed = false;
 	if( PSP_TouchShown())
 	{
@@ -741,21 +761,21 @@ void hidScanInput( void )
 		{
 			u32 pressed = pad.Buttons & ~psp_old;
 			u32 dpad_keys = 0;
-			if( pressed & PSP_CTRL_UP )    dpad_keys |= KEY_DUP;
-			if( pressed & PSP_CTRL_DOWN )  dpad_keys |= KEY_DDOWN;
-			if( pressed & PSP_CTRL_LEFT )  dpad_keys |= KEY_DLEFT;
-			if( pressed & PSP_CTRL_RIGHT ) dpad_keys |= KEY_DRIGHT;
+			if( pressed & CTRL_BUTTON_UP )    dpad_keys |= KEY_DUP;
+			if( pressed & CTRL_BUTTON_DOWN )  dpad_keys |= KEY_DDOWN;
+			if( pressed & CTRL_BUTTON_LEFT )  dpad_keys |= KEY_DLEFT;
+			if( pressed & CTRL_BUTTON_RIGHT ) dpad_keys |= KEY_DRIGHT;
 			bool bound = false;
 			for( int j = 0; j < nav_count; j++ )
 				if( nav[j].keys & dpad_keys )
 					bound = true;
 			if( ax || ay )
 				nav_active = true;
-			else if( !nav_active && (( dpad_keys && !bound ) || ( pressed & PSP_CTRL_CROSS )))
+			else if( !nav_active && (( dpad_keys && !bound ) || ( pressed & CTRL_BUTTON_CROSS )))
 			{
 				nav_active = true;
 				waking = true;
-				if( pressed & PSP_CTRL_CROSS )
+				if( pressed & CTRL_BUTTON_CROSS )
 					cross_swallowed = true;
 				if( nav_count )
 				{
@@ -767,7 +787,7 @@ void hidScanInput( void )
 		}
 
 		// Keep the same control focused for the duration of an A press.
-		if (cursor_by_dpad && (pad.Buttons & PSP_CTRL_CROSS)) ax = ay = 0;
+		if (cursor_by_dpad && (pad.Buttons & CTRL_BUTTON_CROSS)) ax = ay = 0;
 		// the cursor, faster the further the stick goes; merged, it moves
 		// over the top screen and touches the touch screen laid on it
 		cursor_x += ax * fabsf( ax ) * 6.0f;
@@ -802,15 +822,15 @@ void hidScanInput( void )
 		if( !waking )
 		{
 			static const struct { u32 psp, key; int dx, dy; } dirs[4] = {
-				{ PSP_CTRL_UP, KEY_DUP, 0, -1 }, { PSP_CTRL_DOWN, KEY_DDOWN, 0, 1 },
-				{ PSP_CTRL_LEFT, KEY_DLEFT, -1, 0 }, { PSP_CTRL_RIGHT, KEY_DRIGHT, 1, 0 },
+				{ CTRL_BUTTON_UP, KEY_DUP, 0, -1 }, { CTRL_BUTTON_DOWN, KEY_DDOWN, 0, 1 },
+				{ CTRL_BUTTON_LEFT, KEY_DLEFT, -1, 0 }, { CTRL_BUTTON_RIGHT, KEY_DRIGHT, 1, 0 },
 			};
 			static int repeat;
 			bool moved = false; // the d-pad (or the stick) went to a button
 			const PspTarget *at = PSP_TargetAt( cursor_x, cursor_y );
 			int i, j;
 
-			if( pad.Buttons & ( PSP_CTRL_UP | PSP_CTRL_DOWN | PSP_CTRL_LEFT | PSP_CTRL_RIGHT ))
+			if( pad.Buttons & ( CTRL_BUTTON_UP | CTRL_BUTTON_DOWN | CTRL_BUTTON_LEFT | CTRL_BUTTON_RIGHT ))
 				repeat++;
 			else
 				repeat = 0;
@@ -826,7 +846,7 @@ void hidScanInput( void )
 				for( j = 0; j < nav_count; j++ )
 					if( nav[j].keys & dirs[i].key )
 						bound = true;
-				if (cursor_by_dpad && (pad.Buttons & PSP_CTRL_CROSS)) {
+				if (cursor_by_dpad && (pad.Buttons & CTRL_BUTTON_CROSS)) {
 					keys &= ~dirs[i].key;
 					continue;
 				}
@@ -889,7 +909,7 @@ void hidScanInput( void )
 		const PspTarget *under_cursor = PSP_TargetAt(cursor_x, cursor_y);
 		// nothing is selected before the stick, the d-pad or A
 		platform_hover_target = ( nav_active && under_cursor ) ? under_cursor->elem : NULL;
-		if(( pad.Buttons & PSP_CTRL_CROSS ) && nav_active && !cross_swallowed )
+		if(( pad.Buttons & CTRL_BUTTON_CROSS ) && nav_active && !cross_swallowed )
 		{
 			float tx = cursor_x, ty = cursor_y;
 			const PspTarget *focused = cursor_by_dpad ? under_cursor : NULL;
@@ -927,7 +947,7 @@ void hidScanInput( void )
 		cursor_shown = true;
 		finger_mode = false;
 	}
-	if( pad.Buttons & ( PSP_CTRL_CROSS | PSP_CTRL_UP | PSP_CTRL_DOWN | PSP_CTRL_LEFT | PSP_CTRL_RIGHT ))
+	if( pad.Buttons & ( CTRL_BUTTON_CROSS | CTRL_BUTTON_UP | CTRL_BUTTON_DOWN | CTRL_BUTTON_LEFT | CTRL_BUTTON_RIGHT ))
 		finger_mode = false;
 
 	// The GamePad touchscreen: the GamePad shows the one screen scaled, so
@@ -1025,9 +1045,19 @@ u32 hidKeysHeld( void ) { return keys_held; }
 u32 hidKeysUp( void ) { return ~keys_held & keys_old; }
 void hidTouchRead( touchPosition *pos ) { *pos = touch_pos; }
 void hidCircleRead( circlePosition *pos ) { *pos = circle_pos; }
+void hidCstickRead( circlePosition *pos ) { *pos = cstick_pos; }
 
 static bool gamepad_cursor_this_frame;
 void PSP_GamePadCursorThisFrame( void ) { gamepad_cursor_this_frame = true; }
+
+static void draw_menu_cursor(float x, float y) {
+    C2D_Sprite cursor = {0};
+    C2D_SpriteFromSheet(&cursor, *get_sheet(10), 5);
+    if (!cursor.image.tex) return;
+    C2D_SpriteSetCenter(&cursor, 0.08f, 0.05f);
+    C2D_SpriteSetPos(&cursor, x, y);
+    C2D_DrawSprite(&cursor);
+}
 
 void PSP_DrawOverlay( void )
 {
@@ -1037,6 +1067,19 @@ void PSP_DrawOverlay( void )
 
 	int screen = psp_view == PSP_VIEW_MERGED ? GFX_TOP : GFX_BOTTOM;
 	const PspTarget *at;
+
+    if (!gamepad_only && platform_ir_valid && !platform_raw_touch && PSP_TouchShown()) {
+        float px = platform_ir_x * (float)WIIU_TV_W / WIIU_DRC_W;
+        float py = platform_ir_y * (float)WIIU_TV_H / WIIU_DRC_H;
+        if (PSP_PspToScreen(screen, px, py, &x, &y)) {
+            PSP_UseScreen(screen);
+            C2D_ViewReset();
+            PSP_DisplayOnly(PSP_DISPLAY_TV);
+            draw_menu_cursor(x, y);
+            PSP_DisplayOnly(PSP_DISPLAY_BOTH);
+        }
+        return;
+    }
 
 	if( finger_mode || !nav_active || !PSP_TouchShown() || !PSP_ScreenToPsp( screen, cursor_x, cursor_y, &x, &y ))
 		return;
@@ -1069,13 +1112,9 @@ void PSP_DrawOverlay( void )
 		return;
 	}
 
-	// PS2 GS overlay: RGB (125, 125, 125), alpha 100 of 128.
-	const u32 cross = C2D_Color32(125, 125, 125, 199);
-	const float half = 3.75f * WIIU_TV_W / 480, stroke = 0.75f * WIIU_TV_W / 480;
-	PSP_DrawRect2D(x - half, y, x + half, y + stroke, cross);
-	PSP_DrawRect2D(x, y - half, x + stroke, y, cross);
-	PSP_DrawRect2D(x, y + stroke, x + stroke, y + half, cross);
-	if( gamepad_only ) PSP_DisplayOnly( PSP_DISPLAY_BOTH );
+	C2D_ViewReset();
+	draw_menu_cursor(cursor_x, cursor_y);
+	PSP_DisplayOnly( PSP_DISPLAY_BOTH );
 	(void)cursor_used;
 }
 

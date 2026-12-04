@@ -104,6 +104,12 @@ typedef struct {
     // moves every physics step (1/240 s), so one of those is its whole
     // distance in a step, not spread over the frame (fast_v: that speed)
     float fast_dy, fast_v;
+    // moves run on each physics step (trig2_step), as GD's: this step's speed
+    // up and rise (GD's ground speed: what a block carrying the player gives
+    // it), what the steps moved it this frame, and the rest (moves started
+    // after the steps, instant ones, the lock's remainder: carry_v over the
+    // next frame, rest_dy on its first step), and the player-follow's last step
+    float step_v, step_rise, stepped_dy, carry_v, rest_dy, follow_dy;
     float alpha, a_from, a_to, a_t, a_dur;
     bool a_active;
     bool off;
@@ -117,6 +123,7 @@ typedef struct {
     bool lock_x, lock_y;
     u16 group;
     float dx, dy, dur, t, done_x, done_y, rate;
+    bool fresh;          // started after this frame's steps: trig2_update catches it up
 } Move;
 
 typedef struct {
@@ -152,6 +159,7 @@ typedef struct {
     Pulse pulses[MAX_PULSES];
     Rot rots[MAX_ROTS];
     float player_x, player_y; // last frame's, for the moves that follow it
+    bool player_hidden;       // GD 2.1's hide player trigger (1612), until a show (1613)
     // a shake: its strength, time left, time to the next jolt, the jolt
     float shake, shake_left, shake_every, shake_next, shake_x, shake_y;
     float clock;         // seconds since the level (re)started: the animations' clock
@@ -425,7 +433,12 @@ static bool is_trigger_obj(int obj) {
     if (id == 1758 || id == 1759) return false;
     // nor do 2.1's particle objects (their fire rides on rotated groups)
     if (id == PARTICLE_OBJ_A || id == PARTICLE_OBJ_B) return false;
-    return id > 0 && id < GAME_OBJECT_COUNT && game_objects[id].texture < 0;
+    if (id <= 0 || id >= GAME_OBJECT_COUNT) return false;
+    // nor are the sprite-less ones that collide (2.1's D, J, S and H blocks:
+    // moved with their groups, Sunshine carries an H block along with the
+    // player) or are drawn from children only (2.1's rings 1839..1842)
+    const GameObject *g = &game_objects[id];
+    return g->texture < 0 && !g->hitbox && g->child_count == 0;
 }
 
 // every grouped object where its groups' offsets put it, and off when one
@@ -496,12 +509,15 @@ static void move_group(int g, float dx, float dy) {
 }
 
 // turns group g by deg degrees (clockwise, as GD's) around the center group's
-// object; without one each object only turns where it is
+// object; without one (or with the target group as center) each object only
+// turns where it is
 static void rotate_group(int g, int center, float deg, bool lock_rot) {
     if (!deg || g <= 0 || g >= MAX_GROUP || !gm_data || !has_rotations) return;
     bool has_center = false;
     float cx = 0, cy = 0;
-    if (center > 0 && center < MAX_GROUP) {
+    // GD: a center group that is the target group itself turns each object
+    // around its own center (no shared pivot)
+    if (center > 0 && center < MAX_GROUP && center != g) {
         for (int i = gm_start[center]; i < gm_start[center + 1]; i++) {
             int o = gm_data[i];
             if (is_trigger_obj(o)) continue;
@@ -658,6 +674,26 @@ bool trig2_spawn_only(int obj) {
     return trig_of && trig_of[obj] >= 0 && trigs[trig_of[obj]].spawn_only;
 }
 
+/*
+How long ago, within this frame, the player went past this trigger. GD runs
+a trigger on the physics step (1/240 s) the player passes it, and its move
+starts there; here triggers run once a frame, after the frame's steps, and a
+move started then ran the whole frame at once: a wall chasing the player got
+up to a frame (5 units) ahead of where GD has it, and in a chase with less
+than a unit to spare (level 25210297, "Run") it caught the player. A move,
+turn or fade starts this long into its time instead, as WiiDash's (which runs
+them on each step). Spawned and touched triggers (not passed by x) start as
+before: their lag comes out as the whole frame
+*/
+static float trig_lag(int obj) {
+    float speed = player_speeds[state.speed];
+    float since = speed > 0 ? (state.player.x - objects.x[obj]) / speed : delta;
+    if (since < 0) since = 0;
+    if (since > delta) since = delta;
+    // trig2_update adds this frame's delta next: it then stands at "since"
+    return since - delta;
+}
+
 bool trig2_run(int obj) {
     if (!trig_of || trig_of[obj] < 0) return false;
     Trig *t = &trigs[trig_of[obj]];
@@ -673,7 +709,8 @@ bool trig2_run(int obj) {
             }
             st.moves[i] = (Move){ .active = true, .easing = t->easing, .lock_x = t->lock_x, .lock_y = t->lock_y,
                                   .group = t->target, .dx = t->dx, .dy = t->dy,
-                                  .dur = objects.trig_duration[obj], .rate = t->rate };
+                                  .dur = objects.trig_duration[obj], .rate = t->rate,
+                                  .t = trig_lag(obj), .fresh = true };
             return true;
 
         case TRIG_ALPHA:
@@ -681,7 +718,7 @@ bool trig2_run(int obj) {
                 Group *g = &st.groups[t->target];
                 g->a_from = g->alpha;
                 g->a_to = t->opacity;
-                g->a_t = 0;
+                g->a_t = trig_lag(obj);
                 g->a_dur = objects.trig_duration[obj];
                 g->a_active = g->a_dur > 0;
                 if (!g->a_active) g->alpha = t->opacity;
@@ -747,12 +784,14 @@ bool trig2_run(int obj) {
             if (i == MAX_ROTS) return true;
             st.rots[i] = (Rot){ .active = true, .easing = t->easing, .lock_rot = t->lock_rot,
                                 .group = t->target, .center = t->center, .degrees = t->degrees,
-                                .dur = objects.trig_duration[obj], .rate = t->rate };
+                                .dur = objects.trig_duration[obj], .rate = t->rate,
+                                .t = trig_lag(obj) };
             return true;
 
         case TRIG_SPAWN:
             for (i = 0; i < MAX_SPAWNS && st.spawns[i].active; i++);
-            if (i < MAX_SPAWNS) st.spawns[i] = (Spawn){ true, t->target, t->spawn_delay };
+            // (its delay counted from when the player passed it: trig_lag)
+            if (i < MAX_SPAWNS) st.spawns[i] = (Spawn){ true, t->target, t->spawn_delay - trig_lag(obj) };
             return true;
 
         case TRIG_PULSE:
@@ -783,15 +822,86 @@ static void run_spawn(int g) {
 
 // a teleport moves the player without moving him through the level: the moves
 // that follow the player must not take the jump (High Life's monster followed
-// him down the map), and a lock across the jump belongs to the section that
-// ended, so it stops
+// him down the map). They go on following him from where he lands, as GD's
+// (stopping them here broke the levels that teleport the player at their start,
+// next to their lock moves: 54986135's walls stayed behind)
+// GD 2.1's hide / show player triggers (1612 / 1613): the players, their
+// trails and their particles (color_channels.c runs them, graphics.c and
+// player.c draw nothing while hidden)
+void trig2_set_player_hidden(bool hidden) { st.player_hidden = hidden; }
+bool trig2_player_hidden(void) { return st.player_hidden; }
+
 void trig2_player_teleported(void) {
     st.player_x = state.player.x;
     st.player_y = state.player.y;
+}
+
+// after each physics step: the groups locked to the player (move triggers
+// with 58/59) go with it at once. Once a frame (in trig2_update) they lagged
+// the player by four steps and caught up in a jump: a block carrying the
+// player along shook. trig2_update then moves them only by what is left
+void trig2_follow_player(void) {
+    float pdx = state.player.x - st.player_x;
+    float pdy = state.player.y - st.player_y;
+    if (!gm_data || (!pdx && !pdy)) return;
+    bool any = false;
     for (int i = 0; i < MAX_MOVES; i++) {
         Move *m = &st.moves[i];
-        if (m->active && (m->lock_x || m->lock_y))
-            m->active = false;
+        if (!m->active || (!m->lock_x && !m->lock_y)) continue;
+        move_group(m->group, m->lock_x ? pdx : 0, m->lock_y ? pdy : 0);
+        if (m->lock_y && m->group > 0 && m->group < MAX_GROUP) {
+            st.groups[m->group].follow_dy += pdy;
+            st.groups[m->group].stepped_dy += pdy;
+        }
+        any = true;
+    }
+    if (!any) return;
+    st.player_x = state.player.x;
+    st.player_y = state.player.y;
+}
+
+// one move's place at its time m->t: the group goes there (lock_x/lock_y's
+// following is trig2_follow_player's); returns how far it went up
+static float place_move(Move *m) {
+    float p = m->dur > 0 ? m->t / m->dur : 1;
+    if (p > 1) p = 1;
+    if (p < 0) p = 0;
+    float e = ease(m->easing, m->rate, p);
+    float tx = m->dx * e, ty = m->dy * e;
+    float ddx = tx - m->done_x, ddy = ty - m->done_y;
+    m->done_x = tx;
+    m->done_y = ty;
+    move_group(m->group, ddx, ddy);
+    if (m->t >= m->dur) m->active = false;
+    return ddy;
+}
+
+/*
+main.c, before each physics step: the moves go on by the step (GD moves its
+objects every step, before the player's). Once a frame, after the steps, a
+spike sliding down was checked where it had been at the end of the last frame,
+up to 1/60 s behind GD's: a spike that GD has just below the cube was at its
+feet ("Youve been trolled", 39%)
+*/
+void trig2_step(float dt) {
+    if (!gm_data) return;
+    for (int g = 1; g <= st.max_group && g < MAX_GROUP; g++) {
+        Group *gr = &st.groups[g];
+        gr->step_v = gr->carry_v + (dt > 0 ? gr->follow_dy / dt : 0);
+        gr->step_rise = gr->rest_dy + gr->follow_dy;
+        gr->rest_dy = gr->follow_dy = 0;
+    }
+    for (int i = 0; i < MAX_MOVES; i++) {
+        Move *m = &st.moves[i];
+        if (!m->active || m->fresh) continue;
+        m->t += dt;
+        float ddy = place_move(m);
+        if (m->group > 0 && m->group < MAX_GROUP) {
+            Group *gr = &st.groups[m->group];
+            if (dt > 0) gr->step_v += ddy / dt;
+            gr->step_rise += ddy;
+            gr->stepped_dy += ddy;
+        }
     }
 }
 
@@ -806,24 +916,9 @@ void trig2_update(float dt) {
     for (int i = 0; i < MAX_MOVES; i++) {
         Move *m = &st.moves[i];
         if (!m->active) continue;
-        m->t += dt;
-        float p = m->dur > 0 ? m->t / m->dur : 1;
-        if (p > 1) p = 1;
-        float e = ease(m->easing, m->rate, p);
-        float tx = m->dx * e, ty = m->dy * e;
-        float ddx = tx - m->done_x, ddy = ty - m->done_y;
-        m->done_x = tx;
-        m->done_y = ty;
-        if (m->lock_x) ddx += pdx;
-        if (m->lock_y) ddy += pdy;
-        move_group(m->group, ddx, ddy);
-        if (p >= 1 && m->t <= dt + 1e-6f && m->group > 0 && m->group < MAX_GROUP) {
-            // all of it this frame: as fast as GD's step makes it
-            float span = m->dur > (1.f / 240.f) ? m->dur : (1.f / 240.f);
-            st.groups[m->group].fast_dy += ddy;
-            st.groups[m->group].fast_v += ddy / span;
-        }
-        if (p >= 1) m->active = false;
+        // what the player went that the per-step following didn't take
+        if ((m->lock_x && pdx) || (m->lock_y && pdy))
+            move_group(m->group, m->lock_x ? pdx : 0, m->lock_y ? pdy : 0);
     }
 
     // a shake: a new jolt every shake_every seconds while it lasts
@@ -880,6 +975,23 @@ void trig2_update(float dt) {
         }
     }
 
+    // the moves started after the steps (their triggers passed this frame, or
+    // a spawn just now): to where they are by now, from when the player
+    // went past the trigger (trig_lag)
+    for (int i = 0; i < MAX_MOVES; i++) {
+        Move *m = &st.moves[i];
+        if (!m->active || !m->fresh) continue;
+        m->fresh = false;
+        m->t += dt;
+        float ddy = place_move(m);
+        if (!m->active && m->t <= dt + 1e-6f && m->group > 0 && m->group < MAX_GROUP) {
+            // all of it this frame: as fast as GD's step makes it
+            float span = m->dur > (1.f / 240.f) ? m->dur : (1.f / 240.f);
+            st.groups[m->group].fast_dy += ddy;
+            st.groups[m->group].fast_v += ddy / span;
+        }
+    }
+
     // each group's vertical speed this frame (collision.c: a block moving up
     // carries the player, and throws it if it slows faster than gravity)
     if (dt > 0) {
@@ -887,6 +999,12 @@ void trig2_update(float dt) {
             Group *gr = &st.groups[g];
             gr->fdy = gr->dy - gr->prev_dy;
             gr->vy = (gr->fdy - gr->fast_dy) / dt + gr->fast_v;
+            // what the steps didn't move (started after them, instant
+            // moves, the lock's remainder): over the next frame's steps
+            float rest = gr->fdy - gr->stepped_dy;
+            gr->carry_v = (rest - gr->fast_dy) / dt + gr->fast_v;
+            gr->rest_dy = rest;
+            gr->stepped_dy = 0;
             gr->prev_dy = gr->dy;
             gr->fast_dy = gr->fast_v = 0;
         }
@@ -1006,20 +1124,21 @@ int trig2_object_anim(int obj, float *since) {
 }
 
 /* collision.c: how fast the object goes up this frame (its groups' moves) */
+/* collision.c: the object's speed up on this physics step, GD's ground speed */
 float trig2_object_vy(int obj) {
     if (!og_count || obj < 0 || obj >= nobjs || !og_count[obj]) return 0;
     float vy = 0;
     for (int k = 0; k < og_count[obj]; k++)
-        vy += st.groups[og_data[og_start[obj] + k]].vy;
+        vy += st.groups[og_data[og_start[obj] + k]].step_v;
     return vy;
 }
 
-/* collision.c: how far the object went up this frame */
+/* collision.c: how far the object went up since the player's last step */
 float trig2_object_rose(int obj) {
     if (!og_count || obj < 0 || obj >= nobjs || !og_count[obj]) return 0;
     float d = 0;
     for (int k = 0; k < og_count[obj]; k++)
-        d += st.groups[og_data[og_start[obj] + k]].fdy;
+        d += st.groups[og_data[og_start[obj] + k]].step_rise;
     return d;
 }
 
@@ -1071,6 +1190,7 @@ typedef struct {
     Pulse pulses[MAX_PULSES];
     Rot rots[MAX_ROTS];
     float *rot;          // rot_dx, rot_dy, rot_ang (a level with rotations)
+    bool player_hidden;
     int ngroups;
     Group groups[];
 } Snapshot;
@@ -1089,6 +1209,7 @@ void *trig2_save(void) {
         memcpy(s->rot + nobjs, rot_dy, sizeof(float) * nobjs);
         memcpy(s->rot + 2 * nobjs, rot_ang, sizeof(float) * nobjs);
     }
+    s->player_hidden = st.player_hidden;
     s->ngroups = n;
     memcpy(s->groups, st.groups, sizeof(Group) * n);
     return s;
@@ -1105,6 +1226,7 @@ void trig2_restore(const void *snapshot) {
     memcpy(st.spawns, s->spawns, sizeof(st.spawns));
     memcpy(st.pulses, s->pulses, sizeof(st.pulses));
     memcpy(st.rots, s->rots, sizeof(st.rots));
+    st.player_hidden = s->player_hidden;
     if (has_rotations && s->rot) {
         memcpy(rot_dx, s->rot, sizeof(float) * nobjs);
         memcpy(rot_dy, s->rot + nobjs, sizeof(float) * nobjs);

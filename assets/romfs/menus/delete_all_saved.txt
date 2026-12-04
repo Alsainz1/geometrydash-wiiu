@@ -1,0 +1,8 @@
+@merge 40 0 1
+# Saved Levels' red X: deletes every saved online level after asking
+darken opacity=0.60 darkenTime=0.12
+window x=160 y=120 w=272 h=116 style=1
+label x=160 y=88 text="Delete all" font=2 scale=0.65 align=CENTER
+label x=160 y=117 text="Delete all saved online levels?" font=1 scale=0.64 align=CENTER
+windowbutton x=100 y=149 style=5 text="Cancel" font=2 scale=0.60 action="cancel" w=104 h=27 keyBinds="B"
+windowbutton x=220 y=149 style=5 text="Delete" font=2 scale=0.60 action="confirm" w=104 h=27

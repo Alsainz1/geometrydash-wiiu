@@ -328,7 +328,7 @@ void slope_calc(int obj, Player *player) {
         bool gravSnap = (player->ceiling_inv_time > 0) || (player->gravObj_id >= 0 && GET_HITBOX_COUNTER(player->gravObj_id) == 1);
         
         if (player->gamemode == GAMEMODE_PLAYER && !gravSnap) {
-            kill_player(DEATH_SLOPE);
+            if (player->touch_h <= 0) kill_player(DEATH_SLOPE); // (GD: not touching an H block)
         }
 
         // On slope
@@ -377,7 +377,7 @@ void slope_calc(int obj, Player *player) {
         bool gravSnap = (player->ceiling_inv_time > 0) || (player->gravObj_id >= 0 && GET_HITBOX_COUNTER(player->gravObj_id) == 1);
         
         if (player->gamemode == GAMEMODE_PLAYER && !gravSnap) {
-            kill_player(DEATH_SLOPE);
+            if (player->touch_h <= 0) kill_player(DEATH_SLOPE);
         }
 
         // On slope
@@ -504,7 +504,7 @@ void slope_collide(int obj, Player *player) {
         );
 
         // Die if so
-        if (internalCollidingSlope) kill_player(DEATH_SLOPE);
+        if (internalCollidingSlope && player->touch_h <= 0) kill_player(DEATH_SLOPE);
     }
 
     // Normal slope - resting on bottom
@@ -524,7 +524,7 @@ void slope_collide(int obj, Player *player) {
                 objects.x[obj], objects.y[obj], objects.width[obj], objects.height[obj], 0
             );
 
-            if (internalCollidingSlope) kill_player(DEATH_SLOPE);
+            if (internalCollidingSlope && player->touch_h <= 0) kill_player(DEATH_SLOPE);
         }
 
         return;
@@ -547,7 +547,7 @@ void slope_collide(int obj, Player *player) {
                 objects.x[obj], objects.y[obj], objects.width[obj], objects.height[obj], 0
             );
 
-            if (internalCollidingSlope) kill_player(DEATH_SLOPE);
+            if (internalCollidingSlope && player->touch_h <= 0) kill_player(DEATH_SLOPE);
         }
         
         return;
@@ -566,7 +566,7 @@ void slope_collide(int obj, Player *player) {
                 objects.x[obj], objects.y[obj], objects.width[obj], objects.height[obj], 0
             );
 
-            if (internalCollidingSlope) kill_player(DEATH_SLOPE);
+            if (internalCollidingSlope && player->touch_h <= 0) kill_player(DEATH_SLOPE);
             return;
         }
         
@@ -642,7 +642,7 @@ void slope_collide(int obj, Player *player) {
         if ((projectedHit && clip) || snapDown) {
             // If wave, just die, nothing else, wave hates slopes
             if (player->gamemode == GAMEMODE_DART) {
-                kill_player(DEATH_SLOPE);
+                if (player->touch_d <= 0) kill_player(DEATH_SLOPE); // (GD: a D block lets the wave slide)
                 return;
             }
 

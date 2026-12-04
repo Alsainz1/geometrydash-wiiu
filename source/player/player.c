@@ -77,12 +77,17 @@ const float cube_jump_heights[SPEED_COUNT] = {
     606.421728,
 };
 
+// GD 2.2's gravity for each speed (PlayerObject::updateTimeMod, camila314's
+// gdp decompilation: 0.940199, 0.958199024, 0.957199, 0.961199 a tick
+// squared), in units a second squared (x 54^2: GD's tick is 1/54 s of this
+// engine's time, as the jumps above, 11.1800318 x 54 at normal speed). Slow,
+// fast and faster were rounded (-2747.52, -2786.4, -2799.36)
 const float cube_accelerations[] = {
-    -2747.52,
-    -2794.1082,
-    -2786.4,
-    -2799.36,
-    -2799.36,
+    -2741.6203,
+    -2794.1084,
+    -2791.1923,
+    -2802.8563,
+    -2802.8563,
 };
 
 const float player_speed_mults[SPEED_COUNT] = {
@@ -165,7 +170,9 @@ void cube_gamemode(Player *player) {
             player->robot_boost -= STEPS_DT;
         } else {
             player->robot_boost = 0;
-            player->gravity = -2794.1082f * 0.9f;
+            // GD 2.2: the robot falls at its speed's gravity x 0.9 (it was
+            // normal speed's at every speed)
+            player->gravity = cube_accelerations[state.speed] * 0.9f;
             // the rise is over: falling
             if (player->robot_anim == ROBOT_ANIM_JUMP) {
                 player->robot_anim = ROBOT_ANIM_FALL_START;
@@ -239,8 +246,12 @@ void cube_gamemode(Player *player) {
 
     drag_particles[state.current_player].cfg.sourcePositionVariancey = (player->mini ? 4.f : 2.f);
 
+    if (!state.input.holdJump) player->hold_spent = false;
     if (state.input.holdJump) {
         jump = true;
+        // (a dash an S block ended: a new press jumps, the old hold doesn't)
+        if (player->hold_spent && !state.input.pressedJump) jump = false;
+        else player->hold_spent = false;
         // GD 2.1's J block: standing on one, holding jump doesn't jump again
         // (a new press still does)
         if (player->touch_j > 0 && !state.input.pressedJump && player->consecutive_jumps > 0) jump = false;
@@ -576,7 +587,9 @@ void ufo_gamemode(Player *player) {
     bool buffering_check = ((state.old_player.gamemode == GAMEMODE_PLAYER || state.old_player.gamemode == GAMEMODE_SHIP || state.old_player.gamemode == GAMEMODE_DART) && (state.input.holdJump));
     // If buffering, jump
     if (player->buffering_state == BUFFER_READY && (state.input.pressedJump || buffering_check)) {
-        player->vel_y = fmaxf(player->vel_y, player->mini ? 358.992 : 371.034);
+        // GD 2.2: 7.0 a tick (mini 8.0 x 0.85) x 54, less the step of gravity
+        // this engine applies after it
+        player->vel_y = fmaxf(player->vel_y, player->mini ? 358.9820f : 371.0147f);
         player->buffering_state = BUFFER_END;
         player->velocity_override = true;
         player->burst_particle_timer = BURST_PARTICLES_DURATION;
@@ -584,15 +597,15 @@ void ufo_gamemode(Player *player) {
         // Same as ship
         if (!state.dual) {
             if (player->vel_y > grav(player, velocity_thresholds[state.speed])) {
-                player->gravity = player->mini ? -1969.92 : -1676.84;
+                player->gravity = player->mini ? -1972.3138f : -1676.4667f;
             } else {
-                player->gravity = player->mini ? -1308.96 : -1117.56;
+                player->gravity = player->mini ? -1314.8759f : -1117.6445f;
             }
         } else {   
             if (player->vel_y > -velocity_thresholds[state.speed]) {
-                player->gravity = player->mini ? -1969.92 : -1676.84;
+                player->gravity = player->mini ? -1972.3138f : -1676.4667f;
             } else {
-                player->gravity = player->mini ? -1308.96 : -1117.56;
+                player->gravity = player->mini ? -1314.8759f : -1117.6445f;
             }
         }
     }
@@ -883,6 +896,27 @@ void handle_player(Player *player) {
 
     noclip_would_die = false;
 
+    // Claim the finish before this tick can run hazards, portals, or queued
+    // player actions. In dual mode both players enter the same cutscene.
+    player->vel_x = player_speeds[state.speed];
+    float next_x = player->x + player->vel_x * STEPS_DT;
+    if (state.end_wall_anim_playing || next_x >= level_info.wall_x - END_ANIMATION_X_START) {
+        state.end_wall_anim_playing = true;
+        p1_trail = true;
+        if (player->cutscene_timer == 0) {
+            if (player->gamemode == GAMEMODE_DART) MotionTrail_AddWavePoint(wave_trail);
+            player->cutscene_initial_player_x = next_x;
+            player->cutscene_initial_player_y = player->y;
+        }
+        anim_player_to_wall(player);
+        player->rotation += easeValue(EASE_IN, 0, 415.3848f, player->cutscene_timer, 0.5f, 2.f) * STEPS_DT;
+        player->cutscene_timer += STEPS_DT;
+        player->delta_y = player->y - state.old_player.y;
+
+        if (player->x > level_info.wall_x) level_info.completing = true;
+        return;
+    }
+
     u64 start_player = svcGetSystemTick();
     if (state.input.holdJump) {
         if (player->buffering_state == BUFFER_NONE) {
@@ -903,8 +937,7 @@ void handle_player(Player *player) {
     
     player->timeElapsed += STEPS_DT;
 
-    player->vel_x = player_speeds[state.speed]; 
-    player->x += player->vel_x * STEPS_DT;
+    player->x = next_x;
     player->y += player_get_vel(player, player->vel_y) * STEPS_DT;
 
     clamp_player_ground(player);
@@ -939,26 +972,6 @@ void handle_player(Player *player) {
     if (state.dead) return;
 
     start = svcGetSystemTick();
-
-    if (player->x >= level_info.wall_x - END_ANIMATION_X_START) {
-        state.end_wall_anim_playing = true;
-        p1_trail = true;
-        if (player->cutscene_timer == 0) {
-            // Add a trail point for wave
-            if (player->gamemode == GAMEMODE_DART) MotionTrail_AddWavePoint(wave_trail);
-
-            player->cutscene_initial_player_x = player->x;
-            player->cutscene_initial_player_y = player->y;
-        }
-        anim_player_to_wall(player);
-        player->rotation += easeValue(EASE_IN, 0, 415.3848f, player->cutscene_timer, 0.5f, 2.f) * STEPS_DT;
-        player->cutscene_timer += STEPS_DT;
-        
-        // End level
-        if (player->x > level_info.wall_x) {
-            level_info.completing = true;
-        }
-    } 
 
     run_player(player);
     end = svcGetSystemTick();
@@ -1077,47 +1090,7 @@ void spawn_p1_trail(Player *player, int player_id) {
     }
 }
 
-void update_p1_trail(Player *player, int player_id) {
-    // Copies every P1_TRAIL_SPACING units of travel, not every 1/40 s: the
-    // spacing is what the eye reads as the trail, and at 3x (or at 30 fps,
-    // whose frames cover twice the ground) a fixed time left holes between
-    // copies. Placed along the frame's segment, so a 30 fps or 3x frame still
-    // gets them evenly spaced
-    // GD's ghost trail snaps a copy every 0.05 s: as distance, the speed's
-    // 0.05 s of travel (7.5 units before: twice as many copies as GD)
-    #define P1_TRAIL_INTERVAL 0.05f
-    float P1_TRAIL_SPACING = player_speeds[state.speed] * P1_TRAIL_INTERVAL;
-    if (P1_TRAIL_SPACING < 4.f) P1_TRAIL_SPACING = 4.f;
-    static float since_spawn[2], last_x[2], last_y[2];
-    float dx = player->x - last_x[player_id];
-    float dy = player->y - last_y[player_id];
-    float seg = sqrtf(dx * dx + dy * dy);
-
-    // (no copies across a respawn or a teleport)
-    if (state.dead || !p1_trail || !(player_id == 0 || state.dual) || seg >= 60.f) {
-        since_spawn[player_id] = 0;
-    } else {
-        float pos = 0;
-        while (since_spawn[player_id] + (seg - pos) >= P1_TRAIL_SPACING) {
-            pos += P1_TRAIL_SPACING - since_spawn[player_id];
-            float f = (seg > 0) ? pos / seg : 1.f;
-            Player at = *player;
-            at.x = last_x[player_id] + dx * f;
-            at.y = last_y[player_id] + dy * f;
-            spawn_p1_trail(&at, player_id);
-            since_spawn[player_id] = 0;
-        }
-        since_spawn[player_id] += seg - pos;
-    }
-    last_x[player_id] = player->x;
-    last_y[player_id] = player->y;
-    if (0) {
-        // If current player is player 2, dual must be true
-        if (player_id == 0 || state.dual) {
-            spawn_p1_trail(player, player_id);
-        }
-    }
-
+void update_p1_trail(int player_id) {
     for (size_t i = 0; i < P1_TRAIL_LENGTH; i++) {
         P1Trail *trail_data = &state.p1_trail_data[player_id][i];
 

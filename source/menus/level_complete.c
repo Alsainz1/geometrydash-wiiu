@@ -64,6 +64,10 @@ static UILabel *time_text;
 static UILabel *completion_text;
 
 static UIImage *coins_full[3];
+
+static float completion_coin_scale(const UIImage *coin) {
+    return 38.f / coin->base.w;
+}
 static UIParticle *particles[4];
 
 char *practice_completion_text = "Well done... Now try to complete it<p>without any checkpoints!";
@@ -221,7 +225,7 @@ static void run_rewards_animation(float delta){
         
         coin->base.enabled = true;
 
-        ui_element_set_scale((UIElement *) coin, scale_value * 0.88f);
+        ui_element_set_scale((UIElement *) coin, scale_value * completion_coin_scale(coin));
 
         if (level_has_unverified_coins())
             ui_image_set_tint(coin,
@@ -362,6 +366,20 @@ void level_complete_init() {
     coins_full[1] = (UIImage *) ui_get_element_by_tag(&screen_top, "coin2full");
     coins_full[2] = (UIImage *) ui_get_element_by_tag(&screen_top, "coin3full");
 
+    static const char *const slot_tags[] = { "coin1", "coin2", "coin3" };
+    bool user_coins = state.custom_level && !state.extras_level;
+    for (int i = 0; i < 3; i++) {
+        UIImage *slot = (UIImage *)ui_get_element_by_tag(&screen_top, slot_tags[i]);
+        UIImage *coin = coins_full[i];
+        // Sheet 0 frame 417 is the silver C. Gold completions use the
+        // dedicated collected secret coin in sheet 1.
+        ui_image_set_image(coin, user_coins ? 417 : 26, user_coins ? 0 : 1);
+        ui_image_clear_tint(coin);
+        ui_image_set_image(slot, user_coins ? 417 : 23, user_coins ? 0 : 1);
+        ui_element_set_scale((UIElement *)slot, completion_coin_scale(slot));
+        ui_image_set_tint(slot, !user_coins ? 0xffffffff : level_has_unverified_coins()
+            ? USER_COIN_UNRATED_EMPTY_TINT : C2D_Color32(115, 115, 115, 255));
+    }
     ui_run_func_on_tag(&screen_top, "coinfull", ui_disable_element);
 
     particles[0] = (UIParticle *) ui_get_element_by_tag(&screen_top, "coinParticle1");
@@ -386,16 +404,9 @@ void level_complete_init() {
 
     showStars = stars > 0 && level_data_sel->normal_progress < 100;
 
-    // a custom level shows the coin animation when at least one coin was
-    // newly collected this run; otherwise (replay, or no coins) the funny
-    // text is shown instead, so the two never overlap. The Meltdown levels
-    // (extras) are the exception: they always show their coin slots, like
-    // GD does, with the coins collected so far over the empty ones
-    bool custom_has_new_coin = state.custom_level &&
-        ((state.current_data.coin1 && !level_data_sel->coin1) ||
-         (state.current_data.coin2 && !level_data_sel->coin2) ||
-         (state.current_data.coin3 && !level_data_sel->coin3));
-    bool shows_coins = !state.custom_level || state.extras_level || custom_has_new_coin;
+    bool shows_coins = !state.custom_level || state.extras_level
+        || state.current_data.coin1 || state.current_data.coin2 || state.current_data.coin3
+        || level_data_sel->coin1 || level_data_sel->coin2 || level_data_sel->coin3;
 
     if (!shows_coins || state.practice_mode || cheated) {
         ui_run_func_on_tag(&screen_top, "coin1", ui_disable_element);
@@ -482,10 +493,7 @@ void level_complete_init() {
 
                 if (level_has_unverified_coins())
                     ui_image_set_tint(coin, USER_COIN_UNRATED_TINT);
-                else if (state.mappack_level)
-                    ui_image_set_tint(coin, C2D_Color32(192, 192, 192, 255));
-
-                ui_element_set_scale((UIElement *) coin, 0.88f);
+                ui_element_set_scale((UIElement *) coin, completion_coin_scale(coin));
             }
         }
     }

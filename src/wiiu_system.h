@@ -31,24 +31,25 @@ void platform_saves_written(void);
 typedef int SceUID;
 typedef unsigned SceSize;
 typedef unsigned SceUInt;
-// Buttons and the stick as on a PSP, plus the GamePad touchscreen: touched,
-// and where, in GamePad pixels (854x480)
-typedef struct { u32 Buttons; int Lx, Ly; bool touched; int tx, ty; } SceCtrlData;
+// Controller buttons and stick, plus the GamePad touchscreen in 854x480 pixels.
+// Rx, Ry: the right stick, -128..127 around 0 (0 when not set: released),
+// down positive like Ly; the menus' lists scroll with it (ui_list.c)
+typedef struct { u32 Buttons; int Lx, Ly; bool touched; int tx, ty; int Rx, Ry; } SceCtrlData;
 
 enum {
-    PSP_CTRL_CROSS = 1 << 0, PSP_CTRL_CIRCLE = 1 << 1,
-    PSP_CTRL_SQUARE = 1 << 2, PSP_CTRL_TRIANGLE = 1 << 3,
-    PSP_CTRL_START = 1 << 4, PSP_CTRL_SELECT = 1 << 5,
-    PSP_CTRL_RTRIGGER = 1 << 6, PSP_CTRL_LTRIGGER = 1 << 7,
-    PSP_CTRL_UP = 1 << 8, PSP_CTRL_DOWN = 1 << 9,
-    PSP_CTRL_LEFT = 1 << 10, PSP_CTRL_RIGHT = 1 << 11,
-    // the GamePad's ZL and ZR, apart from L and R (the PSP has none)
-    PSP_CTRL_ZL = 1 << 12, PSP_CTRL_ZR = 1 << 13
+    CTRL_BUTTON_CROSS = 1 << 0, CTRL_BUTTON_CIRCLE = 1 << 1,
+    CTRL_BUTTON_SQUARE = 1 << 2, CTRL_BUTTON_TRIANGLE = 1 << 3,
+    CTRL_BUTTON_START = 1 << 4, CTRL_BUTTON_SELECT = 1 << 5,
+    CTRL_BUTTON_RTRIGGER = 1 << 6, CTRL_BUTTON_LTRIGGER = 1 << 7,
+    CTRL_BUTTON_UP = 1 << 8, CTRL_BUTTON_DOWN = 1 << 9,
+    CTRL_BUTTON_LEFT = 1 << 10, CTRL_BUTTON_RIGHT = 1 << 11,
+    // ZL and ZR are separate from L and R.
+    CTRL_BUTTON_ZL = 1 << 12, CTRL_BUTTON_ZR = 1 << 13
 };
 
 #define PSP_THREAD_ATTR_USER 0
 #define PSP_THREAD_ATTR_VFPU 0
-#define PSP_CTRL_MODE_ANALOG 0
+#define CTRL_MODE_ANALOG 0
 
 void sceCtrlPeekBufferPositive(SceCtrlData *pad, int count);
 static inline void sceCtrlSetSamplingCycle(int mode) { (void)mode; }

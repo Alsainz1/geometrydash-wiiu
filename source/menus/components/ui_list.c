@@ -108,6 +108,14 @@ static void ui_list_update(UIElement* e, UIInput* touch, UITransform *transform)
         l->scrollY += (circlePad.dy / 25);
     }
 
+    // the right stick scrolls too (Wii U: the left one moves the cursor);
+    // pushed all the way, about as fast as holding the D-pad
+    circlePosition cStick;
+    hidCstickRead(&cStick);
+    if(abs(cStick.dy) > 40){
+        l->scrollY += (cStick.dy / 18);
+    }
+
     if(hidKeysDown() & (KEY_UP | KEY_DOWN)){
         l->dpadHeldTime = 0;
     }

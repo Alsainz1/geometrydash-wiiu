@@ -233,6 +233,7 @@ void draw_post_player_effects();
 void draw_player_graphics();
 int get_coin_texture(int tex, int ticks);
 
+void spawn_touch_effect(float x, float y);
 void update_touch_effect(float delta);
 void draw_touch_effect();
 

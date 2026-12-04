@@ -10,6 +10,8 @@
 #include "menus/components/ui_label.h"
 #include "platform.h"
 #include "menus/settings.h"
+#include "easing.h"
+#include "utils/gfx.h"
 
 static UIScreen kb_screen = { .isBottom = true };
 static char kb_text[64];
@@ -60,10 +62,34 @@ void draw_gamepad_keyboard(UIScreen *keyboard) {
     PSP_DisplayOnly(PSP_DISPLAY_TV);
     C2D_DrawRectSolid(-dx / scale, -dy / scale, 0, SCREEN_WIDTH / scale,
                       SCREEN_HEIGHT / scale, C2D_Color32(0, 0, 0, 255));
-    C2D_DrawRectSolid(x - 145.f / scale, y - 22.f / scale, 0,
-                      290.f / scale, 44.f / scale, C2D_Color32(25, 38, 63, 255));
-    draw_text(&bigFont_fontCharset, &bigFont_sheet, x, y, 0.44f / scale,
-              0.44f / scale, 0.5f, false, "Please type in your GamePad.");
+    // a blue GD popup (GJ_square02) with the GamePad's picture over the text;
+    // it pops in (the menus' elastic zoom) each time the keyboard opens
+    static u64 last_ms;
+    static float pop_t;
+    u64 now = osGetTime();
+    if (now - last_ms > 250) pop_t = 0.f;  // not drawn just before: a new keyboard
+    else pop_t += (now - last_ms) / 1000.f;
+    last_ms = now;
+    float pop = pop_t < 0.5f ? easeValue(ELASTIC_OUT, 0.f, 1.f, pop_t, 0.5f, 0.6f) : 1.f;
+    float s = pop / scale;
+    if (window_sheet && pop > 0.f) {
+        C2D_Image square = C2D_SpriteSheetGetImage(window_sheet, 6);  // GJ_square02
+        if (square.tex)
+            draw_9_slice(square, x, y, s, s, 300, 170, square.subtex->width / 3.f,
+                         C2D_Color32(255, 255, 255, 255));
+    }
+    if (extras_sheet && pop > 0.f) {
+        C2D_Sprite pad;
+        C2D_SpriteFromSheet(&pad, extras_sheet, 6);  // wiiu_gamepad.png
+        C3D_TexSetFilter(pad.image.tex, GPU_LINEAR, GPU_LINEAR);
+        C2D_SpriteSetCenter(&pad, 0.5f, 0.5f);
+        C2D_SpriteSetPos(&pad, x, y - 22.f * s);
+        C2D_SpriteSetScale(&pad, s, s);  // 180x95 in the 320x240 view
+        C2D_DrawSprite(&pad);
+    }
+    if (pop > 0.f)
+        draw_text(&bigFont_fontCharset, &bigFont_sheet, x, y + 52.f * s, 0.44f * s,
+                  0.44f * s, 0.5f, false, "Please type in your GamePad.");
     if (!merged) C2D_SceneBegin(bot);
     PSP_DisplayOnly(PSP_DISPLAY_GAMEPAD);
     C2D_DrawRectSolid(-320.f, -240.f, 0, 960.f, 720.f, C2D_Color32(0, 0, 0, 255));

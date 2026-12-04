@@ -1,15 +1,30 @@
 @merge 40 0 1
+# A downloaded level's page, laid out from GD 2.2's own (a 960x640 screenshot
+# of the real game: GD pixels x 0.375 from the screen's center; the buttons
+# GD keeps on the screen's edges kept on this one's). Sprite scales are 0.75 x
+# GD's, the art being GD's HD frames at half size. GD's refresh and rate
+# buttons have nothing to do here; info takes refresh's place
 button x=-12 y=34 id=6 scale=0.85 action="exit" keyBinds="B"
-button x=333 y=28 id=49 scale=0.63 action="delete"
-button x=333 y=66 id=89 scale=0.63 action="info"
-button x=160 y=93 id=139 scale=0.83 action="play" keyBinds="A,START"
+button x=351 y=23 id=49 scale=0.7 action="delete"
+# GD's small blue info icon, bottom left (the stats popup)
+button x=-30.5 y=216.7 id=90 scale=0.73 action="info"
+button x=160 y=82 id=139 scale=0.75 action="play" keyBinds="A,START"
 
-label x=160 y=161 text="Normal Mode" scale=0.43 align=CENTER
-progressbar x=160 y=173 max_value=100 style=0 scale=0.72 tag="normalprogress"
-label x=160 y=173 text="0%" scale=0.34 align=CENTER tag="normalprogressvalue"
+# the progress
+label x=160 y=127 text="Normal Mode" scale=0.26 align=CENTER
+progressbar x=160 y=138 max_value=100 style=0 scale=0.525 tag="normalprogress"
+label x=160 y=138 text="0%" scale=0.26 align=CENTER tag="normalprogressvalue"
 
-label x=160 y=193 text="Practice Mode" scale=0.43 align=CENTER
-progressbar x=160 y=205 max_value=100 style=0 scale=0.72 tag="practiceprogress"
-label x=160 y=205 text="0%" scale=0.34 align=CENTER tag="practiceprogressvalue"
+label x=160 y=151 text="Practice Mode" scale=0.26 align=CENTER
+progressbar x=160 y=162 max_value=100 style=0 scale=0.525 tag="practiceprogress"
+label x=160 y=162 text="0%" scale=0.26 align=CENTER tag="practiceprogressvalue"
 
-label x=160 y=225 text="" scale=0.48 align=CENTER tag="songid" font=1 w=234
+# GD's song box (CustomSongWidget): GJ_square01 at half scale (GD's thin
+# border), whole on the screen (its bottom edge showing); the name top left,
+# "By: artist" in gold, "SongID / Size" centered at the bottom, and GD's round
+# blue download button while the custom song isn't downloaded
+window x=160 y=205 w=447 h=124 scale=0.5 style=0
+label x=56.5 y=185 w=180 text="" font=0 scale=0.5 align=LEFT tag="songname"
+label x=56.5 y=202 w=170 text="" font=2 scale=0.48 align=LEFT tag="songartist"
+label x=159 y=225 text="" font=0 scale=0.26 align=CENTER tag="songinfo"
+button x=253 y=212 id=57 scale=0.65 action="song_download" tag="songdownload"

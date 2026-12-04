@@ -928,5 +928,95 @@
   "frame": "d_scaleFadeRing_03_001.png",
   "color": null,
   "kind": "deco"
+ },
+ {
+  "id": 1525,
+  "frame": "d_rotatingSquare_01_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1526,
+  "frame": "d_rotatingSquare_02_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1527,
+  "frame": "d_rotatingSquare_03_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1528,
+  "frame": "d_rotatingSquare_04_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1610,
+  "frame": "d_sign_paint_03_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1705,
+  "frame": "sawblade_01_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1725,
+  "frame": "pit_05_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1726,
+  "frame": "pit_05_02_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1747,
+  "frame": "lighttriangle_01_02_color_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1748,
+  "frame": "lighttriangle_01_04_color_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1766,
+  "frame": "d_small_ball_03_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1767,
+  "frame": "d_small_ball_04_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1836,
+  "frame": "d_scaleFadeRing_03_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1837,
+  "frame": "d_scaleFadeRing_02_001.png",
+  "color": null,
+  "kind": "deco"
+ },
+ {
+  "id": 1838,
+  "frame": "d_scaleFadeRing_04_001.png",
+  "color": null,
+  "kind": "deco"
  }
 ]
